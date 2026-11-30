@@ -1,0 +1,3347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN" "JATS-journalpublishing1-3.dtd">
+<article xml:lang="en" dtd-version="1.3" article-type="research-article" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+  <front>
+    <journal-meta>
+      <journal-id journal-id-type="publisher-id">JII</journal-id>
+      <journal-id journal-id-type="doi">10.56578</journal-id>
+      <journal-title-group>
+        <journal-title>Journal of Industrial Intelligence</journal-title>
+        <abbrev-journal-title abbrev-type="issn">J. Ind Intell.</abbrev-journal-title>
+        <abbrev-journal-title abbrev-type="publisher">JII</abbrev-journal-title>
+      </journal-title-group>
+      <issn publication-format="electronic">2958-2695</issn>
+      <issn publication-format="print">2958-2687</issn>
+      <publisher>
+        <publisher-name>Acadlore</publisher-name>
+      </publisher>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="publisher-id">AR-lZSXJ6EiwQ6Q75MesKDzTPbQHHX1Cd1z</article-id>
+      <article-id pub-id-type="doi">10.56578/jii040304</article-id>
+      <article-categories>
+        <subj-group>
+          <subject>Articles</subject>
+        </subj-group>
+      </article-categories>
+      <title-group>
+        <article-title>An Exploratory Simulation Study Comparing Classical and Quantum Bayesian Networks for Industrial Human–Robot Interaction</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author" rid="aff_1">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0000-0001-6846-7289</contrib-id>
+          <name>
+            <surname>Payandeh</surname>
+            <given-names>Shahram</given-names>
+          </name>
+          <email>payandeh@sfu.ca</email>
+        </contrib>
+        <aff id="aff_1">School of Engineering Science, Simon Fraser University, V5A 1S6 Burnaby, Canada</aff>
+      </contrib-group>
+      <pub-date publication-format="electronic" date-type="pub">
+        <day>19</day>
+        <month>09</month>
+        <year>2026</year>
+      </pub-date>
+      <volume>4</volume>
+      <issue>3</issue>
+      <fpage>282</fpage>
+      <lpage>291</lpage>
+      <page-range>282-291</page-range>
+      <history>
+        <date date-type="received">
+          <day>14</day>
+          <month>07</month>
+          <year>2026</year>
+        </date>
+        <date date-type="accepted">
+          <day>12</day>
+          <month>09</month>
+          <year>2026</year>
+        </date>
+      </history>
+      <permissions>
+        <copyright-statement>©2026 by the author(s)</copyright-statement>
+        <copyright-year>2026</copyright-year>
+        <license license-type="open-access" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+          <license-p> Published by Acadlore Publishing Services Limited, Hong Kong. This article is available for free download and can be reused and cited, provided that the original published version is credited, under the CC BY 4.0 license.</license-p>
+        </license>
+      </permissions>
+      <abstract><p>Bayesian networks are widely used for robot decision-making under uncertainty, and quantum circuits offer an alternative way of representing the same probability distributions. This exploratory study compares a classical Bayesian network with its quantum Bayesian network representation for a simple industrial human–robot interaction task. An operator-following transport robot was used as a tutorial example, in which two binary sensing variables determine a follow or wait action. The classical network was solved by marginalization to obtain a reference follow probability. The prior and conditional probabilities were then encoded as rotation angles and controlled rotations, and the resulting quantum network was simulated in Qiskit by exact state-vector computation and with 10,000 measurement shots. The exact quantum simulation reproduced the classical follow probability of 0.659 to numerical precision. In three sensitivity cases, the prior of the vision-based observation was changed to 0.30 and 0.90, and a more conservative policy was adopted when the two observations disagreed. These cases gave follow probabilities of 0.5195, 0.7985 and 0.549, again with exact agreement between the two representations, and the largest finite-shot deviation was 0.006. A change in a sensor prior required only a new state-preparation rotation, whereas a change in the decision policy required new controlled-rotation angles. The results indicate that the quantum network preserves the probabilistic relationships of the classical model, although it offers no computational advantage at this scale. The step-by-step derivation provides an accessible introduction to quantum Bayesian representations of robot decision models for readers familiar with classical probabilistic methods.</p></abstract>
+      <kwd-group>
+        <kwd>Bayesian network</kwd>
+        <kwd>Quantum Bayesian network</kwd>
+        <kwd>Industrial robotics</kwd>
+        <kwd>Human–robot interaction</kwd>
+        <kwd>Robot decision-making</kwd>
+        <kwd>Quantum network simulation</kwd>
+      </kwd-group>
+      <counts>
+        <count count-type="contributors" count="1"/>
+        <fig-count count="4"/>
+        <table-count count="6"/>
+        <ref-count count="22"/>
+      </counts>
+    </article-meta>
+  </front>
+  <body>
+    <sec sec-type="intro">
+      <title>1. Introduction</title>
+      <p>Robust decision-making under uncertainty is central to autonomous robotics, particularly in applications involving close interaction with humans. Mobile robots must interpret noisy or incomplete observations and translate them into appropriate actions [<xref ref-type="bibr" rid="ref_1">1</xref>], [<xref ref-type="bibr" rid="ref_2">2</xref>]. In a warehouse or workshop, an operator-assisted transport robot can carry tools or components while following a worker between workstations. The robot must distinguish movement cues from periods in which the operator remains at a workstation.</p><p>Classical Bayesian networks provide an interpretable representation of conditional dependencies and support inference through factorization and marginalization [<xref ref-type="bibr" rid="ref_3">3</xref>]. Such approaches are relevant to localization, robot decision-making and verification [<xref ref-type="bibr" rid="ref_4">4</xref>], [<xref ref-type="bibr" rid="ref_5">5</xref>]. Static conditional probability tables may require recalibration when operating conditions change. Quantum probability theory provides an alternative mathematical representation using amplitudes and operators [<xref ref-type="bibr" rid="ref_6">6</xref>], [<xref ref-type="bibr" rid="ref_7">7</xref>], [<xref ref-type="bibr" rid="ref_8">8</xref>], [<xref ref-type="bibr" rid="ref_9">9</xref>], [<xref ref-type="bibr" rid="ref_10">10</xref>], [<xref ref-type="bibr" rid="ref_11">11</xref>]. Quantum-enhanced Bayesian networks [<xref ref-type="bibr" rid="ref_12">12</xref>], [<xref ref-type="bibr" rid="ref_13">13</xref>] and quantum graphical models [<xref ref-type="bibr" rid="ref_14">14</xref>], [<xref ref-type="bibr" rid="ref_15">15</xref>] offer related but distinct extensions. The present work is restricted to a quantum network encoding of a classical probability distribution; it does not establish a general quantum graphical model or a quantum advantage.</p><p>The study builds on earlier work on Bayesian network extensions for robot decision-making [<xref ref-type="bibr" rid="ref_13">13</xref>], established quantum network representations of Bayesian networks [<xref ref-type="bibr" rid="ref_16">16</xref>], and Bayesian-network-based quantum procedures for failure risk analysis [<xref ref-type="bibr" rid="ref_17">17</xref>]. In contrast to introducing a new encoding algorithm, the emphasis here is on a compact industrial person-following example, an explicit numerical explanation of the rotation parameters, and validation of the resulting action probabilities under changes in sensing conditions and decision policy. The hypothesis tested is that the network preserves the classical probabilities for each selected parameter configuration. The remainder of the paper is organized as follows. Section 2 describes the scenario, the classical network and its quantum encoding. Section 3 compares the classical and quantum results and reports the sensitivity cases, and Section 4 discusses the scope and limitations of the study. Section 5 outlines directions for future work, and Section 6 concludes the paper.</p>
+    </sec>
+    <sec sec-type="">
+      <title>2. Methodology</title>
+      
+        <sec>
+          
+            <title>2.1. Industrial person-following scenario</title>
+          
+          <p>Consider a mobile transport robot accompanying an operator between industrial workstations. Let the binary variable <inline-formula>
+  <mml:math id="mtsmnk7on2">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> denote a vision-based motion observation and <inline-formula>
+  <mml:math id="mm2pzmvilf">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> a proximity or motion-confidence observation. A value of 1 indicates detected movement and 0 indicates no detected movement. The action $A$ is 1 for follow and 0 for wait. These variables represent a high-level decision model, not a safety controller. Collision avoidance, safe separation, speed limits and emergency stops must be handled independently in a deployed system.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.2. Classical bayesian network</title>
+          
+          <p>A Bayesian network is a directed acyclic graph whose joint distribution factorizes over the parents of each node. For the independent sensing nodes <inline-formula>
+  <mml:math id="mgpu9df2gk">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> and <inline-formula>
+  <mml:math id="mmorlcl1rd">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> and their child $A$, the factorization is:</p>
+          
+            <disp-formula>
+              <label>(1)</label>
+              <mml:math id="mec9qdwp6w">
+                <mml:mi>P</mml:mi>
+                <mml:mi>A</mml:mi>
+                <mml:mi>P</mml:mi>
+                <mml:mi>P</mml:mi>
+                <mml:mi>P</mml:mi>
+                <mml:mi>A</mml:mi>
+                <mml:mo>(</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>∣</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:msub>
+                  <mml:mi>S</mml:mi>
+                  <mml:mn>1</mml:mn>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>S</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>S</mml:mi>
+                  <mml:mn>1</mml:mn>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>S</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>S</mml:mi>
+                  <mml:mn>1</mml:mn>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>S</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msub>
+              </mml:math>
+            </disp-formula>
+          
+          <p><xref ref-type="table" rid="table_1">Table 1</xref>, <xref ref-type="table" rid="table_2">Table 2</xref>, and <xref ref-type="table" rid="table_3">Table 3</xref> specify the numerical example used throughout the paper. The values are treated as illustrative modeling assumptions, not estimates from industrial measurements. The priors represent the frequency of positive observations, while the conditional probabilities describe a policy that favors following when both observations indicate movement.</p>
+          
+            <table-wrap id="table_1">
+              <label>Table 1</label>
+              <caption>
+                <title>Prior probability of $S_1$</title>
+              </caption>
+              <table><tr><th ><mml:math id="mz1tgvtvbv">
+  <mml:msub>
+    <mml:mi>S</mml:mi>
+    <mml:mn>1</mml:mn>
+  </mml:msub>
+</mml:math></th><th >Probability</th></tr><tr><td >0</td><td >0.4</td></tr><tr><td >1</td><td >0.6</td></tr></table>
+            </table-wrap>
+          
+          
+            <table-wrap id="table_2">
+              <label>Table 2</label>
+              <caption>
+                <title>Prior probability of $S_2$</title>
+              </caption>
+              <table><tr><th ><mml:math id="msbnjiv71m">
+  <mml:msub>
+    <mml:mi>S</mml:mi>
+    <mml:mn>2</mml:mn>
+  </mml:msub>
+</mml:math></th><th >Probability</th></tr><tr><td >0</td><td >0.3</td></tr><tr><td >1</td><td >0.7</td></tr></table>
+            </table-wrap>
+          
+          
+            <table-wrap id="table_3">
+              <label>Table 3</label>
+              <caption>
+                <title>Conditional action probabilities</title>
+              </caption>
+              <table><tr><th ><mml:math id="ma5e9ejn6k">
+  <mml:msub>
+    <mml:mi>S</mml:mi>
+    <mml:mn>1</mml:mn>
+  </mml:msub>
+</mml:math></th><th ><mml:math id="mf1edyoksp">
+  <mml:msub>
+    <mml:mi>S</mml:mi>
+    <mml:mn>2</mml:mn>
+  </mml:msub>
+</mml:math></th><th ><mml:math id="my9yh9w0bk">
+  <mml:mi>P</mml:mi>
+  <mml:mi>A</mml:mi>
+  <mml:mo>(</mml:mo>
+  <mml:mo>=</mml:mo>
+  <mml:mo>∣</mml:mo>
+  <mml:mo>,</mml:mo>
+  <mml:mo>)</mml:mo>
+  <mml:mn>1</mml:mn>
+  <mml:msub>
+    <mml:mi>S</mml:mi>
+    <mml:mn>1</mml:mn>
+  </mml:msub>
+  <mml:msub>
+    <mml:mi>S</mml:mi>
+    <mml:mn>2</mml:mn>
+  </mml:msub>
+</mml:math></th><th ><mml:math id="m4xsaf4i33">
+  <mml:mi>P</mml:mi>
+  <mml:mi>A</mml:mi>
+  <mml:mo>(</mml:mo>
+  <mml:mo>=</mml:mo>
+  <mml:mo>∣</mml:mo>
+  <mml:mo>,</mml:mo>
+  <mml:mo>)</mml:mo>
+  <mml:mn>0</mml:mn>
+  <mml:msub>
+    <mml:mi>S</mml:mi>
+    <mml:mn>1</mml:mn>
+  </mml:msub>
+  <mml:msub>
+    <mml:mi>S</mml:mi>
+    <mml:mn>2</mml:mn>
+  </mml:msub>
+</mml:math></th></tr><tr><td >0</td><td >0</td><td >0.1</td><td >0.9</td></tr><tr><td >0</td><td >1</td><td >0.5</td><td >0.5</td></tr><tr><td >1</td><td >0</td><td >0.6</td><td >0.4</td></tr><tr><td >1</td><td >1</td><td >0.95</td><td >0.05</td></tr></table>
+            </table-wrap>
+          
+          <p>Marginalization gives the reference probability of following:</p>
+          
+            <disp-formula>
+              <label>(2)</label>
+              <mml:math id="mev8lpvc5e">
+                <mml:mi>P</mml:mi>
+                <mml:mi>A</mml:mi>
+                <mml:mi>P</mml:mi>
+                <mml:mi>i</mml:mi>
+                <mml:mi>P</mml:mi>
+                <mml:mi>j</mml:mi>
+                <mml:mi>P</mml:mi>
+                <mml:mi>A</mml:mi>
+                <mml:mi>i</mml:mi>
+                <mml:mi>j</mml:mi>
+                <mml:mo>(</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>∣</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mn>1</mml:mn>
+                <mml:mn>1</mml:mn>
+                <mml:munder>
+                  <mml:mo>∑</mml:mo>
+                  <mml:mrow>
+                    <mml:mi>i</mml:mi>
+                    <mml:mi>j</mml:mi>
+                    <mml:mo>,</mml:mo>
+                    <mml:mo>∈</mml:mo>
+                    <mml:mo fence="false">{</mml:mo>
+                    <mml:mo>,</mml:mo>
+                    <mml:mo fence="false">}</mml:mo>
+                    <mml:mn>0</mml:mn>
+                    <mml:mn>1</mml:mn>
+                  </mml:mrow>
+                </mml:munder>
+                <mml:msub>
+                  <mml:mi>S</mml:mi>
+                  <mml:mn>1</mml:mn>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>S</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msub>
+              </mml:math>
+            </disp-formula>
+          
+          
+            <disp-formula>
+              <label>(3)</label>
+              <mml:math id="moih94gjfc">
+                <mml:mi>P</mml:mi>
+                <mml:mi>A</mml:mi>
+                <mml:mo>(</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mn>1</mml:mn>
+                <mml:mn>0.012</mml:mn>
+                <mml:mn>0.140</mml:mn>
+                <mml:mn>0.108</mml:mn>
+                <mml:mn>0.399</mml:mn>
+                <mml:mn>0.659</mml:mn>
+              </mml:math>
+            </disp-formula>
+          
+          <p>The complementary probability of waiting is 0.341. The configuration (1,1) contributes most strongly to the marginal follow probability.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.3. Quantum state and its encoding</title>
+          
+          <p>Step 1. Representing an observation as a quantum state</p><p>Our classical network describes uncertainty about observations and actions. In the quantum network representation, each variable is assigned one representation: <inline-formula>
+  <mml:math id="mpcxl5f1bq">
+    <mml:msub>
+      <mml:mi>q</mml:mi>
+      <mml:mn>0</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> represents the vision observation <inline-formula>
+  <mml:math id="m0x306j1f2">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula>, <inline-formula>
+  <mml:math id="mysq4lkng7">
+    <mml:msub>
+      <mml:mi>q</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> the proximity or motion-confidence observation <inline-formula>
+  <mml:math id="mdppll1eoh">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula>, and <inline-formula>
+  <mml:math id="m6gnc7qbad">
+    <mml:msub>
+      <mml:mi>q</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> the action $A<inline-formula>
+  <mml:math id="m8bhrvdrd9">
+    <mml:mo>.</mml:mo>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>\lvert 0\rangle<inline-formula>
+  <mml:math id="mpi4kdo954">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>\lvert 1\rangle<inline-formula>
+  <mml:math id="m2anijfwyt">
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>S</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>S</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>B</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mn>2.1</mml:mn>
+    <mml:mn>18</mml:mn>
+    <mml:mn>19</mml:mn>
+    <mml:mo>.</mml:mo>
+    <mml:mo>;</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>[</mml:mo>
+    <mml:mo>]</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>[</mml:mo>
+    <mml:mo>]</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:msup>
+      <mml:mi>n</mml:mi>
+      <mml:mo>′</mml:mo>
+    </mml:msup>
+  </mml:math>
+</inline-formula>p$, the state and its rotation representation are defined as:</p>
+          
+            <disp-formula>
+              <label>(4)</label>
+              <mml:math id="m7wzbhk71i">
+                <mml:mo fence="false">|</mml:mo>
+                <mml:mo fence="false">⟩</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo fence="false">|</mml:mo>
+                <mml:mo fence="false">⟩</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo fence="false">|</mml:mo>
+                <mml:mo fence="false">⟩</mml:mo>
+                <mml:mi>ψ</mml:mi>
+                <mml:msqrt>
+                  <mml:mn>1</mml:mn>
+                  <mml:mo>−</mml:mo>
+                  <mml:mi>p</mml:mi>
+                </mml:msqrt>
+                <mml:msqrt>
+                  <mml:mi>p</mml:mi>
+                </mml:msqrt>
+                <mml:mn>0</mml:mn>
+                <mml:mn>1</mml:mn>
+              </mml:math>
+            </disp-formula>
+          
+          <p>where, <inline-formula>
+  <mml:math id="mu1tz56973">
+    <mml:msqrt>
+      <mml:mn>1</mml:mn>
+      <mml:mo>−</mml:mo>
+      <mml:mi>p</mml:mi>
+    </mml:msqrt>
+  </mml:math>
+</inline-formula> and <inline-formula>
+  <mml:math id="mytawt4x2r">
+    <mml:msqrt>
+      <mml:mi>p</mml:mi>
+    </mml:msqrt>
+  </mml:math>
+</inline-formula> are the amplitudes of the basis states <inline-formula>
+  <mml:math id="mbmdamoreg">
+    <mml:mo fence="false">|</mml:mo>
+    <mml:mo fence="false">⟩</mml:mo>
+    <mml:mn>0</mml:mn>
+  </mml:math>
+</inline-formula> and <inline-formula>
+  <mml:math id="m3zy5k45lv">
+    <mml:mo fence="false">|</mml:mo>
+    <mml:mo fence="false">⟩</mml:mo>
+    <mml:mn>1</mml:mn>
+  </mml:math>
+</inline-formula>, and their squares, $1-p<inline-formula>
+  <mml:math id="mfvxengx9l">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>p<inline-formula>
+  <mml:math id="m1itr0rh9k">
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+  </mml:math>
+</inline-formula>y<inline-formula>
+  <mml:math id="myj57g9u01">
+    <mml:mi>a</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+  </mml:math>
+</inline-formula>\theta$ is represented by the matrix</p>
+          
+            <disp-formula>
+              <label>(5)</label>
+              <mml:math id="mdhdn7udak">
+                <mml:msub>
+                  <mml:mi>R</mml:mi>
+                  <mml:mi>y</mml:mi>
+                </mml:msub>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mi>θ</mml:mi>
+                <mml:mrow>
+                  <mml:mo>[</mml:mo>
+                  <mml:mo>]</mml:mo>
+                  <mml:mtable columnspacing="1em" rowspacing="4pt">
+                    <mml:mtr>
+                      <mml:mtd>
+                        <mml:mi>cos</mml:mi>
+                        <mml:mi>θ</mml:mi>
+                        <mml:mo>⁡</mml:mo>
+                        <mml:mo>(</mml:mo>
+                        <mml:mo>)</mml:mo>
+                        <mml:mrow>
+                          <mml:mo>/</mml:mo>
+                        </mml:mrow>
+                        <mml:mn>2</mml:mn>
+                      </mml:mtd>
+                      <mml:mtd>
+                        <mml:mo>−</mml:mo>
+                        <mml:mo>⁡</mml:mo>
+                        <mml:mo>(</mml:mo>
+                        <mml:mo>)</mml:mo>
+                        <mml:mi>sin</mml:mi>
+                        <mml:mi>θ</mml:mi>
+                        <mml:mrow>
+                          <mml:mo>/</mml:mo>
+                        </mml:mrow>
+                        <mml:mn>2</mml:mn>
+                      </mml:mtd>
+                    </mml:mtr>
+                    <mml:mtr>
+                      <mml:mtd>
+                        <mml:mi>sin</mml:mi>
+                        <mml:mi>θ</mml:mi>
+                        <mml:mo>⁡</mml:mo>
+                        <mml:mo>(</mml:mo>
+                        <mml:mo>)</mml:mo>
+                        <mml:mrow>
+                          <mml:mo>/</mml:mo>
+                        </mml:mrow>
+                        <mml:mn>2</mml:mn>
+                      </mml:mtd>
+                      <mml:mtd>
+                        <mml:mi>cos</mml:mi>
+                        <mml:mi>θ</mml:mi>
+                        <mml:mo>⁡</mml:mo>
+                        <mml:mo>(</mml:mo>
+                        <mml:mo>)</mml:mo>
+                        <mml:mrow>
+                          <mml:mo>/</mml:mo>
+                        </mml:mrow>
+                        <mml:mn>2</mml:mn>
+                      </mml:mtd>
+                    </mml:mtr>
+                  </mml:mtable>
+                </mml:mrow>
+              </mml:math>
+            </disp-formula>
+          
+          <p>Applying this rotation to the initial state <inline-formula>
+  <mml:math id="mlugq8i4rm">
+    <mml:mo fence="false">|</mml:mo>
+    <mml:mo fence="false">⟩</mml:mo>
+    <mml:mn>0</mml:mn>
+  </mml:math>
+</inline-formula> gives</p>
+          
+            <disp-formula>
+              <label>(6)</label>
+              <mml:math id="mo0hciv54z">
+                <mml:msub>
+                  <mml:mi>R</mml:mi>
+                  <mml:mi>y</mml:mi>
+                </mml:msub>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo fence="false">|</mml:mo>
+                <mml:mo fence="false">⟩</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>⁡</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo fence="false">|</mml:mo>
+                <mml:mo fence="false">⟩</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>⁡</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo fence="false">|</mml:mo>
+                <mml:mo fence="false">⟩</mml:mo>
+                <mml:mi>θ</mml:mi>
+                <mml:mi>cos</mml:mi>
+                <mml:mi>θ</mml:mi>
+                <mml:mi>sin</mml:mi>
+                <mml:mi>θ</mml:mi>
+                <mml:mn>0</mml:mn>
+                <mml:mn>2</mml:mn>
+                <mml:mn>0</mml:mn>
+                <mml:mn>2</mml:mn>
+                <mml:mn>1</mml:mn>
+                <mml:mrow>
+                  <mml:mo>/</mml:mo>
+                </mml:mrow>
+                <mml:mrow>
+                  <mml:mo>/</mml:mo>
+                </mml:mrow>
+              </mml:math>
+            </disp-formula>
+          
+          <p>Comparing Eq. (6) with Eq. (4), the required state is obtained when <inline-formula>
+  <mml:math id="myl5zg50oh">
+    <mml:mi>cos</mml:mi>
+    <mml:mi>θ</mml:mi>
+    <mml:mo>⁡</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mn>2</mml:mn>
+    <mml:msqrt>
+      <mml:mn>1</mml:mn>
+      <mml:mo>−</mml:mo>
+      <mml:mi>p</mml:mi>
+    </mml:msqrt>
+  </mml:math>
+</inline-formula> and <inline-formula>
+  <mml:math id="mctt18lkai">
+    <mml:mi>sin</mml:mi>
+    <mml:mi>θ</mml:mi>
+    <mml:mo>⁡</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mn>2</mml:mn>
+    <mml:msqrt>
+      <mml:mi>p</mml:mi>
+    </mml:msqrt>
+  </mml:math>
+</inline-formula>, which gives the rotation angle</p>
+          
+            <disp-formula>
+              <label>(7)</label>
+              <mml:math id="m82179nvd9">
+                <mml:mi>θ</mml:mi>
+                <mml:mi>arcsin</mml:mi>
+                <mml:mi>θ</mml:mi>
+                <mml:mi>arctan</mml:mi>
+                <mml:mo>=</mml:mo>
+                <mml:mo>⁡</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>⁡</mml:mo>
+                <mml:mn>2</mml:mn>
+                <mml:mn>2</mml:mn>
+                <mml:msqrt>
+                  <mml:mi>p</mml:mi>
+                </mml:msqrt>
+                <mml:msqrt>
+                  <mml:mfrac>
+                    <mml:mi>p</mml:mi>
+                    <mml:mrow>
+                      <mml:mn>1</mml:mn>
+                      <mml:mo>−</mml:mo>
+                      <mml:mi>p</mml:mi>
+                    </mml:mrow>
+                  </mml:mfrac>
+                </mml:msqrt>
+                <mml:mstyle scriptlevel="0">
+                  <mml:mspace width="1em"/>
+                </mml:mstyle>
+                <mml:mstyle scriptlevel="0">
+                  <mml:mspace width="1em"/>
+                </mml:mstyle>
+                <mml:mtext>or</mml:mtext>
+              </mml:math>
+            </disp-formula>
+          
+          <p>The two expressions in Eq. (7) are equivalent, because <inline-formula>
+  <mml:math id="mxhzmqlv03">
+    <mml:mi>tan</mml:mi>
+    <mml:mi>θ</mml:mi>
+    <mml:mi>sin</mml:mi>
+    <mml:mi>θ</mml:mi>
+    <mml:mi>cos</mml:mi>
+    <mml:mi>θ</mml:mi>
+    <mml:mo>⁡</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>⁡</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>⁡</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mn>2</mml:mn>
+    <mml:mn>2</mml:mn>
+    <mml:mn>2</mml:mn>
+    <mml:msqrt>
+      <mml:mfrac>
+        <mml:mi>p</mml:mi>
+        <mml:mrow>
+          <mml:mn>1</mml:mn>
+          <mml:mo>−</mml:mo>
+          <mml:mi>p</mml:mi>
+        </mml:mrow>
+      </mml:mfrac>
+    </mml:msqrt>
+  </mml:math>
+</inline-formula>. The second form is the one used in Step 2.</p><p>For example, the vision sensor has $P$(<inline-formula>
+  <mml:math id="m6ri5486wg">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> = 1) = 0.60 and $P$(<inline-formula>
+  <mml:math id="mdsbctppbq">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> = 0) = 0.40. The amplitudes are therefore <inline-formula>
+  <mml:math id="m8nd7f5i0r">
+    <mml:msqrt>
+      <mml:mn>0.4</mml:mn>
+    </mml:msqrt>
+  </mml:math>
+</inline-formula> = 0.632456 and <inline-formula>
+  <mml:math id="mnv0lfvrlm">
+    <mml:msqrt>
+      <mml:mn>0.6</mml:mn>
+    </mml:msqrt>
+  </mml:math>
+</inline-formula> = 0.774597. Their squares, rather than the amplitudes themselves, are the probabilities. Starting with <inline-formula>
+  <mml:math id="m6chhj1609">
+    <mml:mo fence="false">|</mml:mo>
+    <mml:mo fence="false">⟩</mml:mo>
+    <mml:mn>0</mml:mn>
+  </mml:math>
+</inline-formula>, an application of <inline-formula>
+  <mml:math id="mscentgpae">
+    <mml:msub>
+      <mml:mi>R</mml:mi>
+      <mml:mi>y</mml:mi>
+    </mml:msub>
+  </mml:math>
+</inline-formula>(1.772154) prepares this state [<xref ref-type="bibr" rid="ref_20">20</xref>]. Likewise, the second sensor, with positive observation probability 0.70, is prepared using <inline-formula>
+  <mml:math id="m0md6o30tg">
+    <mml:msub>
+      <mml:mi>R</mml:mi>
+      <mml:mi>y</mml:mi>
+    </mml:msub>
+  </mml:math>
+</inline-formula>(1.982313). Preparing these two representations independently gives the four sensory configurations with probabilities 0.12, 0.28, 0.18 and 0.42.</p><p>Step 2. Encoding the conditional action probabilities</p><p>The robot decision variable $A<inline-formula>
+  <mml:math id="m8sauc4ffx">
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>S_1<inline-formula>
+  <mml:math id="mf27vftywp">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>S_2<inline-formula>
+  <mml:math id="mgp60rrkz4">
+    <mml:mi>w</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>A=1<inline-formula>
+  <mml:math id="m19efkw9wt">
+    <mml:mo>,</mml:mo>
+    <mml:mo>:&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>∣</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>∈</mml:mo>
+    <mml:mo fence="false">{</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo fence="false">}</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>:&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo fence="false">|</mml:mo>
+    <mml:mo fence="false">⟩</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo fence="false">|</mml:mo>
+    <mml:mo fence="false">⟩</mml:mo>
+    <mml:mo>+</mml:mo>
+    <mml:mo fence="false">|</mml:mo>
+    <mml:mo fence="false">⟩</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>∣</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>∣</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>P</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>P</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>P</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mtext mathcolor="red">\[</mml:mtext>
+    <mml:mtext mathcolor="red">\]</mml:mtext>
+    <mml:mtext mathcolor="red">\[</mml:mtext>
+    <mml:mtext mathcolor="red">\]</mml:mtext>
+    <mml:mtext mathcolor="red">\[</mml:mtext>
+    <mml:mtext mathcolor="red">\]</mml:mtext>
+    <mml:mn>1</mml:mn>
+    <mml:mn>0</mml:mn>
+    <mml:mn>1</mml:mn>
+    <mml:mn>0</mml:mn>
+    <mml:mn>1</mml:mn>
+    <mml:mn>0</mml:mn>
+    <mml:mn>1</mml:mn>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>ψ</mml:mi>
+      <mml:mrow>
+        <mml:mi>A</mml:mi>
+        <mml:mi>i</mml:mi>
+        <mml:mi>j</mml:mi>
+        <mml:mo>∣</mml:mo>
+        <mml:mo>=</mml:mo>
+        <mml:mo>,</mml:mo>
+        <mml:mo>=</mml:mo>
+        <mml:msub>
+          <mml:mi>S</mml:mi>
+          <mml:mn>1</mml:mn>
+        </mml:msub>
+        <mml:msub>
+          <mml:mi>S</mml:mi>
+          <mml:mn>2</mml:mn>
+        </mml:msub>
+      </mml:mrow>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>p</mml:mi>
+      <mml:mrow>
+        <mml:mn>0</mml:mn>
+        <mml:mo>,</mml:mo>
+        <mml:mo>,</mml:mo>
+        <mml:mi>i</mml:mi>
+        <mml:mi>j</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>p</mml:mi>
+      <mml:mrow>
+        <mml:mn>1</mml:mn>
+        <mml:mo>,</mml:mo>
+        <mml:mo>,</mml:mo>
+        <mml:mi>i</mml:mi>
+        <mml:mi>j</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="2em"/>
+    </mml:mstyle>
+    <mml:msqrt>
+      <mml:msub>
+        <mml:mi>p</mml:mi>
+        <mml:mrow>
+          <mml:mn>0</mml:mn>
+          <mml:mo>,</mml:mo>
+          <mml:mo>,</mml:mo>
+          <mml:mi>i</mml:mi>
+          <mml:mi>j</mml:mi>
+        </mml:mrow>
+      </mml:msub>
+    </mml:msqrt>
+    <mml:msqrt>
+      <mml:msub>
+        <mml:mi>p</mml:mi>
+        <mml:mrow>
+          <mml:mn>1</mml:mn>
+          <mml:mo>,</mml:mo>
+          <mml:mo>,</mml:mo>
+          <mml:mi>i</mml:mi>
+          <mml:mi>j</mml:mi>
+        </mml:mrow>
+      </mml:msub>
+    </mml:msqrt>
+  </mml:math>
+</inline-formula>(i,j)<inline-formula>
+  <mml:math id="m6373o8ls7">
+    <mml:mo>,</mml:mo>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+  </mml:math>
+</inline-formula>p_{0,i,j}+p_{1,i,j}=1<inline-formula>
+  <mml:math id="m0lvclm4dz">
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+  </mml:math>
+</inline-formula>\theta_{A,i,j}<inline-formula>
+  <mml:math id="mr4bk3q7eq">
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+  </mml:math>
+</inline-formula>(i,j)<inline-formula>
+  <mml:math id="m9896dc54k">
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mo>:&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mtext mathcolor="red">\[</mml:mtext>
+    <mml:mtext mathcolor="red">\]</mml:mtext>
+    <mml:mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+      <mml:mtr>
+        <mml:mtd>
+          <mml:msup>
+            <mml:mi>sin</mml:mi>
+            <mml:mn>2</mml:mn>
+          </mml:msup>
+          <mml:mo>⁡</mml:mo>
+          <mml:mrow>
+            <mml:mo>(</mml:mo>
+            <mml:mo>)</mml:mo>
+            <mml:mfrac>
+              <mml:msub>
+                <mml:mi>θ</mml:mi>
+                <mml:mrow>
+                  <mml:mi>A</mml:mi>
+                  <mml:mi>i</mml:mi>
+                  <mml:mi>j</mml:mi>
+                  <mml:mo>,</mml:mo>
+                  <mml:mo>,</mml:mo>
+                </mml:mrow>
+              </mml:msub>
+              <mml:mn>2</mml:mn>
+            </mml:mfrac>
+          </mml:mrow>
+        </mml:mtd>
+        <mml:mtd>
+          <mml:mi>a</mml:mi>
+          <mml:mi>m</mml:mi>
+          <mml:mi>p</mml:mi>
+          <mml:mi>P</mml:mi>
+          <mml:mi>A</mml:mi>
+          <mml:mi>i</mml:mi>
+          <mml:mi>j</mml:mi>
+          <mml:mo>;</mml:mo>
+          <mml:mo>=</mml:mo>
+          <mml:mo>(</mml:mo>
+          <mml:mo>=</mml:mo>
+          <mml:mo>∣</mml:mo>
+          <mml:mo>=</mml:mo>
+          <mml:mo>,</mml:mo>
+          <mml:mo>=</mml:mo>
+          <mml:mo>)</mml:mo>
+          <mml:mn>1</mml:mn>
+          <mml:msub>
+            <mml:mi>S</mml:mi>
+            <mml:mn>1</mml:mn>
+          </mml:msub>
+          <mml:msub>
+            <mml:mi>S</mml:mi>
+            <mml:mn>2</mml:mn>
+          </mml:msub>
+        </mml:mtd>
+      </mml:mtr>
+      <mml:mtr>
+        <mml:mtd>
+          <mml:msup>
+            <mml:mi>cos</mml:mi>
+            <mml:mn>2</mml:mn>
+          </mml:msup>
+          <mml:mo>⁡</mml:mo>
+          <mml:mrow>
+            <mml:mo>(</mml:mo>
+            <mml:mo>)</mml:mo>
+            <mml:mfrac>
+              <mml:msub>
+                <mml:mi>θ</mml:mi>
+                <mml:mrow>
+                  <mml:mi>A</mml:mi>
+                  <mml:mi>i</mml:mi>
+                  <mml:mi>j</mml:mi>
+                  <mml:mo>,</mml:mo>
+                  <mml:mo>,</mml:mo>
+                </mml:mrow>
+              </mml:msub>
+              <mml:mn>2</mml:mn>
+            </mml:mfrac>
+          </mml:mrow>
+        </mml:mtd>
+        <mml:mtd>
+          <mml:mi>a</mml:mi>
+          <mml:mi>m</mml:mi>
+          <mml:mi>p</mml:mi>
+          <mml:mi>P</mml:mi>
+          <mml:mi>A</mml:mi>
+          <mml:mi>i</mml:mi>
+          <mml:mi>j</mml:mi>
+          <mml:mo>;</mml:mo>
+          <mml:mo>=</mml:mo>
+          <mml:mo>(</mml:mo>
+          <mml:mo>=</mml:mo>
+          <mml:mo>∣</mml:mo>
+          <mml:mo>=</mml:mo>
+          <mml:mo>,</mml:mo>
+          <mml:mo>=</mml:mo>
+          <mml:mo>)</mml:mo>
+          <mml:mn>0</mml:mn>
+          <mml:msub>
+            <mml:mi>S</mml:mi>
+            <mml:mn>1</mml:mn>
+          </mml:msub>
+          <mml:msub>
+            <mml:mi>S</mml:mi>
+            <mml:mn>2</mml:mn>
+          </mml:msub>
+        </mml:mtd>
+      </mml:mtr>
+    </mml:mtable>
+    <mml:mn>4</mml:mn>
+    <mml:mn>5</mml:mn>
+  </mml:math>
+</inline-formula>p<inline-formula>
+  <mml:math id="mf83hyd4j0">
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+  </mml:math>
+</inline-formula>P(A=1\mid S_1=i,S_2=j)$.</p><p>Taking the ratio of the sine and cosine relations yields:</p><p>\[ \tan\left(\frac{\theta_{A,i,j}}{2}\right) =\sqrt{\frac{P(A=1\mid S_1=i,S_2=j)} {P(A=0\mid S_1=i,S_2=j)}} \]</p><p>Following similar procedure to that of the previous step, the corresponding rotation angles can be resolved as:</p>
+          
+            <disp-formula>
+              <label>(8)</label>
+              <mml:math id="mcunodeqto">
+                <mml:mtable displaystyle="true" columnalign="right left" columnspacing="0em" rowspacing="3pt">
+                  <mml:mtr>
+                    <mml:mtd>
+                      <mml:msub>
+                        <mml:mi>θ</mml:mi>
+                        <mml:mrow>
+                          <mml:mi>A</mml:mi>
+                          <mml:mi>i</mml:mi>
+                          <mml:mi>j</mml:mi>
+                          <mml:mo>,</mml:mo>
+                          <mml:mo>,</mml:mo>
+                        </mml:mrow>
+                      </mml:msub>
+                    </mml:mtd>
+                    <mml:mtd>
+                      <mml:mi/>
+                      <mml:mo>=</mml:mo>
+                      <mml:mo>⁡</mml:mo>
+                      <mml:mn>2</mml:mn>
+                      <mml:msup>
+                        <mml:mi>tan</mml:mi>
+                        <mml:mrow>
+                          <mml:mo>−</mml:mo>
+                          <mml:mn>1</mml:mn>
+                        </mml:mrow>
+                      </mml:msup>
+                      <mml:mrow>
+                        <mml:mo>(</mml:mo>
+                        <mml:mo>)</mml:mo>
+                        <mml:msqrt>
+                          <mml:mfrac>
+                            <mml:msub>
+                              <mml:mi>p</mml:mi>
+                              <mml:mrow>
+                                <mml:mn>1</mml:mn>
+                                <mml:mo>,</mml:mo>
+                                <mml:mo>,</mml:mo>
+                                <mml:mi>i</mml:mi>
+                                <mml:mi>j</mml:mi>
+                              </mml:mrow>
+                            </mml:msub>
+                            <mml:msub>
+                              <mml:mi>p</mml:mi>
+                              <mml:mrow>
+                                <mml:mn>0</mml:mn>
+                                <mml:mo>,</mml:mo>
+                                <mml:mo>,</mml:mo>
+                                <mml:mi>i</mml:mi>
+                                <mml:mi>j</mml:mi>
+                              </mml:mrow>
+                            </mml:msub>
+                          </mml:mfrac>
+                        </mml:msqrt>
+                      </mml:mrow>
+                    </mml:mtd>
+                  </mml:mtr>
+                  <mml:mtr>
+                    <mml:mtd/>
+                    <mml:mtd>
+                      <mml:mi/>
+                      <mml:mo>=</mml:mo>
+                      <mml:mo>⁡</mml:mo>
+                      <mml:mn>2</mml:mn>
+                      <mml:msup>
+                        <mml:mi>tan</mml:mi>
+                        <mml:mrow>
+                          <mml:mo>−</mml:mo>
+                          <mml:mn>1</mml:mn>
+                        </mml:mrow>
+                      </mml:msup>
+                      <mml:mrow>
+                        <mml:mo>(</mml:mo>
+                        <mml:mo>)</mml:mo>
+                        <mml:msqrt>
+                          <mml:mfrac>
+                            <mml:mrow>
+                              <mml:mi>P</mml:mi>
+                              <mml:mi>A</mml:mi>
+                              <mml:mi>i</mml:mi>
+                              <mml:mi>j</mml:mi>
+                              <mml:mo>(</mml:mo>
+                              <mml:mo>=</mml:mo>
+                              <mml:mo>∣</mml:mo>
+                              <mml:mo>=</mml:mo>
+                              <mml:mo>,</mml:mo>
+                              <mml:mo>=</mml:mo>
+                              <mml:mo>)</mml:mo>
+                              <mml:mn>1</mml:mn>
+                              <mml:msub>
+                                <mml:mi>S</mml:mi>
+                                <mml:mn>1</mml:mn>
+                              </mml:msub>
+                              <mml:msub>
+                                <mml:mi>S</mml:mi>
+                                <mml:mn>2</mml:mn>
+                              </mml:msub>
+                            </mml:mrow>
+                            <mml:mrow>
+                              <mml:mi>P</mml:mi>
+                              <mml:mi>A</mml:mi>
+                              <mml:mi>i</mml:mi>
+                              <mml:mi>j</mml:mi>
+                              <mml:mo>(</mml:mo>
+                              <mml:mo>=</mml:mo>
+                              <mml:mo>∣</mml:mo>
+                              <mml:mo>=</mml:mo>
+                              <mml:mo>,</mml:mo>
+                              <mml:mo>=</mml:mo>
+                              <mml:mo>)</mml:mo>
+                              <mml:mn>0</mml:mn>
+                              <mml:msub>
+                                <mml:mi>S</mml:mi>
+                                <mml:mn>1</mml:mn>
+                              </mml:msub>
+                              <mml:msub>
+                                <mml:mi>S</mml:mi>
+                                <mml:mn>2</mml:mn>
+                              </mml:msub>
+                            </mml:mrow>
+                          </mml:mfrac>
+                        </mml:msqrt>
+                      </mml:mrow>
+                    </mml:mtd>
+                  </mml:mtr>
+                </mml:mtable>
+              </mml:math>
+            </disp-formula>
+          
+          <p>As a numerical example, using the conditional probability of the previous section defined in <xref ref-type="table" rid="table_3">Table 3</xref> and Eq. (8), we compute each angle explicitly as a function of the state of the node $A<inline-formula>
+  <mml:math id="mkw3da8l6q">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mo>′</mml:mo>
+    </mml:msup>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>(S_1,S_2)=(0,0)$, we have:</p><p>\[ \theta_{A,0,0} =2\tan^{-1}\left(\sqrt{\frac{0.10}{0.90}}\right) =2\tan^{-1}(0.3333) \approx 2(0.3218)=0.643501 \]</p><p>Similar computation can be used for the remaining rotational angles which are shown in <xref ref-type="table" rid="table_4">Table 4</xref>.</p>
+          
+            <table-wrap id="table_4">
+              <label>Table 4</label>
+              <caption>
+                <title>Rotation angles associated with the robot action ($A$)</title>
+              </caption>
+              <table><tr><th ><mml:math id="myzxtxktnx">
+  <mml:msub>
+    <mml:mi>S</mml:mi>
+    <mml:mn>1</mml:mn>
+  </mml:msub>
+</mml:math></th><th ><mml:math id="m716nk7dl8">
+  <mml:msub>
+    <mml:mi>S</mml:mi>
+    <mml:mn>2</mml:mn>
+  </mml:msub>
+</mml:math></th><th >Angle (rad)</th></tr><tr><td >0</td><td >0</td><td >0.643501</td></tr><tr><td >0</td><td >1</td><td >1.570796</td></tr><tr><td >1</td><td >0</td><td >1.772154</td></tr><tr><td >1</td><td >1</td><td >2.690566</td></tr></table>
+            </table-wrap>
+          
+          <p>Step 3. Implementing the conditional dependencies</p><p>This section presents a Qiskit simulation of the Bayesian network introduced earlier. The network contains two binary sensing nodes, <inline-formula>
+  <mml:math id="mxwq0vtss2">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> and <inline-formula>
+  <mml:math id="mi1k72o96m">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula>, and one binary robot decision node, $A<inline-formula>
+  <mml:math id="my8pweioyu">
+    <mml:mo>.</mml:mo>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>B</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+  </mml:math>
+</inline-formula>A=1<inline-formula>
+  <mml:math id="mx4l75rec0">
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>P(A=1)=0.659<inline-formula>
+  <mml:math id="m2ztv104si">
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>:&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>∣</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>I</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>P</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>P</mml:mi>
+    <mml:mi>P</mml:mi>
+    <mml:mi>P</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mtext mathcolor="red">\[</mml:mtext>
+    <mml:mtext mathcolor="red">\]</mml:mtext>
+    <mml:mn>1</mml:mn>
+    <mml:mn>1</mml:mn>
+    <mml:mn>2</mml:mn>
+    <mml:munder>
+      <mml:mo>∑</mml:mo>
+      <mml:mrow>
+        <mml:msub>
+          <mml:mi>S</mml:mi>
+          <mml:mn>1</mml:mn>
+        </mml:msub>
+        <mml:msub>
+          <mml:mi>S</mml:mi>
+          <mml:mn>2</mml:mn>
+        </mml:msub>
+        <mml:mo>,</mml:mo>
+      </mml:mrow>
+    </mml:munder>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula>S_1<inline-formula>
+  <mml:math id="mqnc2qny84">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>S_2$ as the summation indices.</p>
+          <p>In the quantum network representation, the prior probabilities of <inline-formula>
+  <mml:math id="mqapzv5thx">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> and <inline-formula>
+  <mml:math id="mvmv7w7fxq">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> are encoded using rotations, while the conditional probability table of $A<inline-formula>
+  <mml:math id="mv2uv65odi">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>M</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mo>[</mml:mo>
+    <mml:mo>]</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>[</mml:mo>
+    <mml:mo>]</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mn>16</mml:mn>
+    <mml:mn>17</mml:mn>
+  </mml:math>
+</inline-formula>A$ provides the quantum network estimate of the robot's person-following probability.</p><p>Qiskit is used because it provides a modular software framework for constructing, simulating and visualizing quantum networks [<xref ref-type="bibr" rid="ref_21">21</xref>]. The Aer simulator supports local execution of quantum networks, while Qiskit's visualization tools allow direct inspection of network diagrams, measurement histograms and state probabilities [<xref ref-type="bibr" rid="ref_20">20</xref>], [<xref ref-type="bibr" rid="ref_22">22</xref>].</p><p><xref ref-type="fig" rid="fig_1">Figure 1</xref> presents the quantum simulation network representation of the same Bayesian network implemented in Qiskit. The prior probabilities of the sensing variables are encoded using rotations, while the conditional probability table of the robot decision node is implemented using controlled rotation mapping (Appendix details an example walk-through of the above network).</p>
+          
+            <fig id="fig_1">
+              <label>Figure 1</label>
+              <caption>
+                <title>Quantum simulation of a simple Bayesian network</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/10/img_aOQ8d4K4Mz3rvooQ.png"/>
+            </fig>
+          
+        </sec>
+      
+    </sec>
+    <sec sec-type="results">
+      <title>3. Results</title>
+      
+        <sec>
+          
+            <title>3.1. Numerical validation of quantum network</title>
+          
+          <p>To demonstrate the numerical consistency of the quantum network representation of the Bayesian network, the classical inference results are compared with those obtained through quantum network simulation using the Qiskit computational environment. The objective of this comparison is to examine whether the quantum network preserves the probabilistic relationships specified by the original Bayesian network.</p><p>The quantum simulation shown in <xref ref-type="fig" rid="fig_1">Figure 1</xref> is constructed using representations of the two sensory observations and the corresponding robot action. The input sensor representation is based on the prior probability distributions given in <xref ref-type="table" rid="table_1">Table 1</xref> and <xref ref-type="table" rid="table_2">Table 2</xref>. The conditional probabilities associated with the robot action, presented in <xref ref-type="table" rid="table_3">Table 3</xref>, are subsequently mapped into the corresponding rotation angles listed in <xref ref-type="table" rid="table_4">Table 4</xref>. <xref ref-type="fig" rid="fig_2">Figure 2</xref> illustrates the relationship between these conditional probabilities and their associated quantum rotation angles.</p>
+          
+            <fig id="fig_2">
+              <label>Figure 2</label>
+              <caption>
+                <title>Mapping conditional probabilities to target rotation angles</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/10/img_XFVf73CPIBklHEka.png"/>
+            </fig>
+          
+          <p>For the classical Bayesian network, the marginal probability of the robot following the human operator is obtained by marginalizing over all possible configurations of the two sensory observations. <xref ref-type="fig" rid="fig_3">Figure 3</xref> illustrates the individual contributions of these configurations to the resulting marginal probability. For the selected numerical example, the classical probability of the robot following the operator is 0.659, while the probability associated with the wait action is 0.341.</p>
+          
+            <fig id="fig_3">
+              <label>Figure 3</label>
+              <caption>
+                <title>Contributions of sensory configurations to the marginal follow probability</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/10/img_LvCt0QvNlkzfnl9g.png"/>
+            </fig>
+          
+          <p>Two complementary quantum simulation procedures are considered. The first employs exact state vector computation using the Qiskit Statevector class, from which the marginal probability of the action representation is extracted directly. The second employs the Qiskit AerSimulator with a state vector simulation method and 10,000 measurement shots. The simulator and transpiler random seeds are both set to 12682.</p><p> <xref ref-type="table" rid="table_5">Table 5</xref> presents a quantitative comparison between the classical analytical solution, the exact quantum state vector result, and the probability estimated from finite-shot quantum measurements.</p>
+          
+            <table-wrap id="table_5">
+              <label>Table 5</label>
+              <caption>
+                <title>Baseline numerical comparison</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Method</p></th><th colspan="1" rowspan="1"><p><mml:math id="mgdyb7icgo">
+  <mml:mi>P</mml:mi>
+  <mml:mi>A</mml:mi>
+  <mml:mo>(</mml:mo>
+  <mml:mo>=</mml:mo>
+  <mml:mo>)</mml:mo>
+  <mml:mn>1</mml:mn>
+</mml:math></p></th><th colspan="1" rowspan="1"><p>Shots (0 = Exact)</p></th><th colspan="1" rowspan="1"><p>Absolute Error</p></th></tr><tr><td colspan="1" rowspan="1"><p>Classical variable elimination</p></td><td colspan="1" rowspan="1"><p>0.659000</p></td><td colspan="1" rowspan="1"><p>0</p></td><td colspan="1" rowspan="1"><p>0.000000</p></td></tr><tr><td colspan="1" rowspan="1"><p>Qiskit Statevector</p></td><td colspan="1" rowspan="1"><p>0.659000</p></td><td colspan="1" rowspan="1"><p>0</p></td><td colspan="1" rowspan="1"><p>1.110 <mml:math id="m71b6sjtz8">
+  <mml:mo>×</mml:mo>
+</mml:math> 10<mml:math id="m5e470rm3o">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mrow>
+      <mml:mtext>-16</mml:mtext>
+    </mml:mrow>
+  </mml:msup>
+</mml:math></p></td></tr><tr><td colspan="1" rowspan="1"><p>Qiskit Aer</p></td><td colspan="1" rowspan="1"><p>0.659000</p></td><td colspan="1" rowspan="1"><p>10,000</p></td><td colspan="1" rowspan="1"><p>0.000000</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>From an industrial intelligence perspective, this example illustrates how an existing probabilistic robot decision model can be systematically translated into a quantum computational representation while preserving the interpretation of its original sensory and action probability distributions. The purpose of this comparison is to demonstrate numerical equivalence and implementation feasibility rather than to establish a computational advantage over classical Bayesian inference.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.2. Sensitivity to sensing conditions and decision policies</title>
+          
+          <p>To further investigate the numerical consistency and adaptability of the proposed quantum Bayesian network representation, a sensitivity analysis was conducted by introducing three additional parameter settings into the original simulation model. The objective is to examine how changes in sensory observation probabilities and conditional robot decision policies influence the resulting marginal probability of the follow action. The same three-node Bayesian network structure and quantum network architecture are retained throughout the analysis. For each scenario, the classical Bayesian inference result is compared with the corresponding exact Qiskit state vector probability and the probability estimated from finite-shot measurements using Qiskit AerSimulator.</p><p>The first two scenarios investigate variations in the prior probability of the vision-based sensor, <inline-formula>
+  <mml:math id="m678dqzny4">
+    <mml:mi>P</mml:mi>
+    <mml:mo>(</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+    <mml:mn>1</mml:mn>
+  </mml:math>
+</inline-formula>, from its original value of 0.60 to 0.30 and 0.90, respectively, while maintaining the second sensor prior and all conditional action probabilities unchanged. As summarized in <xref ref-type="table" rid="table_6">Table 6</xref>, the classical marginal probability of the follow action decreases from 0.6590 to 0.5195 when the first sensor prior is reduced to 0.30 and increases to 0.7985 when this prior is raised to 0.90. These variations can be interpreted as illustrative changes in the frequency of positive sensory observations associated with operator movements in an industrial environment. In the quantum network implementation, such changes require only an adjustment to the preparation rotation of the corresponding sensor representation, without modifying the controlled rotations associated with the robot action.</p>
+          
+            <table-wrap id="table_6">
+              <label>Table 6</label>
+              <caption>
+                <title>Sensitivity analysis</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Case</p></th><th colspan="1" rowspan="1"><p>Classical</p></th><th colspan="1" rowspan="1"><p>Qiskit Exact</p></th><th colspan="1" rowspan="1"><p>Aer Sampled</p></th><th colspan="1" rowspan="1"><p>Exact Error</p></th><th colspan="1" rowspan="1"><p>Sample Error</p></th></tr><tr><td colspan="1" rowspan="1"><p>Baseline</p></td><td colspan="1" rowspan="1"><p>0.659000</p></td><td colspan="1" rowspan="1"><p>0.659000</p></td><td colspan="1" rowspan="1"><p>0.659000</p></td><td colspan="1" rowspan="1"><p>1.110 <mml:math id="mw6notveoh">
+  <mml:mo>×</mml:mo>
+</mml:math> 10<mml:math id="m9hnxj37b3">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mrow>
+      <mml:mtext>-16</mml:mtext>
+    </mml:mrow>
+  </mml:msup>
+</mml:math></p></td><td colspan="1" rowspan="1"><p>0.000000</p></td></tr><tr><td colspan="1" rowspan="1"><p>Reduced prior</p></td><td colspan="1" rowspan="1"><p>0.519500</p></td><td colspan="1" rowspan="1"><p>0.519500</p></td><td colspan="1" rowspan="1"><p>0.513500</p></td><td colspan="1" rowspan="1"><p>0.000000</p></td><td colspan="1" rowspan="1"><p>0.006000</p></td></tr><tr><td colspan="1" rowspan="1"><p>Increased prior</p></td><td colspan="1" rowspan="1"><p>0.798500</p></td><td colspan="1" rowspan="1"><p>0.798500</p></td><td colspan="1" rowspan="1"><p>0.799500</p></td><td colspan="1" rowspan="1"><p>2.220 <mml:math id="mau11as45s">
+  <mml:mo>×</mml:mo>
+</mml:math> 10<mml:math id="mb475tzz9k">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mrow>
+      <mml:mtext>-16</mml:mtext>
+    </mml:mrow>
+  </mml:msup>
+</mml:math></p></td><td colspan="1" rowspan="1"><p>0.001000</p></td></tr><tr><td colspan="1" rowspan="1"><p>Conservative disagreement</p></td><td colspan="1" rowspan="1"><p>0.549000</p></td><td colspan="1" rowspan="1"><p>0.549000</p></td><td colspan="1" rowspan="1"><p>0.544900</p></td><td colspan="1" rowspan="1"><p>0.000000</p></td><td colspan="1" rowspan="1"><p>0.004100</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>The third scenario considers a more conservative robot decision policy when the two sensory observations disagree. Specifically, the conditional follow probabilities for the configurations <inline-formula>
+  <mml:math id="migenheoj8">
+    <mml:mo>(</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>=</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>1</mml:mn>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+    <mml:mn>0</mml:mn>
+    <mml:mn>1</mml:mn>
+  </mml:math>
+</inline-formula> and <inline-formula>
+  <mml:math id="mosvamo0hc">
+    <mml:mo>(</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mn>1</mml:mn>
+    <mml:mn>0</mml:mn>
+  </mml:math>
+</inline-formula> are both reduced to 0.30, while the remaining conditional probabilities and sensor priors are retained at their original values. Under this modified policy, the marginal probability of the follow action decreases from 0.6590 to 0.5490, as reported in <xref ref-type="table" rid="table_6">Table 6</xref>. Unlike the previous scenarios, this modification requires recalculating the controlled-rotation parameters associated with the action representation, since the conditional probability table has changed.</p><p><xref ref-type="fig" rid="fig_4">Figure 4</xref> provides a graphical comparison of the classical Bayesian results, the exact Qiskit state vector probabilities, and the corresponding finite-shot estimates for the four operating conditions. The exact quantum results are expected to agree with the classical probabilities to numerical precision, demonstrating that the quantum network preserves the specified probabilistic relationships under changes in the model parameters. Small differences between the classical and sampled Qiskit results arise from the statistical variability associated with finite-shot measurements. The magnitude of these differences is quantified by the absolute sampling errors reported in <xref ref-type="table" rid="table_6">Table 6</xref>.</p>
+          
+            <fig id="fig_4">
+              <label>Figure 4</label>
+              <caption>
+                <title>Classical, exact Qiskit and finite-shot follow probabilities for the four cases</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/10/img_lWmrpfvY8EMhtNAW.png"/>
+            </fig>
+          
+          <p>These results illustrate two distinct mechanisms through which changes in industrial sensing and decision-making conditions can be represented within the proposed quantum Bayesian framework. Changes in sensor prior probabilities can be accommodated through adjustments to the sensor-state preparation rotations, whereas changes in the conditional decision policy require recalculation of the action-node controlled rotations. In both cases, the underlying network topology and quantum network architecture remain unchanged. The sensitivity analysis therefore demonstrates the numerical consistency and parameter adaptability of the proposed representation, rather than suggesting a computational advantage over conventional Bayesian inference.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="discussion">
+      <title>4. Discussion</title>
+      <p>The primary objective of this study was to investigate how a classical Bayesian network, commonly used for probabilistic reasoning and decision-making, can be represented and simulated using a quantum computational framework. Rather than proposing a new quantum inference algorithm, the intention was to provide an accessible and systematic illustration of the relationship between classical conditional probabilities, quantum probability amplitudes, and the corresponding quantum mapping operations. The study was motivated by intelligent decision-making in industrial human–robot interaction, where robots must interpret uncertain sensory observations and select appropriate actions. A simplified operator-following mobile robot was considered as a representative application, in which two sensory observations contribute to the probabilistic selection of a follow or wait action.</p><p>An important aspect of the proposed approach is the direct correspondence between the structure of the classical Bayesian network and its quantum network representation. The prior probabilities associated with the two sensory observations are encoded through single rotations, while the conditional probability distribution governing the robot action is represented through controlled rotations. The numerical example demonstrates how the conditional probability table can be systematically translated into a sequence of quantum mappings without altering the probabilistic relationships defined by the original Bayesian model. This construction provides an accessible introduction to quantum Bayesian representations for readers familiar with probabilistic engineering models but less familiar with quantum network implementation.</p><p>The contribution of this study should also be considered in relation to existing research. The earlier work presented in the study [<xref ref-type="bibr" rid="ref_13">13</xref>] examined Bayesian network formulations and their extensions for robot decision-making. The present study builds upon this application-oriented perspective by providing an explicit quantum network implementation of a representative sensory-driven robot decision problem. The quantum network construction principles investigated in the study [<xref ref-type="bibr" rid="ref_16">16</xref>], together with related applications of quantum Bayesian procedures to industrial risk analysis in the study [<xref ref-type="bibr" rid="ref_17">17</xref>], provide important methodological context. The present contribution is distinguished primarily by its emphasis on an accessible numerical derivation, a direct interpretation of the quantum mapping parameters in terms of robot sensing and action probabilities, and a comparative simulation study involving changes in sensing conditions and decision policies. Accordingly, the contribution is best characterized as an application-oriented demonstration and verification of established quantum computational principles rather than the development of a fundamentally new quantum Bayesian algorithm.</p><p>Several limitations of the present study should be recognized. First, the adopted Bayesian network is intentionally simple, consisting of two binary sensory variables and one binary action variable. Although this structure is sufficient to illustrate the essential computational principles, practical industrial human–robot interaction may require additional sensory inputs, temporal dependencies, contextual information, and more complex decision policies. Second, the prior and conditional probabilities used in the numerical examples are illustrative model parameters rather than values obtained from calibrated industrial sensor measurements. Consequently, the numerical results demonstrate the behavior of the proposed computational representation but do not establish the performance, reliability, or safety of a physical robotic system. Third, the simulations are based on ideal quantum circuit operations and do not account for hardware noise, gate imperfections, or limitations associated with implementation on physical quantum processors.</p>
+    </sec>
+    <sec sec-type="">
+      <title>5. Future work</title>
+      <p>Future research may extend the present framework to larger Bayesian networks involving additional sensors, contextual variables, and sequential robot decisions. Experimental studies using calibrated sensor measurements and physical robotic platforms would also be valuable for evaluating its applicability under realistic industrial operating conditions. Further investigations may examine complex quantum amplitudes, relative phases, and alternative measurement operations, provided that their interpretation and potential benefits for robot decision-making are established through appropriate theoretical and experimental comparisons.</p><p>The present model treats the two sensing nodes as independent. In practice, vision-based and proximity observations of the same operator may be correlated, for example when a single obstruction affects both sensors. A natural extension is to allow a joint distribution of the two observations, which in the quantum network would require the second sensor representation to be prepared conditionally on the first. It would then be possible to examine how the follow probability under each decision policy changes when the agreement between the sensors varies while their individual detection rates remain fixed.</p><p>The conservative policy in Section 3.2 lowers the overall follow probability, but a lower follow probability is not in itself evidence of a better decision. Some of the avoided follow commands would occur while the operator is stationary, whereas others would occur while the operator is moving. Separating these two outcomes requires independent labels of operator motion and an estimate of the relative cost of an unnecessary follow command and a missed one. A cost-based comparison of this kind, using synchronized sensor records collected along an industrial transport route, could indicate when a more cautious policy is justified.</p>
+    </sec>
+    <sec sec-type="conclusions">
+      <title>6. Conclusions</title>
+      <p>This study presented a systematic and application-oriented procedure for constructing and simulating a simple quantum Bayesian network for industrial human–robot interaction. Using an illustrative operator-following robot scenario, the work demonstrated how the prior and conditional probabilities of a classical Bayesian network can be translated into quantum state-preparation and controlled-rotation operations. The principal intention was to establish a transparent connection between familiar probabilistic decision models and their corresponding quantum network implementations, rather than to propose a new quantum inference algorithm.</p><p>The main contribution of this work lies in providing an accessible numerical demonstration of quantum Bayesian network construction and its interpretation within an industrial robot decision-making context. The agreement between classical and quantum simulation results establishes the consistency of the adopted representation, while the sensitivity examples illustrate its parameter adaptability. These findings provide a foundation for understanding the implementation of established quantum computational principles in probabilistic robot decision models, without implying a computational advantage over conventional Bayesian inference.</p>
+    </sec>
+  </body>
+  <back>
+    <ack>
+      <title>Acknowledgments</title>
+      
+    </ack>
+    <app-group>
+      <app>
+        <title>Appendix</title>
+        <p>The conditional dependence of $A$ on $S_1$ and $S_2$ is established through the required rotations, which are decomposed into a sequence of base and conditional increments as shown in the study [<xref ref-type="bibr" rid="ref_16">16</xref>]: (a) a base rotation $R_y(\theta_{00})$, (b) a controlled-$R_y$ mapping conditioned on $S_1=1$ with angle $\theta_{10}-\theta_{00}$, (c) a controlled-$R_y$ mapping conditioned on $S_2=1$ with angle $\theta_{01}-\theta_{00}$, and (d) a doubly-controlled correction rotation with angle $\theta_{11}-\theta_{10}-\theta_{01}+\theta_{00}$, applied when $S_1=1$ and $S_2=1$. This construction ensures that for each parent configuration $(S_1,S_2)$, the accumulated rotation equals $\theta_{ij}$.</p><p>From the classical Bayesian network of the previous section, we recall:</p><p text-center>$\begin{array}{ll}P(A=1 \mid 0,0)=0.10, &amp; P(A=1 \mid 0,1)=0.50 \\ P(A=1 \mid 1,0)=0.60, &amp; P(A=1 \mid 1,1)=0.95\end{array}$</p><p>These map to rotation angles approximately:</p><p text-center>$\begin{array}{ll}\theta_{A, 0,0} \approx 0.6435, &amp; \theta_{A, 0,1} \approx 1.5708 \\ \theta_{A, 1,0} \approx 1.7722, &amp; \theta_{A, 1,1} \approx 2.6906\end{array}$</p><p>Thus, the simulation network starts with a small base rotation of $0.64$ rad corresponding to weak evidence for following when no sensor is active. Controlled rotations then incrementally increase this angle as evidence from $S_1$ and $S_2$ becomes stronger. When both sensors are active, the total rotation reaches $\theta_{11}$, corresponding to a high follow probability of 0.95.</p><p>The correctness of this construction relies on a key property of single-axis rotations. The $R_y(\theta)$ mapping is defined as:</p><p text-center>\[ R_y(\theta)=e^{-i\frac{\theta}{2}Y} \]</p><p>$Y$ is the Pauli-Y matrix. Because all rotations are generated by the same operator, they commute and combine additively:</p><p text-center>\[ R_y(\alpha)R_y(\beta)=R_y(\alpha+\beta) \]</p><p>This ensures that sequentially applied rotations accumulate their angles. For example, when $(S_1,S_2)=(1,1)$, the total applied rotation is:</p><p text-center>$\begin{aligned} &amp; \theta_{A, 0,0}+\left(\theta_{A, 1,0}-\theta_{A, 0,0}\right) \\ &amp; +\left(\theta_{A, 0,1}-\theta_{A, 0,0}\right) \\ &amp; +\left(\theta_{A, 1,1}-\theta_{A, 1,0}-\theta_{A, 0,1}+\theta_{A, 0,0}\right) \\ &amp; =\theta_{11}\end{aligned}$</p><p>To further illustrate that sequential rotations accumulate correctly, consider the configuration $(S_1,S_2)=(1,0)$. From the mapping construction, the applied rotations are $R_y(\theta_{00})$ and $R_y(\theta_{10}-\theta_{00})$ (since $S_1=1$), while no rotation associated with $S_2$ is applied because $S_2=0$. The total accumulated rotation is therefore:</p><p text-center>\[ \theta_{00}+\theta_{10}-\theta_{00}=\theta_{10} \]</p><p>Using the values from the classical Bayesian network, we obtain:</p><p text-center>\[ \theta_{A,0,0}\approx 0.64,\qquad \theta_{A,1,0}\approx 1.77 \]</p><p text-center>\[ 0.64+1.77-0.64=1.77=\theta_{A,1,0} \]</p><p>The measurement probability is:</p><p text-center>\[ P(A=1\mid S_1=1,S_2=0) =\sin^2\left(\frac{\theta_{A,1,0}}{2}\right) =0.60 \]</p><p>It exactly matches the corresponding entry in the classical conditional probability table.</p>
+      </app>
+    </app-group>
+    <notes>
+      <title>Author Contributions</title>
+      
+    </notes>
+    <notes>
+      <title>Funding</title>
+      
+    </notes>
+    <notes>
+      <title>Informed Consent Statement</title>
+      
+    </notes>
+    <notes>
+      <title>Data Availability Statement</title>
+      <p>The numerical data supporting the findings of this study are included within the article. The simulation code is available from the corresponding author upon reasonable request.</p>
+    </notes>
+    <notes notes-type="COI-statement">
+      <title>Conflicts of Interest</title>
+      <p>The author declares no conflicts of interest.</p>
+    </notes>
+    <ref-list>
+      <title>References</title>
+      <ref id="ref_1">
+        <label>1.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Thrun</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Burgard</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Fox</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <source>Probabilistic Robotics</source>
+          <publisher-name>Cambridge, MA: MIT Press</publisher-name>
+          <year>2005</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_2">
+        <label>2.</label>
+        <element-citation publication-type="journal">
+          <article-title>Markov localization for mobile robots in dynamic environments</article-title>
+          <page-range>391-427</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Fox</surname>
+              <given-names>Dieter</given-names>
+            </name>
+            <name>
+              <surname>Burgard</surname>
+              <given-names>Wolfram</given-names>
+            </name>
+            <name>
+              <surname>Thrun</surname>
+              <given-names>Sebastian</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1613/jair.616</pub-id>
+          <source>J. Artif. Intell. Res.</source>
+          <volume>11</volume>
+          <year>1999</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_3">
+        <label>3.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Pearl</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <source>Probabilistic Reasoning in Intelligent Systems: Networks of Plausible Inference</source>
+          <publisher-name>San Mateo, CA: Morgan Kaufmann</publisher-name>
+          <year>1988</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_4">
+        <label>4.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Murphy</surname>
+              <given-names>R. R.</given-names>
+            </name>
+          </person-group>
+          <source>Introduction to AI Robotics (2nd ed.)</source>
+          <publisher-name>Cambridge, MA: MIT Press</publisher-name>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_5">
+        <label>5.</label>
+        <element-citation publication-type="journal">
+          <article-title>Bayesian learning for the robust verification of autonomous robots</article-title>
+          <page-range>18</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zhao</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Gerasimou</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Calinescu</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Imrie</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Robu</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Flynn</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1038/s44172-024-00162-y</pub-id>
+          <source>Commun. Eng.</source>
+          <volume>3</volume>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_6">
+        <label>6.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>von Neumann</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <source>Mathematical Foundations of Quantum Mechanics</source>
+          <publisher-name>Princeton, NJ: Princeton University Press</publisher-name>
+          <year>1955</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_7">
+        <label>7.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Busemeyer</surname>
+              <given-names>J. R.</given-names>
+            </name>
+            <name>
+              <surname>Bruza</surname>
+              <given-names>P. D.</given-names>
+            </name>
+          </person-group>
+          <source>Quantum Models of Cognition and Decision</source>
+          <publisher-name>Cambridge, UK: Cambridge University Press</publisher-name>
+          <year>2012</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_8">
+        <label>8.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Khrennikov</surname>
+              <given-names>A. Y.</given-names>
+            </name>
+          </person-group>
+          <source>Ubiquitous Quantum Structure: From Psychology to Finance (1st ed.)</source>
+          <publisher-name>Berlin and Heidelberg: Springer</publisher-name>
+          <year>2010</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_9">
+        <label>9.</label>
+        <element-citation publication-type="journal">
+          <article-title>Quantum probability and quantum decision-making</article-title>
+          <issue>2058</issue>
+          <page-range>20150100</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Yukalov</surname>
+              <given-names>V. I.</given-names>
+            </name>
+            <name>
+              <surname>Sornette</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1098/rsta.2015.0100</pub-id>
+          <source>Philos. Trans. R. Soc. A</source>
+          <volume>374</volume>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_10">
+        <label>10.</label>
+        <element-citation publication-type="thesis">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Moreira</surname>
+              <given-names>C. A. P.</given-names>
+            </name>
+          </person-group>
+          <article-title>Quantum probabilistic graphical models for cognition and decision</article-title>
+          <source>, undefined</source>
+          <year>2017</year>
+          <publisher-name>Instituto Superior Técnico, Universidade de Lisboa, Lisbon, Portugal</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_11">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <article-title>Applications of quantum probability amplitude in decision support systems</article-title>
+          <issue>1</issue>
+          <page-range>5532174</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Payandeh</surname>
+              <given-names>Shahram</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1155/2023/5532174</pub-id>
+          <source>Appl. Comput. Intell. Soft Comput.</source>
+          <volume>2023</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_12">
+        <label>12.</label>
+        <element-citation publication-type="journal">
+          <article-title>Quantum-like Bayesian networks for modeling decision making</article-title>
+          <page-range>11</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Moreira</surname>
+              <given-names>Catarina</given-names>
+            </name>
+            <name>
+              <surname>Wichert</surname>
+              <given-names>Andreas</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3389/fpsyg.2016.00011</pub-id>
+          <source>Front. Psychol.</source>
+          <volume>7</volume>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_13">
+        <label>13.</label>
+        <element-citation publication-type="journal">
+          <article-title>Analysis of a simple Bayesian network and its extensions to robot decision making</article-title>
+          <issue>2</issue>
+          <page-range>3083-3094</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Payandeh</surname>
+              <given-names>Shahram</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.59934/jaiea.v5i2.2049</pub-id>
+          <source>J. Artif. Intell. Eng. Appl.</source>
+          <volume>5</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_14">
+        <label>14.</label>
+        <element-citation publication-type="journal">
+          <article-title>Quantum graphical models and belief propagation</article-title>
+          <issue>8</issue>
+          <page-range>1899-1946</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Leifer</surname>
+              <given-names>Matthew S.</given-names>
+            </name>
+            <name>
+              <surname>Poulin</surname>
+              <given-names>David</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.aop.2007.10.001</pub-id>
+          <source>Ann. Phys.</source>
+          <volume>323</volume>
+          <year>2008</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_15">
+        <label>15.</label>
+        <element-citation publication-type="journal">
+          <article-title>Quantum Bayesian nets</article-title>
+          <issue>3</issue>
+          <page-range>295-337</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Tucci</surname>
+              <given-names>Robert R.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1142/S0217979295000148</pub-id>
+          <source>Int. J. Mod. Phys. B</source>
+          <volume>9</volume>
+          <year>1995</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_16">
+        <label>16.</label>
+        <element-citation publication-type="journal">
+          <article-title>Quantum circuit representation of Bayesian networks</article-title>
+          <page-range>114768</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Borujeni</surname>
+              <given-names>S. E.</given-names>
+            </name>
+            <name>
+              <surname>Nannapaneni</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Nguyen</surname>
+              <given-names>N. H.</given-names>
+            </name>
+            <name>
+              <surname>Behrman</surname>
+              <given-names>E. C.</given-names>
+            </name>
+            <name>
+              <surname>Steck</surname>
+              <given-names>J. E.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.eswa.2021.114768</pub-id>
+          <source>Expert Syst. Appl.</source>
+          <volume>176</volume>
+          <year>2021</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_17">
+        <label>17.</label>
+        <element-citation publication-type="journal">
+          <article-title>A Bayesian-network-based quantum procedure for failure risk analysis</article-title>
+          <page-range>13</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Carrascal</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Botella</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Barrio</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Kremer</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1140/epjqt/s40507-023-00171-4</pub-id>
+          <source>EPJ Quantum Technol.</source>
+          <volume>10</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_18">
+        <label>18.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Nielsen</surname>
+              <given-names>M. A.</given-names>
+            </name>
+            <name>
+              <surname>Chuang</surname>
+              <given-names>I. L.</given-names>
+            </name>
+          </person-group>
+          <source>Quantum Computation and Quantum Information</source>
+          <publisher-name>Cambridge, UK: Cambridge University Press</publisher-name>
+          <year>2010</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_19">
+        <label>19.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Landsman</surname>
+              <given-names>N. P.</given-names>
+            </name>
+          </person-group>
+          <article-title>Born rule and its interpretation</article-title>
+          <source>Compendium of Quantum Physics: Concepts, Experiments, History and Philosophy</source>
+          <publisher-name>Berlin and Heidelberg: Springer</publisher-name>
+          <year>2009</year>
+          <page-range>64-70</page-range>
+          <pub-id pub-id-type="doi">10.1007/978-3-540-70626-7_20</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="ref_20">
+        <label>20.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mykhailova</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <source>Quantum Programming in Depth: Solving Problems with Q# and Qiskit</source>
+          <publisher-name>Shelter Island, NY: Manning Publications</publisher-name>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_21">
+        <label>21.</label>
+        <element-citation publication-type="webpage">
+          <article-title>Qiskit documentation</article-title>
+        </element-citation>
+      </ref>
+      <ref id="ref_22">
+        <label>22.</label>
+        <element-citation publication-type="webpage">
+          <article-title>AerSimulator</article-title>
+        </element-citation>
+      </ref>
+    </ref-list>
+  </back>
+</article>
