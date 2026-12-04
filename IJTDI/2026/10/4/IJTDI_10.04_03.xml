@@ -1,0 +1,3405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN" "JATS-journalpublishing1-3.dtd">
+<article xml:lang="en" dtd-version="1.3" article-type="research-article" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+  <front>
+    <journal-meta>
+      <journal-id journal-id-type="publisher-id">IJTDI</journal-id>
+      <journal-id journal-id-type="doi">10.56578</journal-id>
+      <journal-title-group>
+        <journal-title>International Journal of Transport Development and Integration</journal-title>
+        <abbrev-journal-title abbrev-type="issn">Int. J. Transp. Dev. Integr.</abbrev-journal-title>
+        <abbrev-journal-title abbrev-type="publisher">IJTDI</abbrev-journal-title>
+      </journal-title-group>
+      <issn publication-format="electronic">2058-8313</issn>
+      <issn publication-format="print">2058-8305</issn>
+      <publisher>
+        <publisher-name>Acadlore</publisher-name>
+      </publisher>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="publisher-id">AR-Jq28SZHp2ACTlrLMCIaQb2KYoICwyzBG</article-id>
+      <article-id pub-id-type="doi">10.56578/ijtdi100403</article-id>
+      <article-categories>
+        <subj-group>
+          <subject>Articles</subject>
+        </subj-group>
+      </article-categories>
+      <title-group>
+        <article-title>Short-Term Passenger Flow Prediction of Urban Metro Based on Adaptive Fusion of Long Short-Term Memory-Transformer Dual Branches</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author" rid="aff_1">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0009-0009-2098-2391</contrib-id>
+          <name>
+            <surname>Liang</surname>
+            <given-names>Songzhe</given-names>
+          </name>
+          <email>2695286486@qq.com</email>
+        </contrib>
+        <contrib contrib-type="author" rid="aff_1">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0000-0001-6524-0038</contrib-id>
+          <name>
+            <surname>Liu</surname>
+            <given-names>Zhifeng</given-names>
+          </name>
+          <email>zfliu@ecut.edu.cn</email>
+        </contrib>
+        <aff id="aff_1">School of Artificial Intelligence and Information Engineering, East China University of Technology, 330013 Nanchang, China</aff>
+      </contrib-group>
+      <pub-date publication-format="electronic" date-type="pub">
+        <day>17</day>
+        <month>11</month>
+        <year>2026</year>
+      </pub-date>
+      <volume>10</volume>
+      <issue>4</issue>
+      <fpage>725</fpage>
+      <lpage>739</lpage>
+      <page-range>725-739</page-range>
+      <history>
+        <date date-type="received">
+          <day>26</day>
+          <month>09</month>
+          <year>2026</year>
+        </date>
+        <date date-type="accepted">
+          <day>26</day>
+          <month>10</month>
+          <year>2026</year>
+        </date>
+      </history>
+      <permissions>
+        <copyright-statement>©2026 by the author(s)</copyright-statement>
+        <copyright-year>2026</copyright-year>
+        <license license-type="open-access" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+          <license-p> Published by Acadlore Publishing Services Limited, Hong Kong. This article is available for free download and can be reused and cited, provided that the original published version is credited, under the CC BY 4.0 license.</license-p>
+        </license>
+      </permissions>
+      <abstract><p>Metro passenger flow combines a periodic commuting baseline with pulse peaks induced by multiple factors, and it therefore exhibits a dual-source statistical structure: a stable time series during off-peak periods and event-driven peak surges during event periods. To deal with this dual-source structure, we propose a short-term metro passenger flow prediction method that adaptively fuses two different encoding branches. The first is a historical time-series branch, in which we feed a long short-term memory (LSTM) network and a Transformer encoder with past flow records to learn the periodic regularity of passenger flow. The second is a future event branch, in which we apply one-hot encoding to external factors such as holiday features and predictable event features and use a Transformer to capture how scheduled exogenous events shift passenger flow away from its regular pattern. To combine the two branches, we introduce an event-aware Sigmoid gating mechanism that learns an adaptive weight for each branch according to the external event attributes. When no external event occurs, this gate assigns most of the weight to the historical time-series branch; when an external event is expected to trigger a peak, it increases the contribution of the future event branch. It outperforms every single branch for the direct multi-step 30-day-ahead passenger flow prediction task. Averaged over five independent runs, its Mean Absolute Error (MAE), Root Mean Square Error (RMSE) and Mean Absolute Percentage Error (MAPE) on the test set are 133,700 $\pm$ 4,200 passengers, 176,800 $\pm$ 5,700 passengers and 12.35 $\pm$ 0.31%, respectively, which are lower than those of every single branch and of the compared baselines.</p></abstract>
+      <kwd-group>
+        <kwd>Metro passenger flow prediction</kwd>
+        <kwd>Long short-term memory</kwd>
+        <kwd>Transformer</kwd>
+        <kwd>Dual-branch fusion</kwd>
+        <kwd>Gating mechanism</kwd>
+      </kwd-group>
+      <counts>
+        <count count-type="contributors" count="2"/>
+        <fig-count count="9"/>
+        <table-count count="6"/>
+        <ref-count count="20"/>
+      </counts>
+    </article-meta>
+  </front>
+  <body>
+    <sec sec-type="intro">
+      <title>1. Introduction</title>
+      <p>With the rapid development of urbanization, the metro, as an essential component of public transportation, plays a crucial role in alleviating traffic congestion and improving the urban transport environment. Meanwhile, the rapidly growing passenger flow has imposed higher demands on efficient dispatching and rational resource allocation by relevant authorities [<xref ref-type="bibr" rid="ref_1">1</xref>]. In this context, short-term passenger flow prediction at the metro serves as a critical foundation for metro capacity dispatching and allocation [<xref ref-type="bibr" rid="ref_2">2</xref>].</p><p>In recent years, deep learning methods have been extensively studied and applied to urban rail transit passenger flow prediction [<xref ref-type="bibr" rid="ref_3">3</xref>], [<xref ref-type="bibr" rid="ref_4">4</xref>]. Such models tend to optimize toward reducing Root Mean Square Error (RMSE), making them more sensitive to absolute errors in high-passenger-flow intervals [<xref ref-type="bibr" rid="ref_5">5</xref>]. However, under this training paradigm, the overall Mean Absolute Percentage Error (MAPE) remains at a relatively high level.</p><p>The Transformer architecture, centered on self-attention [<xref ref-type="bibr" rid="ref_6">6</xref>], [<xref ref-type="bibr" rid="ref_7">7</xref>], excels at capturing long-range global dependencies within time series and is well suited for modeling weekly periodic passenger flow patterns. Existing studies often combine the Transformer with local feature extractors such as the Temporal Convolutional Network (TCN) of Bai et al. [<xref ref-type="bibr" rid="ref_8">8</xref>] to build hybrid temporal frameworks that capture both local details and global correlations [<xref ref-type="bibr" rid="ref_9">9</xref>]. Du et al. [<xref ref-type="bibr" rid="ref_10">10</xref>] integrated the Graph Convolutional Network (GCN) with a transformer to construct a ResNet-GCN-Transformer model for multi-time-granularity metro short-term passenger flow prediction. Chen and Cui [<xref ref-type="bibr" rid="ref_11">11</xref>] proposed a passenger flow prediction model that fuses GCN with an improved Informer.</p><p>Although these composite network structures enhance feature extraction capability and increase model parameter count, they still rely on a single loss function for training, which fails to fundamentally resolve the bi-objective optimization conflict between peak and off-peak prediction.</p><p>To address the bi-objective optimization conflict in metro passenger flow prediction—where prediction accuracy for stable intervals and peak intervals cannot be simultaneously optimized—this paper proposes a dual-branch adaptive fusion prediction model based on event-aware explicit gating decisions. The model architecture consists of two different branches and one gating unit:</p><p>(1) Historical time-series branch: Based on historical passenger flow time series, this branch adopts a long short-term memory (LSTM)-Transformer structure to mine inherent periodic and stable evolutionary patterns. It focuses on fitting steady passenger flow under disturbance-free scenarios, maintains prediction stability for baseline states, and avoids abnormal prediction fluctuations caused by external feature interference.</p><p>(2) Future event branch: This branch performs one-hot encoding and deep feature learning on multi-dimensional exogenous features, including holiday features and predictable event features. It captures nonlinear flow variations and periodic surges driven by external events, optimizes the fitting accuracy of event-induced passenger flow peaks, and compensates for the inability of pure time-series models to capture event-induced flow changes.</p><p>(3) Event-aware Sigmoid gating unit: Different from traditional implicit black-box fusion methods, this model introduces explicit event prior knowledge as the guiding signal and adopts constrained training. The Sigmoid gating unit dynamically adjusts dual-branch weights according to predefined event states. The model prioritizes temporal periodic rules under normal conditions and strengthens event feature modeling when pre-planned external factors induce flow variations.</p><p>This divide-and-conquer modeling framework realizes error complementary fusion guided by traffic domain priors. It mitigates the inherent optimization contradiction between stable interval fitting and peak value prediction existing in conventional single-branch models, as further supported by subsequent ablation experiments.</p>
+    </sec>
+    <sec sec-type="">
+      <title>2. Influencing factors of metro passenger flow</title>
+      
+        <sec>
+          
+            <title>2.1. Temporal features</title>
+          
+          <p>Temporal regularity is the core endogenous feature governing metro passenger flow evolution. <xref ref-type="fig" rid="fig_1">Figure 1</xref> shows the weekly passenger flow patterns of three metro lines, revealing obvious weekly periodicity with lower ridership on workdays and higher volumes on weekends. Conventional approaches construct samples by segmenting the series into fixed-length windows, which breaks the continuity of the series and fragments the weekly cycle across samples. In this paper, we apply a refined time encoding that represents temporal information directly to solve this problem. With complete input sequences retained, the model adaptively learns weekly periodicity and long-term evolutionary rules, enhancing its ability to fit steady-state passenger-flow temporal regularities.</p>
+          
+            <fig id="fig_1">
+              <label>Figure 1</label>
+              <caption>
+                <title>Weekly variation pattern of passenger flow</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_bXcizRQF1l9AZKKr.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.2. Climatic features</title>
+          
+          <p>Meteorological conditions are crucial external factors affecting residents’ metro travel willingness [<xref ref-type="bibr" rid="ref_12">12</xref>], [<xref ref-type="bibr" rid="ref_13">13</xref>]. Variations in temperature and precipitation directly change public travel preferences. Fine weather facilitates commuting and sightseeing trips, whereas adverse weather restricts outdoor travel and alters the temporal distribution of metro passenger flow. Unlike periodic passenger flow patterns, climatic factors exhibit strong randomness. Despite their relatively weak overall influence, extreme weather can trigger abrupt and irregular passenger flow variations.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.3. Holiday features</title>
+          
+          <p>Holiday features are vital categorical features for distinguishing rigid commuter flow and flexible leisure flow [<xref ref-type="bibr" rid="ref_14">14</xref>], serving as core event variables that trigger structural changes in metro passenger flow. Workday passenger flow is dominated by regular commuting trips with stable trends and obvious peak-valley characteristics. In comparison, holiday and weekend passenger flow mainly consists of tourism, shopping, and visiting activities, presenting shifted peak hours and longer fluctuation durations. Such significant pattern differences between working and non-working days easily induce prediction bias in conventional time-series models. The incorporation of holiday features effectively differentiates rigid and flexible travel scenarios, enabling the model to accurately capture holiday-induced flow surges and peak shifts. This compensates for the poor adaptability of pure time-series methods in special-date scenarios. <xref ref-type="fig" rid="fig_2">Figure 2</xref> visualizes the holiday-driven passenger flow variations of three typical metro lines.</p>
+          
+            <fig id="fig_2">
+              <label>Figure 2</label>
+              <caption>
+                <title>Variation of passenger flow under holiday period effects</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_y10u6INB2MnWYA0m.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.4. Land-use context and predictable event features</title>
+          
+          <p><inline-formula>
+  <mml:math id="mcw0dplwng">
+    <mml:mo>∙</mml:mo>
+  </mml:math>
+</inline-formula> Land-use context features. Land-use composition defines the functional attributes of an area and is a well-established determinant of metro travel demand [<xref ref-type="bibr" rid="ref_15">15</xref>]. It shapes the level and composition of demand rather than its day-to-day fluctuation: residential and industrial land supports regular commuting, whereas commercial, catering and scenic land supports leisure travel that varies over weekends and holidays. We represent it by the shares of each land-use category, aggregated at the city level, and each prediction sample is associated with the composition in effect on its target date. Because the composition describes the functional profile of the study area rather than the conditions of a particular day, we treat it as a near-static context input rather than an event signal; how it is handled in feature screening is described in Section 4.2. <xref ref-type="fig" rid="fig_3">Figure 3</xref> illustrates the spatial distribution of land-use categories in the study area.</p>
+          
+            <fig id="fig_3">
+              <label>Figure 3</label>
+              <caption>
+                <title>Spatial distribution of land-use categories in the study area</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_bDZ0PeyFLYmrFUzb.png"/>
+            </fig>
+          
+          <p><inline-formula>
+  <mml:math id="m1hpsn49y0">
+    <mml:mo>∙</mml:mo>
+  </mml:math>
+</inline-formula> Predictable event features. These describe date-specific occurrences that are scheduled in advance, such as concerts, sports competitions, and other pre-planned large-scale activities [<xref ref-type="bibr" rid="ref_16">16</xref>]. Unlike the land-use context features, they vary from day to day and are fully known before the forecasting time, so they indicate which days are likely to depart from the regular weekly pattern. Together with holiday features, they form the event inputs of the future event branch and the event labels used by the gating constraint, and they are the features assessed by the correlation screening in Section 4.2.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>3. Prediction model and evaluation design</title>
+      <p>This section elaborates on the architecture of the proposed dual-branch prediction model and the corresponding evaluation design. First, we introduce the basic LSTM and Transformer modules as foundational feature extractors. Then, we describe the dual-branch encoding structure and the adaptive gating fusion module, which integrates historical time-series information and predictable exogenous features for metro passenger flow modeling. Finally, we give the definition of the composite loss function and prediction evaluation metrics used in this study.</p>
+      
+        <sec>
+          
+            <title>3.1. Architecture of the prediction model</title>
+          
+          
+            <sec>
+              
+                <title>3.1.1 Long short-term memory neural network</title>
+              
+              <p>The LSTM neural network (<xref ref-type="fig" rid="fig_4">Figure 4</xref>) introduces a gating-based regulation mechanism into recurrent neural networks. It employs control units including the forget gate, input gate, and output gate to finely manage the information flow inside the network, alleviating gradient anomalies during deep training and effectively modeling long-range dependencies within time series. Therefore, it can learn the periodic dependencies of passenger flow series and capture local temporal variation characteristics of passenger flow evolution over time. Its core structure is described as follows.</p>
+              
+                <fig id="fig_4">
+                  <label>Figure 4</label>
+                  <caption>
+                    <title>Structure of the long short-term memory neural network</title>
+                  </caption>
+                  <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_Jx9BHGwnXlKb83uD.png"/>
+                </fig>
+              
+              <p>The LSTM network captures short-term temporal dependencies of passenger flow through the collaborative work of four components, namely the forget gate, the input gate, the memory cell, and the output gate: </p><p>(1) The forget gate adaptively discards outdated, time-insensitive historical travel information.</p><p>(2) The input gate increases the update weight of key temporal features to effectively learn local flow variations such as sudden peaks and drops.</p><p>(3) The memory cell persistently retains long-term daily travel patterns and multi-day flow trends to sustain stable temporal states.</p><p>(4) The output gate filters valid temporal features based on optimized memory information and feeds refined hidden states into the subsequent Transformer module.</p><p>Taken together, these gates allow the LSTM to capture the short-term temporal dependencies of passenger flow and to pass a refined hidden-state representation, rich in local temporal information, to the Transformer encoder.</p>
+            </sec>
+          
+          
+            <sec>
+              
+                <title>3.1.2 Transformer</title>
+              
+              <p>Transformer is a self-attention-based deep learning architecture that discards recurrent and convolutional structures to build global input-output dependencies. It performs parallel feature learning via self-attention and feed-forward networks, enabling efficient capture of complex sequence correlations and long-range temporal dependencies. This architecture well characterizes the intricate cross-time-step coupling relationships among metro passenger flow, historical fluctuations, periodic patterns and external events, and effectively mines the implicit evolutionary rules of time-series passenger flow data. This paper employs the Transformer encoder for local and global feature modeling, which is embedded in both the historical time-series branch and the future event branch to achieve fine-grained dual-branch feature representation. The core network structure is described in <xref ref-type="fig" rid="fig_5">Figure 5</xref>.</p>
+              
+                <fig id="fig_5">
+                  <label>Figure 5</label>
+                  <caption>
+                    <title>Structure of the transformer network</title>
+                  </caption>
+                  <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_eEagzUr02keLI_Z4.png"/>
+                </fig>
+              
+              <p>(1) Attention Mechanism. The attention mechanism serves as the core component for the Transformer to extract deep features. By constructing dynamic correlation weights between different positions in the time series, it enables the model to autonomously focus on critical temporal segments and key event features, effectively improving the capture of long-range passenger flow dependencies. Its calculation procedure consists of three core steps: (a) Vector projection generation: a linear transformation is performed on the input features of each branch via three groups of trainable projection matrices to generate the query vector $Q<inline-formula>
+  <mml:math id="mfmfg60ptc">
+    <mml:mo>,</mml:mo>
+    <mml:mi>k</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+  </mml:math>
+</inline-formula>K<inline-formula>
+  <mml:math id="muy8i97lcm">
+    <mml:mo>,</mml:mo>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+  </mml:math>
+</inline-formula>V<inline-formula>
+  <mml:math id="mads6kc6rb">
+    <mml:mo>;</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>:</mml:mo>
+    <mml:mi>b</mml:mi>
+    <mml:mi>C</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+  </mml:math>
+</inline-formula>Q<inline-formula>
+  <mml:math id="mn2aaow9rl">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>K<inline-formula>
+  <mml:math id="mebywihu0k">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>S</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>W</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mo>,</mml:mo>
+    <mml:mo>;</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>:</mml:mo>
+  </mml:math>
+</inline-formula>V$ is weighted and fused using the attention weights, and the temporal feature representation integrated with global context information is output. The calculation formula is given as follows.</p>
+              
+                <disp-formula>
+                  <label>(1)</label>
+                  <mml:math id="m5x9oq4ha6">
+                    <mml:mi>Attention</mml:mi>
+                    <mml:mi>Q</mml:mi>
+                    <mml:mi>K</mml:mi>
+                    <mml:mi>V</mml:mi>
+                    <mml:mi>SoftMax</mml:mi>
+                    <mml:mi>V</mml:mi>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>,</mml:mo>
+                    <mml:mo>,</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:mo>=</mml:mo>
+                    <mml:mrow>
+                      <mml:mo>[</mml:mo>
+                      <mml:mo>]</mml:mo>
+                      <mml:mfrac>
+                        <mml:mrow>
+                          <mml:mo>(</mml:mo>
+                          <mml:mo>)</mml:mo>
+                          <mml:mi>Q</mml:mi>
+                          <mml:msup>
+                            <mml:mi>K</mml:mi>
+                            <mml:mi>T</mml:mi>
+                          </mml:msup>
+                        </mml:mrow>
+                        <mml:msqrt>
+                          <mml:msub>
+                            <mml:mi>d</mml:mi>
+                            <mml:mi>k</mml:mi>
+                          </mml:msub>
+                        </mml:msqrt>
+                      </mml:mfrac>
+                    </mml:mrow>
+                  </mml:math>
+                </disp-formula>
+              
+              <p>where, $Q<inline-formula>
+  <mml:math id="mtcrz1n2tc">
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>K<inline-formula>
+  <mml:math id="mn3pbzyq0a">
+    <mml:mo>,</mml:mo>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>V<inline-formula>
+  <mml:math id="m30w2ufjnl">
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>;</mml:mo>
+  </mml:math>
+</inline-formula>d_k<inline-formula>
+  <mml:math id="mbpci9tjzf">
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>M</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>H</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>M</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>O</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mn>2</mml:mn>
+  </mml:math>
+</inline-formula>Q<inline-formula>
+  <mml:math id="mt5vf4wzi1">
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>K<inline-formula>
+  <mml:math id="m5ndkmfctw">
+    <mml:mo>,</mml:mo>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>V$ into multiple feature subspaces in parallel. After multiple groups of self-attention are independently computed, the results are concatenated, fused, and projected linearly for output. The parallel modeling strategy across multiple subspaces can mine diverse correlation patterns of passenger flow sequences from different feature dimensions, greatly enhancing the model’s feature representation capability and generalization performance. For the metro passenger flow prediction task, multi-head attention can capture multiple temporal rules in parallel: it can obtain short-term fluctuation trends of intra-day passenger flow and stable weekly travel cycles, and also accurately match passenger flow variation patterns corresponding to external events such as holidays and planned events. It compensates for the memory decay defect of LSTM for long sequences and achieves precise modeling of long-range temporal dependencies. The calculation formula of multi-head attention is shown as follows.</p>
+              
+                <disp-formula>
+                  <label>(2)</label>
+                  <mml:math id="m2ijkjjmai">
+                    <mml:mtable displaystyle="true" columnspacing="1em" rowspacing="3pt">
+                      <mml:mtr>
+                        <mml:mtd>
+                          <mml:msub>
+                            <mml:mi>head</mml:mi>
+                            <mml:mi>i</mml:mi>
+                          </mml:msub>
+                          <mml:mo>=</mml:mo>
+                          <mml:mi>Attention</mml:mi>
+                          <mml:mrow>
+                            <mml:mo>(</mml:mo>
+                            <mml:mo>,</mml:mo>
+                            <mml:mo>,</mml:mo>
+                            <mml:mo>)</mml:mo>
+                            <mml:mi>Q</mml:mi>
+                            <mml:mi>K</mml:mi>
+                            <mml:mi>V</mml:mi>
+                            <mml:msub>
+                              <mml:mi>W</mml:mi>
+                              <mml:mrow>
+                                <mml:mi>Q</mml:mi>
+                                <mml:mi>i</mml:mi>
+                              </mml:mrow>
+                            </mml:msub>
+                            <mml:msub>
+                              <mml:mi>W</mml:mi>
+                              <mml:mrow>
+                                <mml:mi>K</mml:mi>
+                                <mml:mi>i</mml:mi>
+                              </mml:mrow>
+                            </mml:msub>
+                            <mml:msub>
+                              <mml:mi>W</mml:mi>
+                              <mml:mrow>
+                                <mml:mi>V</mml:mi>
+                                <mml:mi>i</mml:mi>
+                              </mml:mrow>
+                            </mml:msub>
+                          </mml:mrow>
+                        </mml:mtd>
+                      </mml:mtr>
+                      <mml:mtr>
+                        <mml:mtd>
+                          <mml:mi>MultiHead</mml:mi>
+                          <mml:mi>Q</mml:mi>
+                          <mml:mi>K</mml:mi>
+                          <mml:mi>V</mml:mi>
+                          <mml:mi>Concat</mml:mi>
+                          <mml:mo>(</mml:mo>
+                          <mml:mo>,</mml:mo>
+                          <mml:mo>,</mml:mo>
+                          <mml:mo>)</mml:mo>
+                          <mml:mo>=</mml:mo>
+                          <mml:mrow>
+                            <mml:mo>(</mml:mo>
+                            <mml:mo>,</mml:mo>
+                            <mml:mo>,</mml:mo>
+                            <mml:mo>…</mml:mo>
+                            <mml:mo>,</mml:mo>
+                            <mml:mo>)</mml:mo>
+                            <mml:msub>
+                              <mml:mi>head</mml:mi>
+                              <mml:mn>1</mml:mn>
+                            </mml:msub>
+                            <mml:msub>
+                              <mml:mi>head</mml:mi>
+                              <mml:mn>2</mml:mn>
+                            </mml:msub>
+                            <mml:msub>
+                              <mml:mi>head</mml:mi>
+                              <mml:mi>h</mml:mi>
+                            </mml:msub>
+                          </mml:mrow>
+                          <mml:msub>
+                            <mml:mi>W</mml:mi>
+                            <mml:mi>O</mml:mi>
+                          </mml:msub>
+                        </mml:mtd>
+                      </mml:mtr>
+                    </mml:mtable>
+                  </mml:math>
+                </disp-formula>
+              
+              <p> where, <inline-formula>
+  <mml:math id="mjwx2vqiyq">
+    <mml:msub>
+      <mml:mi>W</mml:mi>
+      <mml:mrow>
+        <mml:mi>Q</mml:mi>
+        <mml:mi>j</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>W</mml:mi>
+      <mml:mrow>
+        <mml:mi>k</mml:mi>
+        <mml:mi>s</mml:mi>
+        <mml:mi>k</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>, and <inline-formula>
+  <mml:math id="m7air2klzk">
+    <mml:msub>
+      <mml:mi>W</mml:mi>
+      <mml:mrow>
+        <mml:mi>V</mml:mi>
+        <mml:mi>j</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> denote the query, key, and value projection matrices of the $i$-th attention head, respectively; Wo is the output fusion projection matrix for multi-head attention.</p><p>(3) Feed-Forward Network (FFN). The feed-forward neural network serves as the core nonlinear transformation component of the Transformer encoder. It performs independent high-dimensional nonlinear mapping for features at each time step of the sequence to mine deep implicit features and complex interaction patterns at individual time instants. In the passenger flow prediction task, the feed-forward network is responsible for fitting the nonlinear coupling relationships between temporal passenger flow features and event features. It can effectively adapt to the non-stationary and event-induced evolution characteristics of passenger flow and improve the model's adaptability to abnormal fluctuations and event disturbances. The network adopts a structure consisting of two linear layers combined with the ReLU activation function. It first maps features into a high-dimensional space to extract complex features, then projects them back to the original feature dimension to introduce nonlinear representational capacity. Its calculation formula is expressed as follows.</p>
+              
+                <disp-formula>
+                  <label>(3)</label>
+                  <mml:math id="m9uylnfgs6">
+                    <mml:mi>FFN</mml:mi>
+                    <mml:mi>x</mml:mi>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:mo>=</mml:mo>
+                    <mml:mo>max</mml:mo>
+                    <mml:mo>+</mml:mo>
+                    <mml:mrow>
+                      <mml:mo>(</mml:mo>
+                      <mml:mo>,</mml:mo>
+                      <mml:mo>+</mml:mo>
+                      <mml:mo>)</mml:mo>
+                      <mml:mn>0</mml:mn>
+                      <mml:mi>x</mml:mi>
+                      <mml:msub>
+                        <mml:mi>W</mml:mi>
+                        <mml:mn>1</mml:mn>
+                      </mml:msub>
+                      <mml:msub>
+                        <mml:mi>b</mml:mi>
+                        <mml:mn>1</mml:mn>
+                      </mml:msub>
+                    </mml:mrow>
+                    <mml:msub>
+                      <mml:mi>W</mml:mi>
+                      <mml:mn>2</mml:mn>
+                    </mml:msub>
+                    <mml:msub>
+                      <mml:mi>b</mml:mi>
+                      <mml:mn>2</mml:mn>
+                    </mml:msub>
+                  </mml:math>
+                </disp-formula>
+              
+            </sec>
+          
+          
+            <sec>
+              
+                <title>3.1.3 Model architecture</title>
+              
+              <p>(1) Historical time-series encoding branch (Branch A). This encoding branch takes consecutive daily passenger flow time series as input. It adopts an LSTM to capture short-term temporal dependencies and local fluctuation features, and combines the Transformer encoder to mine long-range periodic correlations and global temporal patterns. This branch focuses on learning stable inherent passenger flow characteristics, including weekly periodicity and continuous variation trends. Relying on the stable continuity of historical flow data, it generates reliable baseline prediction representations, provides fundamental passenger flow trends, and ensures stable prediction performance under normal event-free scenarios.</p><p>(2) Future event encoding branch (Branch B). This encoding branch takes deterministically available future exogenous influencing factors as inputs. Categorical input features are converted via one-hot encoding prior to linear projection and Transformer encoding. This branch captures passenger flow variations induced by predictable external factors, learns holiday-driven flow patterns, and explores interactions among superimposed prior attributes, compensating for the limitation of pure time-series models lacking future prior information. </p><p>Definition of unified operational event: all event features adopted in Branch B inputs and gating constraint supervision are limited to predictable and deterministic prior factors, which are pre-known holiday features and predictable event features. Land-use context features are not part of this definition. Unpredictable traffic incidents, emergency information, and real-time uncertain events are excluded from the model.</p><p>(3) Adaptive gating fusion module. To dynamically balance stable temporal features and exogenous feature patterns, an adaptive gating fusion module is proposed to adjust the two-branch fusion weights according to future event attributes. Traditional fixed-weight fusion fails to distinguish flow differences between normal and event-affected days, resulting in inadequate fitting for event-related flow variations. In this module, the gating unit integrates historical features, future event features, and event marker features as comprehensive inputs. The Sigmoid function outputs 0–1 adaptive weight coefficients to implement soft weighted fusion of dual-branch features. The specific gating fusion formula is presented below.</p>
+              
+                <disp-formula>
+                  <label>(4)</label>
+                  <mml:math id="mcbtss66by">
+                    <mml:mi>w</mml:mi>
+                    <mml:mi>σ</mml:mi>
+                    <mml:mo>=</mml:mo>
+                    <mml:mrow>
+                      <mml:mo>(</mml:mo>
+                      <mml:mo>)</mml:mo>
+                      <mml:mrow>
+                        <mml:mi>F</mml:mi>
+                        <mml:mi>C</mml:mi>
+                      </mml:mrow>
+                      <mml:mrow>
+                        <mml:mo>(</mml:mo>
+                        <mml:mo>)</mml:mo>
+                        <mml:mrow>
+                          <mml:mo>[</mml:mo>
+                          <mml:mo>,</mml:mo>
+                          <mml:mo>,</mml:mo>
+                          <mml:mo>]</mml:mo>
+                          <mml:msub>
+                            <mml:mi>H</mml:mi>
+                            <mml:mrow>
+                              <mml:mtext>his </mml:mtext>
+                            </mml:mrow>
+                          </mml:msub>
+                          <mml:msub>
+                            <mml:mi>H</mml:mi>
+                            <mml:mrow>
+                              <mml:mtext>fut </mml:mtext>
+                            </mml:mrow>
+                          </mml:msub>
+                          <mml:msub>
+                            <mml:mi>H</mml:mi>
+                            <mml:mrow>
+                              <mml:mtext>flag </mml:mtext>
+                            </mml:mrow>
+                          </mml:msub>
+                        </mml:mrow>
+                      </mml:mrow>
+                    </mml:mrow>
+                  </mml:math>
+                </disp-formula>
+              
+              
+                <disp-formula>
+                  <label>(5)</label>
+                  <mml:math id="mjveuv0okz">
+                    <mml:msub>
+                      <mml:mi>H</mml:mi>
+                      <mml:mrow>
+                        <mml:mtext>final </mml:mtext>
+                      </mml:mrow>
+                    </mml:msub>
+                    <mml:msub>
+                      <mml:mi>H</mml:mi>
+                      <mml:mrow>
+                        <mml:mtext>fut </mml:mtext>
+                      </mml:mrow>
+                    </mml:msub>
+                    <mml:msub>
+                      <mml:mi>H</mml:mi>
+                      <mml:mrow>
+                        <mml:mtext>his </mml:mtext>
+                      </mml:mrow>
+                    </mml:msub>
+                    <mml:mo>=</mml:mo>
+                    <mml:mo>⋅</mml:mo>
+                    <mml:mo>+</mml:mo>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>−</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:mo>⋅</mml:mo>
+                    <mml:mi>w</mml:mi>
+                    <mml:mi>w</mml:mi>
+                    <mml:mn>1</mml:mn>
+                  </mml:math>
+                </disp-formula>
+              
+              <p> where, $w<inline-formula>
+  <mml:math id="m4w6cbd1xk">
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mo>;</mml:mo>
+  </mml:math>
+</inline-formula>\sigma<inline-formula>
+  <mml:math id="mx4xchs81u">
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>S</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>H</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mo>;</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>;</mml:mo>
+  </mml:math>
+</inline-formula>H_{\text {fut }}<inline-formula>
+  <mml:math id="mu38ymwqqb">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mo>;</mml:mo>
+  </mml:math>
+</inline-formula>H_{\text{flag}}<inline-formula>
+  <mml:math id="m6wvt0fqqx">
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mo>;</mml:mo>
+  </mml:math>
+</inline-formula>H_{\text {final }}<inline-formula>
+  <mml:math id="mbewdyrryn">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>L _ {\text{gate}}$ and adopts a multi-objective collaborative optimization strategy during training. The overall multi-objective loss function is formulated as:</p>
+              
+                <disp-formula>
+                  <label>(6)</label>
+                  <mml:math id="mbuilhpxn2">
+                    <mml:msub>
+                      <mml:mi>L</mml:mi>
+                      <mml:mrow>
+                        <mml:mtext>total </mml:mtext>
+                      </mml:mrow>
+                    </mml:msub>
+                    <mml:msub>
+                      <mml:mi>L</mml:mi>
+                      <mml:mrow>
+                        <mml:mtext>pred </mml:mtext>
+                      </mml:mrow>
+                    </mml:msub>
+                    <mml:msub>
+                      <mml:mi>L</mml:mi>
+                      <mml:mrow>
+                        <mml:mtext>gate </mml:mtext>
+                      </mml:mrow>
+                    </mml:msub>
+                    <mml:mo>=</mml:mo>
+                    <mml:mo>+</mml:mo>
+                    <mml:mi>λ</mml:mi>
+                  </mml:math>
+                </disp-formula>
+              
+              
+                <disp-formula>
+                  <label>(7)</label>
+                  <mml:math id="mfdcbpu1rj">
+                    <mml:msub>
+                      <mml:mi>L</mml:mi>
+                      <mml:mrow>
+                        <mml:mtext>gate</mml:mtext>
+                      </mml:mrow>
+                    </mml:msub>
+                    <mml:mo>=</mml:mo>
+                    <mml:mfrac>
+                      <mml:mn>1</mml:mn>
+                      <mml:mi>N</mml:mi>
+                    </mml:mfrac>
+                    <mml:munderover>
+                      <mml:mo>∑</mml:mo>
+                      <mml:mrow>
+                        <mml:mi>i</mml:mi>
+                        <mml:mo>=</mml:mo>
+                        <mml:mn>1</mml:mn>
+                      </mml:mrow>
+                      <mml:mi>N</mml:mi>
+                    </mml:munderover>
+                    <mml:mrow>
+                      <mml:mo>[</mml:mo>
+                      <mml:mo>(</mml:mo>
+                      <mml:mo>)</mml:mo>
+                      <mml:mo>⋅</mml:mo>
+                      <mml:mo>+</mml:mo>
+                      <mml:mo>(</mml:mo>
+                      <mml:mo>)</mml:mo>
+                      <mml:mo>⋅</mml:mo>
+                      <mml:mo>]</mml:mo>
+                      <mml:msub>
+                        <mml:mrow>
+                          <mml:mi>I</mml:mi>
+                        </mml:mrow>
+                        <mml:mrow>
+                          <mml:mtext>non-event</mml:mtext>
+                        </mml:mrow>
+                      </mml:msub>
+                      <mml:msub>
+                        <mml:mrow>
+                          <mml:mi>I</mml:mi>
+                        </mml:mrow>
+                        <mml:mrow>
+                          <mml:mtext>event</mml:mtext>
+                        </mml:mrow>
+                      </mml:msub>
+                      <mml:mi>i</mml:mi>
+                      <mml:mi>i</mml:mi>
+                      <mml:mrow>
+                        <mml:mo>|</mml:mo>
+                        <mml:mo>|</mml:mo>
+                        <mml:msub>
+                          <mml:mi>w</mml:mi>
+                          <mml:mi>i</mml:mi>
+                        </mml:msub>
+                      </mml:mrow>
+                      <mml:mrow>
+                        <mml:mo>|</mml:mo>
+                        <mml:mo>−</mml:mo>
+                        <mml:mo>|</mml:mo>
+                        <mml:mn>1</mml:mn>
+                        <mml:msub>
+                          <mml:mi>w</mml:mi>
+                          <mml:mi>i</mml:mi>
+                        </mml:msub>
+                      </mml:mrow>
+                    </mml:mrow>
+                  </mml:math>
+                </disp-formula>
+              
+              <p>where, <inline-formula>
+  <mml:math id="mhinhhvzag">
+    <mml:msub>
+      <mml:mi>L</mml:mi>
+      <mml:mtext>gate</mml:mtext>
+    </mml:msub>
+  </mml:math>
+</inline-formula> denotes the main prediction loss between model output and ground-truth passenger flow; <inline-formula>
+  <mml:math id="mkh5fm4lq1">
+    <mml:mi>λ</mml:mi>
+  </mml:math>
+</inline-formula> is the balance weight for auxiliary constraint loss, set to 0.25 in this work; $N<inline-formula>
+  <mml:math id="m84xbxzvgy">
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mo>;</mml:mo>
+  </mml:math>
+</inline-formula>\mathbb{I}_{\text {non-event }}(i)<inline-formula>
+  <mml:math id="mrfqtaqwqk">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>\mathbb{I}_{\text {event }}(i)<inline-formula>
+  <mml:math id="mly3le3mz4">
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>\mathbb{I}_{\text {non-event }}(i)=1<inline-formula>
+  <mml:math id="mk6rmwe6ug">
+    <mml:mi>w</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+  </mml:math>
+</inline-formula>i<inline-formula>
+  <mml:math id="mytwjufytu">
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mo>−</mml:mo>
+    <mml:mo>;</mml:mo>
+    <mml:mn>0</mml:mn>
+  </mml:math>
+</inline-formula>\mathbb{I}_{\text {event }}(i)=1<inline-formula>
+  <mml:math id="mpx2afoxu2">
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>B</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>B</mml:mi>
+    <mml:mi>U</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mn>0</mml:mn>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>\mathbb{I}_{\text {non-event }}(i)<inline-formula>
+  <mml:math id="m18h129s2i">
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+  </mml:math>
+</inline-formula>w_i$, suppressing the weight of the future-event branch to prioritize stable temporal pattern fitting. When predictable external factors such as holiday features and predictable event features exist, the constraint term dynamically increases the weight of the future-event branch, strengthens the modeling of exogenous predictable features, and improves the model's adaptive capability for passenger flow variations. The overall architecture of the proposed prediction model is illustrated in <xref ref-type="fig" rid="fig_6">Figure 6</xref>.</p>
+              
+                <fig id="fig_6">
+                  <label>Figure 6</label>
+                  <caption>
+                    <title>Passenger flow prediction model process</title>
+                  </caption>
+                  <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_BJ3Qj_ZDc11qIAEl.png"/>
+                </fig>
+              
+            </sec>
+          
+          
+            <sec>
+              
+                <title>3.1.4 Hyperparameter design</title>
+              
+              <p>The model inputs consist of the historical passenger flow time series and the exogenous features screened in Section 4.2. The training set (the first 256 windows, as described in Section 4.1) optimizes the model weights to learn the inherent periodic patterns of passenger flow and the characteristics of external disturbances.</p><p>Hyperparameters are optimized along three dimensions: architecture, training, and data. We vary the number of layers and the hidden dimension of the LSTM and Transformer modules so as to trade representational capacity against computational cost. For the training dimension, we use the Adam optimizer, whose learning rate and number of epochs are selected within the ranges listed in <xref ref-type="table" rid="table_1">Table 1</xref> and then held fixed during training.</p><p>We hold out the last 15% of the training set as an inner validation split. Each candidate configuration is trained on the remaining 85% of the training set and evaluated on the inner split, and the configuration that yields the lowest prediction error on the inner split is adopted. The selected configuration is listed in <xref ref-type="table" rid="table_1">Table 1</xref>.</p>
+              
+                <table-wrap id="table_1">
+                  <label>Table 1</label>
+                  <caption>
+                    <title>Model parameters</title>
+                  </caption>
+                  <table><tbody><tr><th colspan="1" rowspan="1"><p>Parameter Name</p></th><th colspan="1" rowspan="1"><p>Search Range</p></th><th colspan="1" rowspan="1"><p>Selected Value</p></th><th colspan="1" rowspan="1"><p>Module</p></th><th colspan="1" rowspan="1"><p>Description</p></th></tr><tr><td colspan="1" rowspan="1"><p>Num heads</p></td><td colspan="1" rowspan="1"><p>2–4</p></td><td colspan="1" rowspan="1"><p>4</p></td><td colspan="1" rowspan="1"><p>Branch A, Branch B</p></td><td colspan="1" rowspan="1"><p>Number of multi-head attention heads</p></td></tr><tr><td colspan="1" rowspan="1"><p>Encoder layer</p></td><td colspan="1" rowspan="1"><p>1–3</p></td><td colspan="1" rowspan="1"><p>2</p></td><td colspan="1" rowspan="1"><p>Branch A, Branch B</p></td><td colspan="1" rowspan="1"><p>Number of Transformer encoder layers</p></td></tr><tr><td colspan="1" rowspan="1"><p>LSTM layers</p></td><td colspan="1" rowspan="1"><p>1–3</p></td><td colspan="1" rowspan="1"><p>2</p></td><td colspan="1" rowspan="1"><p>Branch A</p></td><td colspan="1" rowspan="1"><p>Number of LSTM layers</p></td></tr><tr><td colspan="1" rowspan="1"><p>LSTM units</p></td><td colspan="1" rowspan="1"><p>32–128</p></td><td colspan="1" rowspan="1"><p>64</p></td><td colspan="1" rowspan="1"><p>Branch A</p></td><td colspan="1" rowspan="1"><p>LSTM hidden dimension</p></td></tr><tr><td colspan="1" rowspan="1"><p>Train ratio</p></td><td colspan="1" rowspan="1"><p>0.6–0.8</p></td><td colspan="1" rowspan="1"><p>0.7</p></td><td colspan="1" rowspan="1"><p>Branch A, Branch B</p></td><td colspan="1" rowspan="1"><p>Training set split ratio</p></td></tr><tr><td colspan="1" rowspan="1"><p>Initial learning rate</p></td><td colspan="1" rowspan="1"><p>0.0001–0.001</p></td><td colspan="1" rowspan="1"><p>0.001</p></td><td colspan="1" rowspan="1"><p>Branch A, Branch B</p></td><td colspan="1" rowspan="1"><p>Initial learning rate</p></td></tr><tr><td colspan="1" rowspan="1"><p>Epochs</p></td><td colspan="1" rowspan="1"><p>40–80</p></td><td colspan="1" rowspan="1"><p>65</p></td><td colspan="1" rowspan="1"><p>Branch A, Branch B</p></td><td colspan="1" rowspan="1"><p>Training epochs</p></td></tr><tr><td colspan="1" rowspan="1"><p>Dropout</p></td><td colspan="1" rowspan="1"><p>0–0.3</p></td><td colspan="1" rowspan="1"><p>0.1</p></td><td colspan="1" rowspan="1"><p>Branch A, Branch B</p></td><td colspan="1" rowspan="1"><p>Network dropout rate</p></td></tr></tbody></table>
+                </table-wrap>
+              
+            </sec>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.2. Loss function and evaluation metrics</title>
+          
+          <p>This model adopts a composite loss strategy dominated by time-domain fitting loss. It accurately characterizes the amplitude and fluctuation trend deviations of passenger flow time series, adapts well to the non-stationary and multi-disturbance characteristics of metro passenger flow, and mitigates prediction bias caused by predictable external events. To construct a comprehensive evaluation system, Mean Absolute Error (MAE), RMSE, and Mean Absolute Percentage Error (MAPE) are adopted as core metrics. These indicators comprehensively quantify the model’s fitting accuracy and generalization ability from the perspectives of absolute error, error dispersion, and relative error. The specific calculation formulas are presented below.</p>
+          
+            <disp-formula>
+              <label>(8)</label>
+              <mml:math id="m3yozwy8x0">
+                <mml:msub>
+                  <mml:mi>E</mml:mi>
+                  <mml:mrow>
+                    <mml:mrow>
+                      <mml:mi data-mjx-auto-op="false">MAE</mml:mi>
+                    </mml:mrow>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:mrow>
+                  <mml:mo>(</mml:mo>
+                  <mml:mo>)</mml:mo>
+                  <mml:mfrac>
+                    <mml:mn>1</mml:mn>
+                    <mml:mi>m</mml:mi>
+                  </mml:mfrac>
+                </mml:mrow>
+                <mml:mrow>
+                  <mml:mo>|</mml:mo>
+                  <mml:mo>−</mml:mo>
+                  <mml:mo>|</mml:mo>
+                  <mml:mi>h</mml:mi>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:msub>
+                      <mml:mi>x</mml:mi>
+                      <mml:mi>j</mml:mi>
+                    </mml:msub>
+                  </mml:mrow>
+                  <mml:msub>
+                    <mml:mi>y</mml:mi>
+                    <mml:mi>j</mml:mi>
+                  </mml:msub>
+                </mml:mrow>
+                <mml:mi>Σ</mml:mi>
+              </mml:math>
+            </disp-formula>
+          
+          
+            <disp-formula>
+              <label>(9)</label>
+              <mml:math id="m55wiz7txj">
+                <mml:msub>
+                  <mml:mi>E</mml:mi>
+                  <mml:mrow>
+                    <mml:mrow>
+                      <mml:mi data-mjx-auto-op="false">RMSE</mml:mi>
+                    </mml:mrow>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:msqrt>
+                  <mml:mrow>
+                    <mml:mo>[</mml:mo>
+                    <mml:mo>∑</mml:mo>
+                    <mml:mo>]</mml:mo>
+                    <mml:mrow>
+                      <mml:mo>(</mml:mo>
+                      <mml:mo>)</mml:mo>
+                      <mml:mfrac>
+                        <mml:mn>1</mml:mn>
+                        <mml:mi>m</mml:mi>
+                      </mml:mfrac>
+                    </mml:mrow>
+                    <mml:msup>
+                      <mml:mrow>
+                        <mml:mo>(</mml:mo>
+                        <mml:mo>−</mml:mo>
+                        <mml:mo>)</mml:mo>
+                        <mml:mi>h</mml:mi>
+                        <mml:mrow>
+                          <mml:mo>(</mml:mo>
+                          <mml:mo>)</mml:mo>
+                          <mml:msub>
+                            <mml:mi>x</mml:mi>
+                            <mml:mi>i</mml:mi>
+                          </mml:msub>
+                        </mml:mrow>
+                        <mml:msub>
+                          <mml:mi>y</mml:mi>
+                          <mml:mi>i</mml:mi>
+                        </mml:msub>
+                      </mml:mrow>
+                      <mml:mn>2</mml:mn>
+                    </mml:msup>
+                  </mml:mrow>
+                </mml:msqrt>
+              </mml:math>
+            </disp-formula>
+          
+          
+            <disp-formula>
+              <label>(10)</label>
+              <mml:math id="m01e9a9etx">
+                <mml:msub>
+                  <mml:mi>E</mml:mi>
+                  <mml:mrow>
+                    <mml:mrow>
+                      <mml:mi data-mjx-auto-op="false">MAPE</mml:mi>
+                    </mml:mrow>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:mo>×</mml:mo>
+                <mml:mrow>
+                  <mml:mo>(</mml:mo>
+                  <mml:mo>)</mml:mo>
+                  <mml:mfrac>
+                    <mml:mn>1</mml:mn>
+                    <mml:mi>m</mml:mi>
+                  </mml:mfrac>
+                </mml:mrow>
+                <mml:mrow>
+                  <mml:mo>|</mml:mo>
+                  <mml:mo>|</mml:mo>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:mfrac>
+                      <mml:mrow>
+                        <mml:mi>h</mml:mi>
+                        <mml:mrow>
+                          <mml:mo>(</mml:mo>
+                          <mml:mo>)</mml:mo>
+                          <mml:msub>
+                            <mml:mi>x</mml:mi>
+                            <mml:mi>i</mml:mi>
+                          </mml:msub>
+                        </mml:mrow>
+                        <mml:mo>−</mml:mo>
+                        <mml:msub>
+                          <mml:mi>y</mml:mi>
+                          <mml:mi>i</mml:mi>
+                        </mml:msub>
+                      </mml:mrow>
+                      <mml:msub>
+                        <mml:mi>y</mml:mi>
+                        <mml:mi>i</mml:mi>
+                      </mml:msub>
+                    </mml:mfrac>
+                  </mml:mrow>
+                </mml:mrow>
+                <mml:mi>Σ</mml:mi>
+                <mml:mn>100</mml:mn>
+              </mml:math>
+            </disp-formula>
+          
+          <p> where, $m<inline-formula>
+  <mml:math id="m7gxrxfgol">
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mo>;</mml:mo>
+  </mml:math>
+</inline-formula>h\left(x_i\right)<inline-formula>
+  <mml:math id="muw93746ro">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mo>;</mml:mo>
+  </mml:math>
+</inline-formula>y_i$ is the ground-truth measured passenger flow value. MAE characterizes the overall average prediction bias of the model; RMSE imposes stronger penalties on errors from abnormal fluctuations and reflects the model's capability to capture passenger flow peak scenarios; MAPE eliminates the influence of dimensional units and intuitively represents the overall prediction accuracy of the model. Smaller values of the three evaluation metrics indicate higher prediction precision and better fitting performance of the model.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>4. Experiments</title>
+      
+        <sec>
+          
+            <title>4.1. Dataset and experimental environment</title>
+          
+          <p>This paper analyzes the fluctuation characteristics of metro passenger flow in a provincial capital city of China. The prediction unit is city-level aggregated daily metro passenger flow. The city-level passenger flow time series contains 456 observations (covering January 2024 to March 2025), retrieved from the MetroDB database (https://metrodb.org). The observations from January 2024 to February 2025 form the development dataset, and March 2025 is reserved as an independent out-of-sample test set.</p><p>A separate line-level dataset with 1068 observations is collected from the “Deep Travel” WeChat mini-program for three representative metro lines (the city operates additional metro lines in total). This line-level dataset covers the full calendar year of 2024. It is only used for preliminary observation of potential external influencing factors and visualization in <xref ref-type="fig" rid="fig_1">Figure 1</xref> and <xref ref-type="fig" rid="fig_2">Figure 2</xref>, and is not adopted for Pearson correlation screening, model training, or prediction.</p><p>Each sample consists of a 30-day look-back window and the 30 days that follow it, which the model is required to predict in a single forward pass, and the windows are generated with a stride of one day. Applied to the 425-day development dataset (January 2024–February 2025), this yields 366 windows in chronological order. The first 70% of the windows (256) form the training set. Because consecutive windows overlap, the target periods of the 29 windows that immediately follow the training set also overlap the training targets; these windows are therefore discarded and are not used for any result reported in this paper. The remaining 81 windows form the validation set, whose target periods cover 11 November 2024 to 28 February 2025 and lie entirely after the last training target. Hyperparameters are selected on the training set, and seed selection and the ablation experiments are conducted exclusively on these 81 validation windows. The March 2025 test set is excluded from model training, hyperparameter selection, and seed selection, and is used only to compare the predicted values with the ground truth.</p><p>No missing records exist in the collected datasets. Linear interpolation would be adopted to fill missing values if missing entries were encountered. The model is developed on a machine with an Intel i9-14900 processor, 32 GB of RAM, and an NVIDIA RTX 4060 GPU. Model training and prediction inference computations are also conducted on this hardware platform.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.2. Data processing</title>
+          
+          <p>This section describes how we prepare the model input from the raw metro data of the development dataset. The procedure consists of outlier detection, screening of exogenous features, and encoding of the screened categorical event features.</p><p>(1) Outlier detection: This paper adopts the 3 <inline-formula>
+  <mml:math id="mx5k2nt0bh">
+    <mml:mi>σ</mml:mi>
+  </mml:math>
+</inline-formula> Pauta criterion to detect outliers in raw passenger flow data from this development dataset. A total of 16 abnormal samples are identified. Further verification indicates that these abnormal flow surges are authentic holiday-induced travel phenomena rather than data collection errors. Accordingly, this study retains all outlier samples and incorporates the corresponding holiday event information as exogenous features. This strategy enables the model to actively learn the intrinsic patterns of holiday passenger flow peaks. The same outlier screening rule is applied to the out-of-sample test set for consistency, and no data recording errors are found within the test samples.</p><p>(2) Screening of exogenous features: The Pearson correlation coefficient is calculated only on the training set to screen valid exogenous features, with screening criteria defined as <inline-formula>
+  <mml:math id="miyg3htob0">
+    <mml:mo>|</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mi>r</mml:mi>
+    <mml:mrow>
+      <mml:mo>|</mml:mo>
+    </mml:mrow>
+  </mml:math>
+</inline-formula> 0.5 and <inline-formula>
+  <mml:math id="m1bykzf5dz">
+    <mml:mi>p</mml:mi>
+    <mml:mo>&amp;lt;</mml:mo>
+  </mml:math>
+</inline-formula> 0.05. The correlation coefficients between climatic factors and passenger flow on the training set range from 0.12 to 0.31, which fail to meet the preset screening threshold. To further quantitatively verify the rationality of feature exclusion and avoid subjective empirical judgment, we conduct seed-averaged ablation experiments with fixed hyperparameters to compare model performance with and without climatic variables.</p><p>As reported in <xref ref-type="table" rid="table_2">Table 2</xref>, the two variants of each comparison adopt fixed optimal hyperparameters and are evaluated on the validation set under the same experimental pipeline. The model without climatic features achieves distinctly lower prediction errors and better stability. Although climatic variables may potentially introduce nonlinear or lagged effects, the quantitative results clearly demonstrate that climatic features bring no performance gain but degrade prediction accuracy and stability. Therefore, climatic features are discarded to reduce dimensional redundancy and feature interference.</p>
+          
+            <table-wrap id="table_2">
+              <label>Table 2</label>
+              <caption>
+                <title>Quantitative ablation results of model performance with and without the climatic and land-use feature inputs</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Feature Setting</p></th><th colspan="1" rowspan="1"><p>Number of Seeds</p></th><th colspan="1" rowspan="1"><p>Mean <mml:math id="mkmwyrhqeo">
+  <mml:mo>±</mml:mo>
+</mml:math> Std for <mml:math id="m0nhwo640u">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mtext>RMSE</mml:mtext>
+  </mml:msub>
+</mml:math>/10<mml:math id="mrm0mg43md">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mn>4</mml:mn>
+  </mml:msup>
+</mml:math> Passengers</p></th><th colspan="1" rowspan="1"><p>Mean <mml:math id="m5uv67lfp9">
+  <mml:mo>±</mml:mo>
+</mml:math> Std for <mml:math id="mof6eyx5bp">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mtext>MAPE</mml:mtext>
+  </mml:msub>
+</mml:math>/%</p></th><th colspan="1" rowspan="1"><p>Mean <mml:math id="meqcyml1qn">
+  <mml:mo>±</mml:mo>
+</mml:math> Std for <mml:math id="m11d9695os">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mtext>MAE</mml:mtext>
+  </mml:msub>
+</mml:math>/10<mml:math id="mhc8z3ko21">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mn>4</mml:mn>
+  </mml:msup>
+</mml:math> Passengers</p></th></tr><tr><td colspan="1" rowspan="1"><p>With climatic features</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>25.32 <mml:math id="mg2qk62qhw">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.88</p></td><td colspan="1" rowspan="1"><p>18.82 <mml:math id="mgexohh51p">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.83%</p></td><td colspan="1" rowspan="1"><p>21.56 <mml:math id="m73he361hh">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.54</p></td></tr><tr><td colspan="1" rowspan="1"><p>Without climatic features (final feature set)</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>18.00 <mml:math id="mj4pjo1o4k">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.57</p></td><td colspan="1" rowspan="1"><p>12.51 <mml:math id="mmf7jjsurp">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.53%</p></td><td colspan="1" rowspan="1"><p>13.96 <mml:math id="mli5tq5j9m">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.65</p></td></tr><tr><td colspan="1" rowspan="1"><p>Final feature set without land-use context features</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>18.38 <mml:math id="mip8n734ep">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.69</p></td><td colspan="1" rowspan="1"><p>12.68 <mml:math id="me6ptf9u72">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.61%</p></td><td colspan="1" rowspan="1"><p>14.03 <mml:math id="mzmlvui28l">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.73</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>In contrast, the predictable event features and holiday features satisfy our screening threshold, with their Pearson correlation coefficients calculated on the training subset ranging from 0.65–0.78 (predictable event features) and 0.79–0.87 (holiday). They are therefore selected as exogenous predictors since they capture stable external driving patterns closely linked to metro passenger flow variations. Land-use context features are not subject to this screening: because they are updated only three times within the training set and thus take four distinct values, a correlation coefficient against the daily flow would be determined by the three update dates rather than by a land-use–flow association. We therefore retain them as near-static context inputs and assess their contribution by ablation (<xref ref-type="table" rid="table_2">Table 2</xref>): removing them slightly increases all three error metrics. As these features take a single value over the validation set, this difference cannot reflect day-to-day discrimination.</p><p>(3) Encoding of categorical event features: One-hot encoding is employed to convert screened categorical event features into standard binary vectors. This approach eliminates false numerical magnitude relationships among discrete categories, allows the network to independently learn the influence weight of each event type, and effectively captures the compound interaction effects of multiple superimposed external factors. The identical one-hot encoding mapping derived from the development dataset is applied to features in the out-of-sample test set.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.3. Performance validation</title>
+          
+          <p>To assess the sensitivity of the model to parameter initialization, five different random seeds (21, 22, 25, 27, 33) are adopted for independent training under identical dataset and hyperparameter settings. <xref ref-type="table" rid="table_3">Table 3</xref> reports the performance metrics of all five replicates evaluated on the 81 validation windows described in Section 4.1, along with their mean <inline-formula>
+  <mml:math id="mkk9evbsdl">
+    <mml:mo>±</mml:mo>
+  </mml:math>
+</inline-formula> standard deviation, which reflects the performance variation induced by parameter initialization. No seed is selected for the quantitative comparison: the five runs are treated as repeated trials of the same configuration, and all tables report their mean <inline-formula>
+  <mml:math id="muhuopefae">
+    <mml:mo>±</mml:mo>
+  </mml:math>
+</inline-formula> standard deviation. The prediction curves in <xref ref-type="fig" rid="fig_7">Figure 7</xref>, <xref ref-type="fig" rid="fig_8">Figure 8</xref>, and <xref ref-type="fig" rid="fig_9">Figure 9</xref> are drawn for one representative run. The experimental results show limited metric dispersion over different seeds, indicating that the proposed model has low sensitivity to parameter initialization and favorable stability. The results are presented as follows.</p>
+          
+            <table-wrap id="table_3">
+              <label>Table 3</label>
+              <caption>
+                <title>Performance comparison statistics table</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Error Metric</p></th><th colspan="1" rowspan="1"><p>Seed 21</p></th><th colspan="1" rowspan="1"><p>Seed 22</p></th><th colspan="1" rowspan="1"><p>Seed 25</p></th><th colspan="1" rowspan="1"><p>Seed 27</p></th><th colspan="1" rowspan="1"><p>Seed 33</p></th><th colspan="1" rowspan="1"><p>Mean <mml:math id="mso0vn1wo0">
+  <mml:mo>±</mml:mo>
+</mml:math> Std</p></th></tr><tr><td colspan="1" rowspan="1"><p><mml:math id="mg29uye3pp">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mrow>
+      <mml:mtext>RMSE</mml:mtext>
+    </mml:mrow>
+  </mml:msub>
+</mml:math>/10<mml:math id="m71x0o0n2u">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mn>4</mml:mn>
+  </mml:msup>
+</mml:math> passengers</p></td><td colspan="1" rowspan="1"><p>18.33</p></td><td colspan="1" rowspan="1"><p>18.44</p></td><td colspan="1" rowspan="1"><p>17.56</p></td><td colspan="1" rowspan="1"><p>17.21</p></td><td colspan="1" rowspan="1"><p>18.44</p></td><td colspan="1" rowspan="1"><p>18.00 <mml:math id="mrniv37tjt">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.57</p></td></tr><tr><td colspan="1" rowspan="1"><p><mml:math id="mwhezdqonf">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mrow>
+      <mml:mtext>MAPE</mml:mtext>
+    </mml:mrow>
+  </mml:msub>
+</mml:math>/%</p></td><td colspan="1" rowspan="1"><p>12.11%</p></td><td colspan="1" rowspan="1"><p>12.31%</p></td><td colspan="1" rowspan="1"><p>12.57%</p></td><td colspan="1" rowspan="1"><p>12.15%</p></td><td colspan="1" rowspan="1"><p>13.41%</p></td><td colspan="1" rowspan="1"><p>12.51 <mml:math id="mizgokevvc">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.53%</p></td></tr><tr><td colspan="1" rowspan="1"><p><mml:math id="muv2pfovu8">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mrow>
+      <mml:mtext>MAE</mml:mtext>
+    </mml:mrow>
+  </mml:msub>
+</mml:math>/10<mml:math id="mzdpwrhf7e">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mn>4</mml:mn>
+  </mml:msup>
+</mml:math> passengers</p></td><td colspan="1" rowspan="1"><p>14.02</p></td><td colspan="1" rowspan="1"><p>14.32</p></td><td colspan="1" rowspan="1"><p>14.59</p></td><td colspan="1" rowspan="1"><p>13.99</p></td><td colspan="1" rowspan="1"><p>12.88</p></td><td colspan="1" rowspan="1"><p>13.96 <mml:math id="m1bduw9wx5">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.65</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          
+            <fig id="fig_7">
+              <label>Figure 7</label>
+              <caption>
+                <title>Daily prediction error over the 30-day test period</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_TXffOGOO7h3TDaoI.png"/>
+            </fig>
+          
+          
+            <fig id="fig_8">
+              <label>Figure 8</label>
+              <caption>
+                <title>Comparison between real passenger flow and predicted passenger flow</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_QUXKgFjjymNWBRR9.png"/>
+            </fig>
+          
+          
+            <fig id="fig_9">
+              <label>Figure 9</label>
+              <caption>
+                <title>Error distribution of Branch A and Branch B in different periods</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_aQqXdJnQiiOZsT0S.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.4. Prediction results</title>
+          
+          <p>The proposed model is used for the 30-day-ahead passenger flow prediction task for March 2025. The forecast starts on 28 February 2025 and covers 1–30 March 2025 (the 31st falling outside the fixed 30-day horizon), with the 30-day look-back window ending on the origin date. Taking the starting timestamp of prediction as the reference point, we calculate the MAPE between the predicted 30-day passenger flow sequence and the observed ground-truth sequence. The results are presented as follows.</p><p><xref ref-type="fig" rid="fig_7">Figure 7</xref> shows the daily prediction error of one representative run over the 30-day test horizon. For this run, the average MAPE is 12.28% (the five-run mean is 12.35%, as described in <xref ref-type="table" rid="table_4">Table 4</xref>). The highest single-point goodness-of-fit reaches 96.83%, calculated as $1-\frac{\left|\widehat{y}_1-y_i\right|}{y_i}$.</p>
+          
+            <table-wrap id="table_4">
+              <label>Table 4</label>
+              <caption>
+                <title>Different-model comparison</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Model</p></th><th colspan="1" rowspan="1"><p>Number of Seeds</p></th><th colspan="1" rowspan="1"><p>Mean <mml:math id="mf0kda1rhz">
+  <mml:mo>±</mml:mo>
+</mml:math> Std for <mml:math id="mg8nem2dz4">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mtext>RMSE</mml:mtext>
+  </mml:msub>
+</mml:math>/10<mml:math id="mi7ntx2kgh">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mn>4</mml:mn>
+  </mml:msup>
+</mml:math> Passengers</p></th><th colspan="1" rowspan="1"><p>Mean <mml:math id="m4fk5f2ewv">
+  <mml:mo>±</mml:mo>
+</mml:math> Std for <mml:math id="mlf69g9jw8">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mtext>MAPE</mml:mtext>
+  </mml:msub>
+</mml:math>/%</p></th><th colspan="1" rowspan="1"><p>Mean <mml:math id="mve2awz7xr">
+  <mml:mo>±</mml:mo>
+</mml:math> Std for <mml:math id="mj4eqm90m5">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mtext>MAE</mml:mtext>
+  </mml:msub>
+</mml:math>/10<mml:math id="macjz6r7e0">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mn>4</mml:mn>
+  </mml:msup>
+</mml:math> Passengers</p></th></tr><tr><td colspan="1" rowspan="1"><p>SARIMAX</p></td><td colspan="1" rowspan="1"><p>–</p></td><td colspan="1" rowspan="1"><p>66.84</p></td><td colspan="1" rowspan="1"><p>43.26%</p></td><td colspan="1" rowspan="1"><p>54.55</p></td></tr><tr><td colspan="1" rowspan="1"><p>CNN</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>33.86 <mml:math id="mmrk5v0d6d">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.87</p></td><td colspan="1" rowspan="1"><p>28.93 <mml:math id="m1fwgfxs2e">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.59%</p></td><td colspan="1" rowspan="1"><p>27.05 <mml:math id="mofqaqcqpi">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.68</p></td></tr><tr><td colspan="1" rowspan="1"><p>GRU</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>33.83 <mml:math id="mbyyu5awtj">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.44</p></td><td colspan="1" rowspan="1"><p>28.67 <mml:math id="mb7spsa57r">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.09%</p></td><td colspan="1" rowspan="1"><p>26.34 <mml:math id="mfa5h4aafx">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.76</p></td></tr><tr><td colspan="1" rowspan="1"><p>Standalone-LSTM</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>26.82 <mml:math id="muabcp1uks">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.95</p></td><td colspan="1" rowspan="1"><p>20.54 <mml:math id="mlkvazz4e7">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.97%</p></td><td colspan="1" rowspan="1"><p>23.65 <mml:math id="m2d6slhp30">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.12</p></td></tr><tr><td colspan="1" rowspan="1"><p>Standalone-Transformer</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>24.59 <mml:math id="mw8r5zr247">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.86</p></td><td colspan="1" rowspan="1"><p>18.25 <mml:math id="m7dbxzswkq">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.57%</p></td><td colspan="1" rowspan="1"><p>21.83 <mml:math id="mdi31v1jsj">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.13</p></td></tr><tr><td colspan="1" rowspan="1"><p>TCN-Transformer</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>23.59 <mml:math id="mlj8vk66rr">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.15</p></td><td colspan="1" rowspan="1"><p>17.67 <mml:math id="mwlb02tfut">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.73%</p></td><td colspan="1" rowspan="1"><p>21.56 <mml:math id="mzwv4inev1">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.31</p></td></tr><tr><td colspan="1" rowspan="1"><p>Only Branch A (historical time-series branch)</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>19.89 <mml:math id="m9bdzpug0h">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.56</p></td><td colspan="1" rowspan="1"><p>14.97 <mml:math id="mfaq8zabg4">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.96%</p></td><td colspan="1" rowspan="1"><p>16.02 <mml:math id="m03a08723m">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.02</p></td></tr><tr><td colspan="1" rowspan="1"><p>Only Branch B (future event branch)</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>24.97 <mml:math id="mu0ar8xec6">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.15</p></td><td colspan="1" rowspan="1"><p>17.95 <mml:math id="m3bsbuis1h">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.69%</p></td><td colspan="1" rowspan="1"><p>20.02 <mml:math id="m524p78y3w">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.78</p></td></tr><tr><td colspan="1" rowspan="1"><p>Dual-branch (fixed-weight fusion)</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>18.52 <mml:math id="mjs01wauau">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.84</p></td><td colspan="1" rowspan="1"><p>13.12 <mml:math id="mxkric3mdl">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.65%</p></td><td colspan="1" rowspan="1"><p>14.01 <mml:math id="mr9djmsypg">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.52</p></td></tr><tr><td colspan="1" rowspan="1"><p>Dual-branch (without auxiliary <mml:math id="ma719sbucm">
+  <mml:msub>
+    <mml:mi>L</mml:mi>
+    <mml:mrow>
+      <mml:mtext>gate</mml:mtext>
+    </mml:mrow>
+  </mml:msub>
+</mml:math> constraint)</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>18.85 <mml:math id="m77acr4tom">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.03</p></td><td colspan="1" rowspan="1"><p>13.49 <mml:math id="mqsi3e7ttr">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.58%</p></td><td colspan="1" rowspan="1"><p>14.21 <mml:math id="mpadlknky7">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.85</p></td></tr><tr><td colspan="1" rowspan="1"><p>Proposed model (ours)</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>17.68 <mml:math id="m0do9eed3p">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.57</p></td><td colspan="1" rowspan="1"><p>12.35 <mml:math id="maqa0mqorz">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.31%</p></td><td colspan="1" rowspan="1"><p>13.37 <mml:math id="mei47fbq6a">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.42</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>This value corresponds to the point with the minimum relative error in the 30-day forecast sequence, and therefore reflects the best single point rather than the average accuracy over the horizon. Although the passenger flow is affected by multiple factors including historical time series, holiday features, and predictable event features, the overall prediction accuracy fluctuates to a certain extent. Nevertheless, the model maintains relatively stable prediction performance with reasonable error control, and achieves favorable overall prediction performance.</p><p>To demonstrate the prediction precision of the proposed model, <xref ref-type="fig" rid="fig_8">Figure 8</xref> plots the observed and predicted flow curves of the same representative run over the 30-day test window. It can be seen that the predicted curve is close to the actual passenger flow. The model not only fits the stable baseline passenger flow under normal working days, but also effectively predicts the amplitude and timing of passenger flow peaks induced by holidays and scheduled activities. Only a small number of points show slight deviations, which further indicates the good fitting capability of the dual-branch adaptive fusion model for both steady and peak passenger flow scenarios.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.5. Comparison with different models and ablation study</title>
+          
+          <p>To demonstrate the efficacy of our model, we compare it against existing baselines and conduct ablation studies with different variations. Comparison groups include Convolutional Neural Network (CNN) [<xref ref-type="bibr" rid="ref_17">17</xref>], Gated Recurrent Unit (GRU) [<xref ref-type="bibr" rid="ref_18">18</xref>], Seasonal Auto-Regressive Integrated Moving Average with eXogenous inputs (SARIMAX) [<xref ref-type="bibr" rid="ref_19">19</xref>], TCN Transformer [<xref ref-type="bibr" rid="ref_9">9</xref>], standalone LSTM [<xref ref-type="bibr" rid="ref_20">20</xref>], standalone Transformer, dual branch with fixed-weight fusion, and dual branch without the auxiliary <inline-formula>
+  <mml:math id="mi8ngzaird">
+    <mml:msub>
+      <mml:mi>L</mml:mi>
+      <mml:mtext>gate</mml:mtext>
+    </mml:msub>
+  </mml:math>
+</inline-formula> constraint. To fairly compare prediction accuracy and stability, all baseline models and ablation variants adopt identical chronological train-validation-test splitting, input feature sets, and independent hyperparameter tuning.</p><p><xref ref-type="table" rid="table_5">Table 5</xref> reports the mean <inline-formula>
+  <mml:math id="mlc3tunanz">
+    <mml:mo>±</mml:mo>
+  </mml:math>
+</inline-formula> standard deviation over five random seeds for each model on the validation set, and <xref ref-type="table" rid="table_4">Table 4</xref> reports the corresponding values on the unseen March 2025 test set. All stochastic models are trained with the same five seeds; SARIMAX is deterministic and is reported as a single run.</p>
+          
+            <table-wrap id="table_5">
+              <label>Table 5</label>
+              <caption>
+                <title>Multi-seed performance comparison of different models</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Model</p></th><th colspan="1" rowspan="1"><p>Number of Seeds</p></th><th colspan="1" rowspan="1"><p>Mean <mml:math id="md2458lwb4">
+  <mml:mo>±</mml:mo>
+</mml:math> Std for <mml:math id="mvkz8l6u1h">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mtext>RMSE</mml:mtext>
+  </mml:msub>
+</mml:math>/10<mml:math id="mv2h9seqoh">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mn>4</mml:mn>
+  </mml:msup>
+</mml:math> Passengers</p></th><th colspan="1" rowspan="1"><p>Mean <mml:math id="muhoehh8ds">
+  <mml:mo>±</mml:mo>
+</mml:math> Std for <mml:math id="m1ywcn4rbg">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mtext>MAPE</mml:mtext>
+  </mml:msub>
+</mml:math>/%</p></th><th colspan="1" rowspan="1"><p>Mean <mml:math id="menie0ykgd">
+  <mml:mo>±</mml:mo>
+</mml:math> Std for <mml:math id="mobo2y5db9">
+  <mml:msub>
+    <mml:mi>E</mml:mi>
+    <mml:mtext>MAE</mml:mtext>
+  </mml:msub>
+</mml:math>/10<mml:math id="miro1hsh5z">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mn>4</mml:mn>
+  </mml:msup>
+</mml:math> Passengers</p></th></tr><tr><td colspan="1" rowspan="1"><p>CNN</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>35.82 <mml:math id="mlnin6iy4p">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.99</p></td><td colspan="1" rowspan="1"><p>29.93 <mml:math id="mpbva8ij64">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.81%</p></td><td colspan="1" rowspan="1"><p>27.87 <mml:math id="mf36h1beh9">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.95</p></td></tr><tr><td colspan="1" rowspan="1"><p>GRU</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>34.02 <mml:math id="mac14bq6hx">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.59</p></td><td colspan="1" rowspan="1"><p>29.21 <mml:math id="mn2yyyj7jv">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.99%</p></td><td colspan="1" rowspan="1"><p>26.92 <mml:math id="mvenhcfy4c">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.81</p></td></tr><tr><td colspan="1" rowspan="1"><p>Standalone-LSTM</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>27.59 <mml:math id="m21b81x486">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.23</p></td><td colspan="1" rowspan="1"><p>21.19 <mml:math id="mcgul04lru">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.25%</p></td><td colspan="1" rowspan="1"><p>23.97 <mml:math id="ma2n1alvf9">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.34</p></td></tr><tr><td colspan="1" rowspan="1"><p>Standalone-Transformer</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>25.30 <mml:math id="m2azeieluy">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.29</p></td><td colspan="1" rowspan="1"><p>18.91 <mml:math id="m5w7j39mg9">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.80%</p></td><td colspan="1" rowspan="1"><p>22.95 <mml:math id="mlr76jw02l">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.29</p></td></tr><tr><td colspan="1" rowspan="1"><p>TCN-Transformer</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>24.57 <mml:math id="mxpgfm6voj">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.53</p></td><td colspan="1" rowspan="1"><p>18.03 <mml:math id="mtung6a18o">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.92%</p></td><td colspan="1" rowspan="1"><p>22.03 <mml:math id="m158fpp7rc">
+  <mml:mo>±</mml:mo>
+</mml:math> 2.99</p></td></tr><tr><td colspan="1" rowspan="1"><p>Only Branch A (Historical time-series branch)</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>20.01 <mml:math id="mivircg966">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.48</p></td><td colspan="1" rowspan="1"><p>14.58 <mml:math id="mcn06gnbxe">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.05%</p></td><td colspan="1" rowspan="1"><p>16.67 <mml:math id="m7wgcz5c1d">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.89</p></td></tr><tr><td colspan="1" rowspan="1"><p>Only Branch B (Future event branch)</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>25.66 <mml:math id="mes1ubk8hw">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.08</p></td><td colspan="1" rowspan="1"><p>18.73 <mml:math id="mac49r7bij">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.75%</p></td><td colspan="1" rowspan="1"><p>20.35 <mml:math id="m1ybv8kyr9">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.87</p></td></tr><tr><td colspan="1" rowspan="1"><p>Dual-branch (fixed-weight fusion)</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>19.97 <mml:math id="m9o9vhdwr7">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.92</p></td><td colspan="1" rowspan="1"><p>13.49 <mml:math id="mpmp1xhsni">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.63%</p></td><td colspan="1" rowspan="1"><p>14.18 <mml:math id="mf55il2xxv">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.79</p></td></tr><tr><td colspan="1" rowspan="1"><p>Dual-branch (without auxiliary <mml:math id="mjt5q3wae7">
+  <mml:msub>
+    <mml:mi>L</mml:mi>
+    <mml:mrow>
+      <mml:mtext>gate</mml:mtext>
+    </mml:mrow>
+  </mml:msub>
+</mml:math> constraint)</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>19.53 <mml:math id="m9miunfgbq">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.20</p></td><td colspan="1" rowspan="1"><p>13.26 <mml:math id="m0jqzfdso4">
+  <mml:mo>±</mml:mo>
+</mml:math> 0.66%</p></td><td colspan="1" rowspan="1"><p>14.03 <mml:math id="m53h1gs129">
+  <mml:mo>±</mml:mo>
+</mml:math> 1.01</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>Quantitative results in <xref ref-type="table" rid="table_4">Table 4</xref> demonstrate that our approach achieves lower prediction errors and competitive overall performance compared with all other models mentioned above. The proposed method better captures the complex and nonlinear fluctuating characteristics of metro passenger flow. In terms of curve fitting, the predicted sequence of the proposed model closely matches the real passenger flow trend, peak values, and fluctuation ranges. It reproduces event-related variations of passenger flow more closely than the compared models. By comparison, conventional models suffer from noticeable prediction lag and numerical deviation during drastic fluctuation periods and cannot effectively respond to aperiodic flow variations induced by predictable external factors. These results indicate that the dual-branch adaptive fusion model achieves the lowest prediction errors among the compared models on this test set.</p><p>To make the comparison reproducible, <xref ref-type="table" rid="table_6">Table 6</xref> summarises the architecture and tuning settings of the baseline models. Every model is trained on the same 256 training windows and evaluated on the same 81 validation windows and the same March 2025 test set, and the exogenous input is identical across models, consisting of the holiday features, the predictable event features and the land-use context features described in Section 2.4. SARIMAX is fitted with exactly the same exogenous variables and uses an Auto-Regressive Integrated Moving Average (ARIMA)(0, 1, 2) structure without a seasonal component. The ablation variants (Branch A only, Branch B only, fixed-weight fusion and the variant without the auxiliary gating constraint) are obtained by removing or replacing one component of the proposed model, and therefore share its architecture and hyperparameters as reported in <xref ref-type="table" rid="table_1">Table 1</xref>.</p>
+          
+            <table-wrap id="table_6">
+              <label>Table 6</label>
+              <caption>
+                <title>Architecture and tuning settings of the baseline models</title>
+              </caption>
+              <table><tr><th >Model</th><th >Main Architecture</th><th >Specific Settings</th><th >Exogenous Input</th></tr><tr><td >SARIMAX</td><td >ARIMA with exogenous regressors</td><td >order (0, 1, 2); seasonal order (0, 0, 0, 0)</td><td >Holiday features, predictable event features, land-use context features</td></tr><tr><td >CNN</td><td >1-D convolutional encoder + MLP head</td><td >2 layers; 64 filters</td><td >Same</td></tr><tr><td >GRU</td><td >GRU encoder + MLP head</td><td >2 layers; 64 units</td><td >Same</td></tr><tr><td >Standalone LSTM</td><td >LSTM encoder + MLP head</td><td >2 layers; 64 units</td><td >Same</td></tr><tr><td >Standalone Transformer</td><td >Encoder-only Transformer + MLP head</td><td >2 layers; 4 heads; $d<mml:math id="mqejid48dm">
+  <mml:mo>=</mml:mo>
+  <mml:mo>&amp;lt;</mml:mo>
+  <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+  <mml:mo>−</mml:mo>
+  <mml:mo>&amp;gt;</mml:mo>
+  <mml:mo>&amp;lt;</mml:mo>
+  <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+  <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+  <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+  <mml:mo>−</mml:mo>
+  <mml:mo>&amp;gt;</mml:mo>
+  <mml:mo>−</mml:mo>
+  <mml:mo>&amp;lt;</mml:mo>
+  <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+  <mml:mo>−</mml:mo>
+  <mml:mo>&amp;gt;</mml:mo>
+  <mml:mo>(</mml:mo>
+  <mml:mo>,</mml:mo>
+  <mml:mo>,</mml:mo>
+  <mml:mo>)</mml:mo>
+  <mml:mo>+</mml:mo>
+  <mml:mo>&amp;lt;</mml:mo>
+  <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+  <mml:mo>−</mml:mo>
+  <mml:mo>&amp;gt;</mml:mo>
+  <mml:mo>;</mml:mo>
+  <mml:mo>;</mml:mo>
+  <mml:mn>64</mml:mn>
+  <mml:mn>1</mml:mn>
+  <mml:mn>2</mml:mn>
+  <mml:mn>4</mml:mn>
+  <mml:mn>2</mml:mn>
+  <mml:mn>4</mml:mn>
+  <mml:mrow>
+    <mml:mo>/</mml:mo>
+  </mml:mrow>
+  <mml:mrow>
+    <mml:mo>/</mml:mo>
+  </mml:mrow>
+  <mml:mrow>
+    <mml:mo>/</mml:mo>
+  </mml:mrow>
+  <mml:mrow>
+    <mml:mo>/</mml:mo>
+  </mml:mrow>
+  <mml:mrow>
+    <mml:mo>/</mml:mo>
+  </mml:mrow>
+  <mml:mi>t</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>x</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>c</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>n</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>S</mml:mi>
+  <mml:mi>a</mml:mi>
+  <mml:mi>m</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>x</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>c</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>n</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>T</mml:mi>
+  <mml:mi>C</mml:mi>
+  <mml:mi>N</mml:mi>
+  <mml:mi>T</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>a</mml:mi>
+  <mml:mi>n</mml:mi>
+  <mml:mi>s</mml:mi>
+  <mml:mi>f</mml:mi>
+  <mml:mi>o</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>m</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>x</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>c</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>n</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>T</mml:mi>
+  <mml:mi>C</mml:mi>
+  <mml:mi>N</mml:mi>
+  <mml:mi>f</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>o</mml:mi>
+  <mml:mi>n</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>n</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>i</mml:mi>
+  <mml:mi>l</mml:mi>
+  <mml:mi>a</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>i</mml:mi>
+  <mml:mi>o</mml:mi>
+  <mml:mi>n</mml:mi>
+  <mml:mi>s</mml:mi>
+  <mml:mi>T</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>a</mml:mi>
+  <mml:mi>n</mml:mi>
+  <mml:mi>s</mml:mi>
+  <mml:mi>f</mml:mi>
+  <mml:mi>o</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>m</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>n</mml:mi>
+  <mml:mi>c</mml:mi>
+  <mml:mi>o</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>x</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>c</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>n</mml:mi>
+  <mml:mi>t</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>n</mml:mi>
+  <mml:mi>c</mml:mi>
+  <mml:mi>o</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>l</mml:mi>
+  <mml:mi>a</mml:mi>
+  <mml:mi>y</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>r</mml:mi>
+  <mml:mi>s</mml:mi>
+  <mml:mi>h</mml:mi>
+  <mml:mi>e</mml:mi>
+  <mml:mi>a</mml:mi>
+  <mml:mi>d</mml:mi>
+  <mml:mi>s</mml:mi>
+</mml:math>d$ = 64</td><td >Same</td></tr></table>
+            </table-wrap>
+          
+          <p>All models are trained on the same 256 training windows and evaluated on the same 81 validation windows and the same March 2025 test set. Shared hyperparameters follow the search ranges and selected values in <xref ref-type="table" rid="table_1">Table 1</xref>; only the parameters applicable to each architecture are listed.</p><p> <xref ref-type="fig" rid="fig_9">Figure 9</xref> compares the prediction errors of Branch A and Branch B under stable and non-stable periods. In this paper, stable periods are defined as ordinary workdays without holiday-related events; non-stable periods cover weekends, holidays, and dates with scheduled large-scale activity impacts. Land-use context features are retained as model inputs but are not considered as a factor when categorizing the two types of periods. For the representative run, the learned gating coefficient w yields 0.24 <inline-formula>
+  <mml:math id="mkvqh4nmse">
+    <mml:mo>±</mml:mo>
+  </mml:math>
+</inline-formula> 0.12 for stable non-event samples and 0.71 <inline-formula>
+  <mml:math id="mjmles03cr">
+    <mml:mo>±</mml:mo>
+  </mml:math>
+</inline-formula> 0.15 for holiday-driven non-stable samples. Branch A yields lower MAPE and RMSE in stable scenarios, demonstrating its capability to capture conventional passenger flow temporal evolution rules. In contrast, Branch B performs better on event-related and non-stable variations. These results indicate that the gate shifts weight toward Branch B on event-affected days, consistent with the complementary roles assumed for the two branches.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="conclusions">
+      <title>5. Conclusions</title>
+      <p>Metro passenger flow contains endogenous periodic commuting patterns and exogenous event-driven variations, which impose different prediction demands. Models trained with a single loss function tend to be biased toward one pattern. To address this issue, we propose a dual-branch prediction model. The historical time-series branch captures periodic endogenous passenger flow patterns, and the future-event branch uses holiday features and predictable event features to model exogenous flow variations. An event-aware Sigmoid gate adaptively fuses the two branches guided by predictable events. Ablation experiments confirm that the two branches exhibit complementary error distributions across different flow scenarios. Both fixed-weight fusion and removal of the auxiliary gating constraint lead to degraded prediction performance.</p><p>On the city-level daily dataset in the single-city case study, and averaged over five independent runs, the proposed model yields an MAE of 13.37 <inline-formula>
+  <mml:math id="mr24evkyat">
+    <mml:mo>×</mml:mo>
+  </mml:math>
+</inline-formula> 10<inline-formula>
+  <mml:math id="mjuc9bs2lr">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>4</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> passengers, an RMSE of 17.68 <inline-formula>
+  <mml:math id="mqmsh2v2nz">
+    <mml:mo>×</mml:mo>
+  </mml:math>
+</inline-formula> 10<inline-formula>
+  <mml:math id="my92hd50di">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>4</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> passengers and a MAPE of 12.35% for 30-day direct multi-step prediction, with standard deviations of 0.42 <inline-formula>
+  <mml:math id="mw4jkaa4pe">
+    <mml:mo>×</mml:mo>
+  </mml:math>
+</inline-formula> 10<inline-formula>
+  <mml:math id="mkydeznbea">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>4</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula>, 0.57 <inline-formula>
+  <mml:math id="m6npsh244o">
+    <mml:mo>×</mml:mo>
+  </mml:math>
+</inline-formula> 10<inline-formula>
+  <mml:math id="mf4yryffxy">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>4</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> and 0.31%, respectively. These errors are lower than those of all single-branch structures and baseline models. However, the findings are constrained by the single-city setting and daily aggregated data. In addition, the out-of-sample evaluation rests on a single 30-day forecast origin, so the reported errors describe that forecast rather than a distribution over many origins. Variations in metro network scale, land-use composition and resident travel patterns across cities may alter model performance, so care should be taken when transferring this framework to other regions. Future work can introduce multi-period intraday passenger flow data and richer event annotations to support finer-grained prediction tasks.</p>
+    </sec>
+  </body>
+  <back>
+    <ack>
+      <title>Acknowledgments</title>
+      
+    </ack>
+    <app-group>
+      <app>
+        <title>Appendix</title>
+        
+      </app>
+    </app-group>
+    <notes>
+      <title>Author Contributions</title>
+      <p>Conceptualization, Z.F.L.; methodology, S.Z.L. and Z.F.L.; software, S.Z.L.; validation, S.Z.L.; formal analysis, S.Z.L.; investigation, S.Z.L.; data curation, S.Z.L.; writing—original draft preparation, S.Z.L.; writing—review and editing, Z.F.L.; visualization, S.Z.L.; supervision, Z.F.L.; project administration, Z.F.L. All authors have read and agreed to the published version of the manuscript.</p>
+    </notes>
+    <notes>
+      <title>Funding</title>
+      
+    </notes>
+    <notes>
+      <title>Informed Consent Statement</title>
+      
+    </notes>
+    <notes>
+      <title>Data Availability Statement</title>
+      <p>The data used to support the research findings are available from the corresponding author upon request.</p>
+    </notes>
+    <notes notes-type="COI-statement">
+      <title>Conflicts of Interest</title>
+      <p>The authors declare no conflicts of interest.</p>
+    </notes>
+    <ref-list>
+      <title>References</title>
+      <ref id="ref_1">
+        <label>1.</label>
+        <element-citation publication-type="journal">
+          <article-title>Graph transformer embedded deep learning for short-term passenger flow prediction in urban rail transit systems: A multi-gate mixture-of-experts model</article-title>
+          <page-range>121095</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hu</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Chen</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Liu</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Chang</surname>
+              <given-names>X.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.ins.2024.121095</pub-id>
+          <source>Inf. Sci.</source>
+          <volume>679</volume>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_2">
+        <label>2.</label>
+        <element-citation publication-type="journal">
+          <article-title>Short-term outbound metro passenger flow prediction based on causality-driven spatial-temporal graph network</article-title>
+          <page-range>1-11</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Shi</surname>
+              <given-names>J. G.</given-names>
+            </name>
+            <name>
+              <surname>Zhu</surname>
+              <given-names>M. Q.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.19713/j.cnki.43-1423/u.T20251980</pub-id>
+          <source>J. Railw. Sci. Eng.</source>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_3">
+        <label>3.</label>
+        <element-citation publication-type="journal">
+          <article-title>Short-term passenger flow prediction for urban rail systems: A deep learning approach utilizing multi-source big data</article-title>
+          <issue>10</issue>
+          <page-range>e0333094</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Cui</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Si</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Chi</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Chen</surname>
+              <given-names>Y.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1371/journal.pone.0333094</pub-id>
+          <source>PLOS One</source>
+          <volume>20</volume>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_4">
+        <label>4.</label>
+        <element-citation publication-type="journal">
+          <article-title>Spatio-temporal dynamic graph relation learning for urban metro flow prediction</article-title>
+          <issue>10</issue>
+          <page-range>9973-9984</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Xie</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Ma</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Ji</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Du</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Yu</surname>
+              <given-names>Z.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TKDE.2023.3269771</pub-id>
+          <source>IEEE Trans. Knowl. Data Eng.</source>
+          <volume>35</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_5">
+        <label>5.</label>
+        <element-citation publication-type="journal">
+          <article-title>Parallel framework of a multi-graph convolutional network and gated recurrent unit for spatial–temporal metro passenger flow prediction</article-title>
+          <page-range>123982</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zhan</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Cai</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Xiu</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Zuo</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Wong</surname>
+              <given-names>S. C.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.eswa.2024.123982</pub-id>
+          <volume>251</volume>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_6">
+        <label>6.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Attention is all you need</article-title>
+          <page-range>5998-6008</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Vaswani</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Shazeer</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Parmar</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Uszkoreit</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Jones</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Gomez</surname>
+              <given-names>A. N.</given-names>
+            </name>
+            <name>
+              <surname>Kaiser</surname>
+              <given-names>Ł.</given-names>
+            </name>
+            <name>
+              <surname>I. Polosukhin</surname>
+            </name>
+          </person-group>
+          <source>, undefined</source>
+          <volume>30</volume>
+          <year>2017</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_7">
+        <label>7.</label>
+        <element-citation publication-type="journal">
+          <article-title>A GRU-double-layer Transformer model for metro OD flow prediction with integrated spatiotemporal features</article-title>
+          <issue>6</issue>
+          <page-range>2592-2604</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Chen</surname>
+              <given-names>H. L.</given-names>
+            </name>
+            <name>
+              <surname>Chen</surname>
+              <given-names>J. H.</given-names>
+            </name>
+            <name>
+              <surname>Gao</surname>
+              <given-names>T. Z.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.19713/j.cnki.43-1423/u.T20251332</pub-id>
+          <volume>23</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_8">
+        <label>8.</label>
+        <element-citation publication-type="journal">
+          <article-title>An empirical evaluation of generic convolutional and recurrent networks for sequence modeling</article-title>
+          <page-range>arXiv:1803.01271</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Bai</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Kolter</surname>
+              <given-names>J. Z.</given-names>
+            </name>
+            <name>
+              <surname>Koltun</surname>
+              <given-names>V.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.48550/arXiv.1803.01271</pub-id>
+          <source>arXiv preprint</source>
+          <year>2018</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_9">
+        <label>9.</label>
+        <element-citation publication-type="journal">
+          <article-title>Multi-scenario short-term inbound metro passenger flow prediction based on TCN-Transformer model</article-title>
+          <issue>11</issue>
+          <page-range>1737-1745</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wang</surname>
+              <given-names>X. M.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>Y. H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.11908/j.issn.0253-374x.24217</pub-id>
+          <source>J. Tongji Univ. Nat. Sci.</source>
+          <volume>53</volume>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_10">
+        <label>10.</label>
+        <element-citation publication-type="journal">
+          <article-title>ResNet-GCN-Transformer-based prediction of short-time passenger flow for multi-time-granularity subway</article-title>
+          <issue>1</issue>
+          <page-range>64-79</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Du</surname>
+              <given-names>Z. C.</given-names>
+            </name>
+            <name>
+              <surname>Zheng</surname>
+              <given-names>C. J.</given-names>
+            </name>
+            <name>
+              <surname>Zheng</surname>
+              <given-names>S. K.</given-names>
+            </name>
+            <name>
+              <surname>Ma</surname>
+              <given-names>G. H.</given-names>
+            </name>
+            <name>
+              <surname>Lu</surname>
+              <given-names>Y.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.19961/j.cnki.1672-4747.2025.02.018</pub-id>
+          <source>J. Transp. Syst. Eng. Inf. Technol.</source>
+          <volume>24</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_11">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <article-title>Metro ridership prediction model by GCN and improved Informer</article-title>
+          <issue>8</issue>
+          <page-range>206-211</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Chen</surname>
+              <given-names>W. Z.</given-names>
+            </name>
+            <name>
+              <surname>Cui</surname>
+              <given-names>D. Y.</given-names>
+            </name>
+          </person-group>
+          <source>Oper. Res. Manage. Sci.</source>
+          <volume>34</volume>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_12">
+        <label>12.</label>
+        <element-citation publication-type="journal">
+          <article-title>Exploring the impact of weather on metro demand forecasting using machine learning method</article-title>
+          <page-range>arXiv:2210.13965</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hu</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Huang</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Liu</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Qi</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Bai</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.48550/arXiv.2210.13965</pub-id>
+          <source>arXiv preprint</source>
+          <year>2022</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_13">
+        <label>13.</label>
+        <element-citation publication-type="journal">
+          <article-title>Assessing subway ridership resilience under extreme weather with vine copula modeling</article-title>
+          <page-range>25</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Guo</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>He</surname>
+              <given-names>B. Y.</given-names>
+            </name>
+            <name>
+              <surname>Chow</surname>
+              <given-names>J. Y. J.</given-names>
+            </name>
+            <name>
+              <surname>Su</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Wani</surname>
+              <given-names>O.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1038/s44333-026-00094-4</pub-id>
+          <source>npj Sustain. Mobil. Transp.</source>
+          <volume>3</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_14">
+        <label>14.</label>
+        <element-citation publication-type="journal">
+          <article-title>Differences in metro travel between holidays and nonholidays: Spatiotemporal nonlinear interactions with the built environment</article-title>
+          <issue>8</issue>
+          <page-range>2140-2179</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Peng</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>You</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Han</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Sun</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Yang</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/03081060.2026.2628758</pub-id>
+          <source>Transp. Plann. Technol.</source>
+          <volume>49</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_15">
+        <label>15.</label>
+        <element-citation publication-type="journal">
+          <article-title>A multi-channel integrated prediction method for metro passenger flow driven by multi-dimensional point of interest</article-title>
+          <issue>3</issue>
+          <page-range>1111-1124</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Che</surname>
+              <given-names>B. Z.</given-names>
+            </name>
+            <name>
+              <surname>Qian</surname>
+              <given-names>M. J.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>Q. N.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.19713/j.cnki.43-1423/u.T20250757</pub-id>
+          <source>J. Railw. Sci. Eng.</source>
+          <volume>23</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_16">
+        <label>16.</label>
+        <element-citation publication-type="journal">
+          <article-title>Public transit for special events: Ridership prediction and train scheduling</article-title>
+          <issue>8</issue>
+          <page-range>8387-8403</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Santanam</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Trasatti</surname>
+              <given-names>A. J.</given-names>
+            </name>
+            <name>
+              <surname>Van Hentenryck</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TITS.2024.3373634</pub-id>
+          <volume>25</volume>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_17">
+        <label>17.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Convolutional neural networks for sentence classification</article-title>
+          <page-range>1746-1751</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Kim</surname>
+              <given-names>Y.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3115/v1/D14-1181</pub-id>
+          <publisher-name>Doha, Qatar: Association for Computational Linguistics</publisher-name>
+          <source>, undefined</source>
+          <year>2014</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_18">
+        <label>18.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Learning phrase representations using RNN encoder–decoder for statistical machine translation</article-title>
+          <page-range>1724-1734</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Cho</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>van Merriënboer</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Gulcehre</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Bahdanau</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Bougares</surname>
+              <given-names>F.</given-names>
+            </name>
+            <name>
+              <surname>Schwenk</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Y. Bengio</surname>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3115/v1/D14-1179</pub-id>
+          <publisher-name>Doha, Qatar: Association for Computational Linguistics</publisher-name>
+          <source>, undefined</source>
+          <year>2014</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_19">
+        <label>19.</label>
+        <element-citation publication-type="journal">
+          <article-title>An enhanced TimesNet-SARIMA model for predicting outbound subway passenger flow with decomposition techniques</article-title>
+          <issue>6</issue>
+          <page-range>2874</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zuo</surname>
+              <given-names>T. Z.</given-names>
+            </name>
+            <name>
+              <surname>Tang</surname>
+              <given-names>S. H.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Kang</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Song</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3390/app15062874</pub-id>
+          <source>Appl. Sci.</source>
+          <volume>15</volume>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_20">
+        <label>20.</label>
+        <element-citation publication-type="journal">
+          <article-title>Long short-term memory</article-title>
+          <issue>8</issue>
+          <page-range>1735-1780</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hochreiter</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Schmidhuber</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1162/neco.1997.9.8.1735</pub-id>
+          <source>Neural Comput.</source>
+          <volume>9</volume>
+          <year>1997</year>
+        </element-citation>
+      </ref>
+    </ref-list>
+  </back>
+</article>
