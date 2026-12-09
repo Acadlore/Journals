@@ -1,0 +1,4050 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN" "JATS-journalpublishing1-3.dtd">
+<article xml:lang="en" dtd-version="1.3" article-type="research-article" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+  <front>
+    <journal-meta>
+      <journal-id journal-id-type="publisher-id">IJTDI</journal-id>
+      <journal-id journal-id-type="doi">10.56578</journal-id>
+      <journal-title-group>
+        <journal-title>International Journal of Transport Development and Integration</journal-title>
+        <abbrev-journal-title abbrev-type="issn">Int. J. Transp. Dev. Integr.</abbrev-journal-title>
+        <abbrev-journal-title abbrev-type="publisher">IJTDI</abbrev-journal-title>
+      </journal-title-group>
+      <issn publication-format="electronic">2058-8313</issn>
+      <issn publication-format="print">2058-8305</issn>
+      <publisher>
+        <publisher-name>Acadlore</publisher-name>
+      </publisher>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="publisher-id">AR-jd0hYdsgwD86TClR95Gzobj8aEZkP6eB</article-id>
+      <article-id pub-id-type="doi">10.56578/ijtdi100405</article-id>
+      <article-categories>
+        <subj-group>
+          <subject>Articles</subject>
+        </subj-group>
+      </article-categories>
+      <title-group>
+        <article-title>Reliability of Short-Term Traffic Flow Forecasts Under Sensor Outages and Delayed Feedback</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author" rid="aff_1">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0009-0001-4203-399X</contrib-id>
+          <name>
+            <surname>Ge</surname>
+            <given-names>Lin</given-names>
+          </name>
+          <email>gelin@hevute.edu.cn</email>
+        </contrib>
+        <contrib contrib-type="author" rid="aff_1">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0009-0000-9689-5061</contrib-id>
+          <name>
+            <surname>Liu</surname>
+            <given-names>Yang</given-names>
+          </name>
+          <email>liuyang@hevute.edu.cn</email>
+        </contrib>
+        <aff id="aff_1">Modern Education Technology Center, Hebei Vocational University of Technology and Engineering, 054000 Xingtai, China</aff>
+      </contrib-group>
+      <pub-date publication-format="electronic" date-type="pub">
+        <day>02</day>
+        <month>12</month>
+        <year>2026</year>
+      </pub-date>
+      <volume>10</volume>
+      <issue>4</issue>
+      <fpage>752</fpage>
+      <lpage>771</lpage>
+      <page-range>752-771</page-range>
+      <history>
+        <date date-type="received">
+          <day>18</day>
+          <month>10</month>
+          <year>2026</year>
+        </date>
+        <date date-type="accepted">
+          <day>29</day>
+          <month>11</month>
+          <year>2026</year>
+        </date>
+      </history>
+      <permissions>
+        <copyright-statement>©2026 by the author(s)</copyright-statement>
+        <copyright-year>2026</copyright-year>
+        <license license-type="open-access" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+          <license-p> Published by Acadlore Publishing Services Limited, Hong Kong. This article is available for free download and can be reused and cited, provided that the original published version is credited, under the CC BY 4.0 license.</license-p>
+        </license>
+      </permissions>
+      <abstract><p>Traffic monitoring requires forecasts that remain informative when sensor inputs are unavailable, and outcome feedback arrives late. Aggregate interval coverage alone may obscure unreliable forecasts during such interruptions. This study separates these information constraints on two public traffic-flow benchmarks from the California Performance Measurement System (PeMS): the PeMS District 4 traffic dataset (PEMS04) and PeMS District 8 traffic dataset (PEMS08). Frozen tree and adaptive graph recurrent predictors forecast 15, 30, and 60 minutes ahead. Six calibration methods are assessed in 17,040 configuration records spanning three seeds, random missingness, continuous outages, equal-count random controls, and additional feedback delays up to 60 minutes; quantile controls, ablations, and high-flow alert policies provide supplementary comparisons. Under registered six-hour outages affecting approximately 30 percent of sensors, a graph-predictor split interval attains 92.28 percent aggregate coverage but only 75.11 percent coverage when the current sensor input is unavailable. Scale normalization reduces rolling interval scores by 12.97–21.57 percent across four dataset–predictor combinations. Availability–phase grouping provides no consistent incremental gain: its PEMS08 graph-predictor score difference is 1.17, with a descriptive paired day-bootstrap interval of [0.07,2.41]. Additional delay changes aggregate coverage by at most 0.09 percentage points in this contrast. Post-review spatial, sparsity, and temporal diagnostics qualify these findings: affected-sensor stage effects are larger, and moving-block intervals for the grouping contrast include zero. Quantile controls differ in coverage and width, whereas removing sparse-group fallback yields infinite intervals. These findings support availability-conditioned reliability assessment that jointly reports coverage, width, interval score, and consequence-sensitive alert loss. They establish empirical behavior under controlled outages on preprocessed real traffic data, without implying guarantees for actual equipment failures or field deployment.</p></abstract>
+      <kwd-group>
+        <kwd>Traffic flow forecasting</kwd>
+        <kwd>Sensor availability</kwd>
+        <kwd>Prediction intervals</kwd>
+        <kwd>Delayed feedback</kwd>
+        <kwd>Adaptive conformal inference</kwd>
+        <kwd>Transport reliability</kwd>
+      </kwd-group>
+      <counts>
+        <count count-type="contributors" count="2"/>
+        <fig-count count="10"/>
+        <table-count count="8"/>
+        <ref-count count="22"/>
+      </counts>
+    </article-meta>
+  </front>
+  <body>
+    <sec sec-type="intro">
+      <title>1. Introduction</title>
+      <p>Traffic monitoring and operational planning depend on short-term forecasts that remain informative as data availability changes. A point forecast summarizes a future flow level, whereas a prediction interval communicates the uncertainty associated with that estimate. When a detector feed is interrupted, historical inputs become stale and previously calibrated error distributions may no longer represent forecast errors. Reliability therefore concerns both point accuracy and whether issued intervals contain subsequent observations under the information available at the time of issue.</p><p>Spatial and temporal forecasting models have advanced through diffusion recurrent networks, graph temporal convolutions, attention mechanisms, and learned graph structure [<xref ref-type="bibr" rid="ref_1">1</xref>], [<xref ref-type="bibr" rid="ref_2">2</xref>], [<xref ref-type="bibr" rid="ref_3">3</xref>], [<xref ref-type="bibr" rid="ref_4">4</xref>], [<xref ref-type="bibr" rid="ref_5">5</xref>]. These developments address predictive representation, but accuracy under complete observations does not establish uncertainty calibration during observation loss. Conformal prediction provides a framework for attaching uncertainty sets to predictions under explicit assumptions [<xref ref-type="bibr" rid="ref_6">6</xref>]. Conformalized quantile regression (CQR) and adaptive conformal inference (ACI) extend interval construction and updating to different predictive settings [<xref ref-type="bibr" rid="ref_7">7</xref>], [<xref ref-type="bibr" rid="ref_8">8</xref>]; their guarantees must nevertheless be distinguished from empirical coverage in dependent traffic records.</p><p>Two information constraints arise in an operational replay. Sensor unavailability changes the history supplied to the predictor. Feedback latency determines when an already issued forecast can contribute its error to calibration. An audited outcome may eventually arrive through a separate channel even while a live feed is unavailable. Equally, a functioning current feed cannot reveal a forecast target before that target occurs. Updating calibration with an unrevealed outcome would therefore confound input availability with access to future information.</p><p>Existing work already connects traffic uncertainty with station availability [<xref ref-type="bibr" rid="ref_9">9</xref>] and investigates incomplete time series and delayed adaptive inference [<xref ref-type="bibr" rid="ref_10">10</xref>], [<xref ref-type="bibr" rid="ref_11">11</xref>]. This study addresses a narrower empirical question: how do aggregate reliability, unavailable-input reliability, and decision loss differ when input outages and outcome arrival are controlled separately? The analysis holds forecasts and realized outage masks fixed within each calibration comparison, includes equal-count random controls, and reports unfavorable as well as favorable outcomes. Its contribution is an auditable evaluation protocol and evidence on these distinctions, rather than a new coverage theorem or a claim of general algorithmic superiority.</p><p>Four research questions guide the experiments. (1) How do continuous outages affect interval reliability, and how do they compare with random missingness that removes the same number of observations? (2) What changes follow from additional feedback delay? (3) Does grouping by observable availability and daily phase improve calibration beyond scale normalization? (4) How do the intervals perform under high-flow alert policies with different error costs? The registered expectations are that temporal clustering can increase error, delayed feedback can restrict adaptation, and grouping can either help or harm as calibration samples become more relevant but less numerous. These expectations are evaluated rather than assumed.</p><p>The following section integrates forecasting, missing-data, and calibration research. The methods section specifies information arrival, predictors, and interval updates, followed by the experimental design and evaluation criteria. Results report point accuracy, conditional reliability, delay, grouping, and alert loss; the discussion relates those findings to methodological assumptions and transport use, and the conclusion states their scope.</p>
+    </sec>
+    <sec sec-type="">
+      <title>2. Related work</title>
+      
+        <sec>
+          
+            <title>2.1. Forecasting with incomplete sensor histories</title>
+          
+          <p>Traffic graph predictors represent network dependence through propagation, graph convolution, or learned node relationships [<xref ref-type="bibr" rid="ref_1">1</xref>], [<xref ref-type="bibr" rid="ref_2">2</xref>], [<xref ref-type="bibr" rid="ref_5">5</xref>]. We evaluate an adapted adaptive graph convolutional recurrent network (AGCRN) and the Light Gradient Boosting Machine (LightGBM) [<xref ref-type="bibr" rid="ref_12">12</xref>] as two predictor settings for subsequent calibration. They have different feature access: the tree input matrix contains availability columns, whereas AGCRN receives filled flow histories. The post-review ablation shows that the tree point predictors do not use those constant clean-training columns; the outage-exposed scale models are a separate component. Cross-predictor differences consequently cannot isolate the effect of architecture.</p><p>Missing-data reconstruction is a related but distinct task. Bidirectional Recurrent Imputation for Time Series (BRITS) learns missing values through bidirectional recurrent modeling [<xref ref-type="bibr" rid="ref_13">13</xref>], while the Graph Recurrent Imputation Network (GRIN) uses graph message passing to reconstruct multivariate time series [<xref ref-type="bibr" rid="ref_14">14</xref>]. These approaches illustrate the role of temporal and relational structure in imputation. Retrospective reconstruction and an issue-time forecast, however, have different information cutoffs. This study uses causal last-observation filling and evaluates the resulting forecasts; it neither reproduces those imputation methods nor asserts superiority over them.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.2. Interval calibration under dependence and change</title>
+          
+          <p>The conformal framework distinguishes a stated coverage guarantee from the assumptions supporting it [<xref ref-type="bibr" rid="ref_6">6</xref>]. CQR calibrates fitted quantile bounds, while ACI adjusts a working error level using observed coverage errors [<xref ref-type="bibr" rid="ref_7">7</xref>], [<xref ref-type="bibr" rid="ref_8">8</xref>]. Ensemble batch prediction intervals (EnbPI) [<xref ref-type="bibr" rid="ref_15">15</xref>] and sequential predictive conformal inference (SPCI) [<xref ref-type="bibr" rid="ref_16">16</xref>] address temporal prediction through residual-based constructions. These developments are complementary: a more expressive residual model and a more responsive update rule need not solve the same source of error.</p><p>Learning-rate selection affects adaptive behavior [<xref ref-type="bibr" rid="ref_17">17</xref>]. Gibbs and Candès [<xref ref-type="bibr" rid="ref_18">18</xref>] also develop online step-size adaptation for arbitrary distribution shifts. Our methods instead select a rate on pretest validation and reuse it during deployment. Dependence-aware conformal theory further clarifies why guarantees cannot be transferred merely by retaining a conformal label [<xref ref-type="bibr" rid="ref_19">19</xref>]. Thus, the comparison assesses the disclosed operational constructions, including clipped updates, finite buffers, and fallback, rather than importing guarantees from their source algorithms.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.3. Availability, feedback and decision-relevant evaluation</title>
+          
+          <p>Multi-step adaptive inference explicitly treats outcomes that are unavailable at forecast issue [<xref ref-type="bibr" rid="ref_20">20</xref>]. El Halabi and Brandt’s [<xref ref-type="bibr" rid="ref_11">11</xref>] delayed-feedback recursion links updates to a level associated with an earlier interval; our implementation updates the current state when the outcome arrives. These recursions are not interchangeable. Likewise, Patil et al.’s [<xref ref-type="bibr" rid="ref_9">9</xref>] traffic framework updates validation-based interval quantiles during model training, whereas our predictors are frozen before a separate feedback replay. Chen et al.’s [<xref ref-type="bibr" rid="ref_10">10</xref>] incomplete-series method uses a post-training neural approach to structured missingness; it is a close reference but not a reproduced comparator here.</p><p>Evaluation must also distinguish coverage from interval usefulness. The interval-score framework combines width with penalties for missed observations [<xref ref-type="bibr" rid="ref_21">21</xref>]; reporting coverage alone can favor uninformatively wide ranges. Decision loss adds another criterion because upper- and lower-endpoint alerts assign different priorities to missed events and false alarms. Building on these distinctions, the present protocol connects observable input availability, strictly timed feedback, subgroup sample counts, and alert outcomes within the same experiments. Its empirical scope is explicit: it does not establish arbitrary conditional coverage, compare every imputation architecture, or measure field-level transport benefits.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.4. Scope relative to the closest studies</title>
+          
+          <p> <xref ref-type="table" rid="table_1">Table 1</xref> separates the source methods from the experimental contribution. The components—causal filling, residual normalization, ACI, finite-sample quantiles and fallback—are not individually claimed as new. The contribution is the joint, auditable comparison: the same frozen forecasts are replayed under separately timed input loss and verified-outcome arrival, and judged by issue-time availability, interval usefulness and alert errors. Equal-volume missingness controls and explicit unfavorable results make this an evaluation contribution. It is not the first traffic conformal method or the first method for incomplete series or delayed feedback.</p>
+          
+            <table-wrap id="table_1">
+              <label>Table 1</label>
+              <caption>
+                <title>Positioning relative to the closest cited approaches</title>
+              </caption>
+              <table><tr><td >Study</td><td >Information and Missingness</td><td >Calibration and Feedback Emphasis</td><td >Evaluation Emphasis</td></tr><tr><td >Patil et al. [<xref ref-type="bibr" rid="ref_9">9</xref>]</td><td >Station data availability and travel-time-weighted graph information</td><td >Validation-residual conformal adjustment integrated with forecasting</td><td >Traffic accuracy, intervals and travel-time validation</td></tr><tr><td >Chen et al. [<xref ref-type="bibr" rid="ref_10">10</xref>]</td><td >Incomplete series and structured missing patterns</td><td >Post-training neural nonconformity score</td><td >Pattern-conditioned coverage and informative intervals</td></tr><tr><td >El Halabi and Brandt [<xref ref-type="bibr" rid="ref_11">11</xref>]</td><td >Delayed errors in controlled residual processes</td><td >Delayed recursion, coverage analysis and residual-memory diagnostic</td><td >Effect of delay relative to residual persistence</td></tr><tr><td >Present study</td><td >Live-input masks; separate verified outcomes; dispersed, equal-volume and spatial outage controls</td><td >Frozen predictors; arrived-score replay; disclosed ACI, CQR and QRF adaptations</td><td >Availability/age-conditioned coverage, width, score and alert errors</td></tr></table>
+            </table-wrap>
+          
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>3. Forecasting and calibration methods</title>
+      
+        <sec>
+          
+            <title>3.1. Targets and information arrival</title>
+          
+          <p>Let <inline-formula>
+  <mml:math id="mbt4uhc7do">
+    <mml:msub>
+      <mml:mi>y</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>t</mml:mi>
+        <mml:mo>,</mml:mo>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> denote the recorded flow of sensor $i<inline-formula>
+  <mml:math id="m4ps98gbqg">
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mo>−</mml:mo>
+  </mml:math>
+</inline-formula>t<inline-formula>
+  <mml:math id="m4iekgeuik">
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mi>U</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mn>12</mml:mn>
+  </mml:math>
+</inline-formula>{\widehat{y}}_{i,t + h}<inline-formula>
+  <mml:math id="mb9aiovc5c">
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+  </mml:math>
+</inline-formula>h \in \{ 3,6,12\}<inline-formula>
+  <mml:math id="m611mbxywh">
+    <mml:mo>.</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:msup>
+      <mml:mi>t</mml:mi>
+      <mml:mo>′</mml:mo>
+    </mml:msup>
+  </mml:math>
+</inline-formula>t + h$, and its audited outcome is released to calibration at</p>
+          
+            <disp-formula>
+              <label>(1)</label>
+              <mml:math id="m1st4tqa9m">
+                <mml:mi>a</mml:mi>
+                <mml:mi>t</mml:mi>
+                <mml:mi>h</mml:mi>
+                <mml:mi>d</mml:mi>
+                <mml:mi>t</mml:mi>
+                <mml:mi>h</mml:mi>
+                <mml:mi>d</mml:mi>
+                <mml:mi>d</mml:mi>
+                <mml:mo>(</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>∈</mml:mo>
+                <mml:mo fence="false">{</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo fence="false">}</mml:mo>
+                <mml:mstyle scriptlevel="0">
+                  <mml:mspace width="1em"/>
+                </mml:mstyle>
+                <mml:mstyle scriptlevel="0">
+                  <mml:mspace width="1em"/>
+                </mml:mstyle>
+                <mml:mn>0</mml:mn>
+                <mml:mn>6</mml:mn>
+                <mml:mn>12</mml:mn>
+              </mml:math>
+            </disp-formula>
+          
+          <p>At issue clock $k<inline-formula>
+  <mml:math id="m5a2tn90rr">
+    <mml:mo>,</mml:mo>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+  </mml:math>
+</inline-formula>a(t,h,d) \leq k<inline-formula>
+  <mml:math id="mnyyqitjzv">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>d$ is additional to the forecast horizon. Thus, a 60-minute forecast with 60-minute additional delay receives its outcome 120 minutes after issue. <xref ref-type="fig" rid="fig_1">Figure 1</xref> illustrates one configured timing combination.</p>
+          
+            <fig id="fig_1">
+              <label>Figure 1</label>
+              <caption>
+                <title>Feedback chronology</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_p2LXWa_z2wQX2hYy.png"/>
+            </fig>
+          
+          <p>The benchmark truth is retained for offline scoring. Removing live input observations does not change that truth; releasing feedback late only changes when it can enter calibration. Point predictors and deployment scales are fitted using pretest data. The sequential residual control may refit on arrived feedback as specified below. Calibration histories are evaluated retrospectively with those frozen parameters, and the feedback rule governs residual availability in the calibration and test replay. This is a controlled information experiment, not a claim that the original benchmark preprocessing or every offline fitting step reproduces a live end-to-end acquisition system.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.2. Outages and causal input filling</title>
+          
+          <p>A single observation mask is defined over the complete time axis and reused by overlapping forecast windows. Independent random missingness removes each eligible sensor-time observation with probability 0.10 or 0.30. Continuous outages select <inline-formula>
+  <mml:math id="mh41gvkaho">
+    <mml:mo fence="false">⌈</mml:mo>
+    <mml:mo fence="false">⌉</mml:mo>
+    <mml:mi>p</mml:mi>
+    <mml:mi>N</mml:mi>
+  </mml:math>
+</inline-formula> sensors each day, with <inline-formula>
+  <mml:math id="mc3et5og5p">
+    <mml:mi>p</mml:mi>
+    <mml:mo>∈</mml:mo>
+    <mml:mo fence="false">{</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo fence="false">}</mml:mo>
+    <mml:mn>0.10</mml:mn>
+    <mml:mn>0.30</mml:mn>
+  </mml:math>
+</inline-formula>, and suppress their observations for 12 or 72 steps beginning at daily cycle position 96. With a midnight-aligned interpretation, this is 08:00. The daily phase is a benchmark cycle coordinate; we do not infer unverified incident, holiday, or weather timestamps.</p><p>The sensor subset is redrawn each outage day. Therefore, a six-hour outage of approximately 30% of sensors removes approximately 7.5% of the full day’s sensor-time observations, not 30% of all daily observations. Equal-count random controls remove exactly the same number of sensor-time cells per day as their corresponding block mechanism, but distribute them over the day. Comparisons with these controls isolate temporal clustering more closely than comparisons with 30% independent random missingness.</p><p>Missing values are filled by retaining the last actual observation. Before a sensor has any observed history, the fallback is its training-only daily-phase median. Recorded zeros are treated as observations rather than missing values. Each issue also records the fraction <inline-formula>
+  <mml:math id="mwobnf6q4m">
+    <mml:msub>
+      <mml:mi>m</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>t</mml:mi>
+        <mml:mo>,</mml:mo>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> missing from its 12-sample window and the actual age of the most recent observation. Ages are not capped when an outage lasts longer than the lookback.</p><p>Two protocols are registered. The matched-stress protocol exposes calibration and test segments to the same mechanism, with different realized masks. The sudden-outage protocol retains complete initial calibration and activates the mechanism in the test segment. Comparisons between interval methods within a protocol share the same realized mask and point forecasts. Comparisons between protocols are not paired comparisons of identical test masks because the random generator advances through different pretest histories.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.3. Point predictors</title>
+          
+          <p>All flow normalization uses training-only node means and standard deviations, with a minimum standard deviation of one. Forecasts are transformed back to recorded flow units and clipped below at zero. Persistence uses the latest filled observation. The seasonal mean uses the training mean for the target’s daily phase. Ridge regression and LightGBM use 19 issue-time features: 12 normalized flow lags, their mean and standard deviation, window missingness, observation age divided by 12, sine and cosine daily coordinates, and normalized node index.</p><p>For each seed, at most 300,000 training node-time records are sampled for the tabular models. Ridge selects a penalty from <inline-formula>
+  <mml:math id="m98qorzhzf">
+    <mml:mo fence="false">{</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo fence="false">}</mml:mo>
+    <mml:mn>0.1</mml:mn>
+    <mml:mn>1</mml:mn>
+    <mml:mn>10</mml:mn>
+    <mml:mn>100</mml:mn>
+  </mml:math>
+</inline-formula> with a double-precision singular-value solver. LightGBM fits a separate regressor for each horizon, selects 15 or 31 leaves, uses a learning rate of 0.05 and at most 500 trees, and stops after 30 validation iterations without improvement. Validation selection uses a fixed sample of at most 100,000 node-time records. Tabular selection evaluates node-standardized target errors; the graph checkpoint criterion described below uses validation mean absolute error (MAE) in original units. Together with differing features, this prevents interpreting cross-predictor differences as an isolated architecture effect.</p><p>AGCRN follows the original adaptive graph recurrent construction [<xref ref-type="bibr" rid="ref_5">5</xref>]: two recurrent layers, 64 hidden units, 10-dimensional node embeddings, and second-order graph support. Its output head directly predicts the three selected horizons. The input is node-standardized filled flow; missingness is not an additional graph input channel. Adam uses a learning rate of 0.001, batch size 32, standardized absolute-error loss, and gradient clipping at five. Training lasts at most 100 epochs, with patience ten. The selected checkpoint minimizes validation MAE in original units. These changes to the output head and normalization are disclosed adaptations, not replication of a published benchmark score.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.4. Residual pools and scale estimation</title>
+          
+          <p>For an arrived forecast, the absolute residual is <inline-formula>
+  <mml:math id="mks6uwa70x">
+    <mml:msub>
+      <mml:mi>e</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>t</mml:mi>
+        <mml:mi>h</mml:mi>
+        <mml:mo>,</mml:mo>
+        <mml:mo>,</mml:mo>
+      </mml:mrow>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>y</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>t</mml:mi>
+        <mml:mi>h</mml:mi>
+        <mml:mo>,</mml:mo>
+        <mml:mo>+</mml:mo>
+      </mml:mrow>
+    </mml:msub>
+    <mml:msub>
+      <mml:mrow>
+        <mml:mrow>
+          <mml:mover>
+            <mml:mi>y</mml:mi>
+            <mml:mo>^</mml:mo>
+          </mml:mover>
+        </mml:mrow>
+      </mml:mrow>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>t</mml:mi>
+        <mml:mi>h</mml:mi>
+        <mml:mo>,</mml:mo>
+        <mml:mo>+</mml:mo>
+      </mml:mrow>
+    </mml:msub>
+    <mml:mo>=</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>|</mml:mo>
+    <mml:mrow>
+      <mml:mo>|</mml:mo>
+    </mml:mrow>
+  </mml:math>
+</inline-formula>. Each node and horizon retains the most recent 1,440 arrived forecast records. This is a record-count window; boundary exclusions mean it need not always equal exactly five elapsed days.</p><p>The normalized methods use <inline-formula>
+  <mml:math id="mymbketicq">
+    <mml:msub>
+      <mml:mi>z</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>t</mml:mi>
+        <mml:mi>h</mml:mi>
+        <mml:mo>,</mml:mo>
+        <mml:mo>,</mml:mo>
+      </mml:mrow>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>e</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>t</mml:mi>
+        <mml:mi>h</mml:mi>
+        <mml:mo>,</mml:mo>
+        <mml:mo>,</mml:mo>
+      </mml:mrow>
+    </mml:msub>
+    <mml:msub>
+      <mml:mi>s</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>t</mml:mi>
+        <mml:mi>h</mml:mi>
+        <mml:mo>,</mml:mo>
+        <mml:mo>,</mml:mo>
+      </mml:mrow>
+    </mml:msub>
+    <mml:mo>=</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+  </mml:math>
+</inline-formula>, with</p>
+          
+            <disp-formula>
+              <label>(2)</label>
+              <mml:math id="mte73xsgmn">
+                <mml:msub>
+                  <mml:mi>s</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>i</mml:mi>
+                    <mml:mi>t</mml:mi>
+                    <mml:mi>h</mml:mi>
+                    <mml:mo>,</mml:mo>
+                    <mml:mo>,</mml:mo>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mrow>
+                    <mml:mrow>
+                      <mml:mover>
+                        <mml:mi>g</mml:mi>
+                        <mml:mo>^</mml:mo>
+                      </mml:mover>
+                    </mml:mrow>
+                  </mml:mrow>
+                  <mml:mrow>
+                    <mml:mi>h</mml:mi>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>x</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>i</mml:mi>
+                    <mml:mi>t</mml:mi>
+                    <mml:mo>,</mml:mo>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>σ</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>i</mml:mi>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:mo fence="false">{</mml:mo>
+                <mml:mo>[</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>]</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo fence="false">}</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mi>max</mml:mi>
+                <mml:mi>exp</mml:mi>
+                <mml:mn>1</mml:mn>
+                <mml:mn>0.01</mml:mn>
+              </mml:math>
+            </disp-formula>
+          
+          <p>where, <inline-formula>
+  <mml:math id="mrpj7p78ka">
+    <mml:msub>
+      <mml:mrow>
+        <mml:mrow>
+          <mml:mover>
+            <mml:mi>g</mml:mi>
+            <mml:mo>^</mml:mo>
+          </mml:mover>
+        </mml:mrow>
+      </mml:mrow>
+      <mml:mrow>
+        <mml:mi>h</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> predicts <inline-formula>
+  <mml:math id="mjykphct0l">
+    <mml:mrow>
+      <mml:mi data-mjx-auto-op="false">logmax</mml:mi>
+    </mml:mrow>
+    <mml:mo>(</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mn>1</mml:mn>
+    <mml:msub>
+      <mml:mi>e</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>t</mml:mi>
+        <mml:mi>h</mml:mi>
+        <mml:mo>,</mml:mo>
+        <mml:mo>,</mml:mo>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> and <inline-formula>
+  <mml:math id="m8jlzc0sg8">
+    <mml:msub>
+      <mml:mi>σ</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> is the training node standard deviation. The scale model uses 150 LightGBM trees, 15 leaves, a learning rate of 0.05, and a minimum leaf sample count of 20. Validation combines complete inputs, 30% random missingness, and one-hour and six-hour 30% sensor outages using independent validation masks.</p><p>Scale fitting for learning-rate selection is separated chronologically. The early validation third fits a probe scale model using at most 100,000 records whose labels have arrived before that block’s cutoff, including the largest additional delay. The middle third warms calibration buffers; the last third selects the adaptive learning rate. The candidate rates are {0.001,0.005,0.02}, selected separately for each adaptive method and horizon using the average validation interval score over complete, 30% random and six-hour outage scenarios, at 90% nominal coverage and additional delay 12. The selected rate is reused for other registered coverage and delay settings. Deployment scale models are separately refitted on at most 200,000 records from full validation. No test residual is used to fit scales or choose rates. Point predictors are trained on complete inputs, without test-time predictor retraining or outage augmentation of the predictor training segment.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.5. Six primary interval methods</title>
+          
+          <p>For a pool of $n<inline-formula>
+  <mml:math id="mr6s0zv2v6">
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+  </mml:math>
+</inline-formula>\eta<inline-formula>
+  <mml:math id="mcje3xvo0q">
+    <mml:mo>,</mml:mo>
+    <mml:mo>[</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>k</mml:mi>
+  </mml:math>
+</inline-formula>n<inline-formula>
+  <mml:math id="mb40ch20iy">
+    <mml:mo>+</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mn>1</mml:mn>
+    <mml:mn>1</mml:mn>
+  </mml:math>
+</inline-formula>-\,\eta<inline-formula>
+  <mml:math id="mcu95r1640">
+    <mml:mo>)</mml:mo>
+    <mml:mo>]</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mi>I</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>n<inline-formula>
+  <mml:math id="mdildrbr70">
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>q<inline-formula>
+  <mml:math id="m94hp28gbk">
+    <mml:mo>;</mml:mo>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>s_{i,t,h}q<inline-formula>
+  <mml:math id="mc9vy7o3lr">
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>:</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>;</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mi>L</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>I</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>S</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>S</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>C</mml:mi>
+    <mml:mi>I</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>S</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>R</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>O</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>C</mml:mi>
+    <mml:mi>I</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>N</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>C</mml:mi>
+    <mml:mi>I</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>G</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>C</mml:mi>
+    <mml:mi>I</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:msup>
+      <mml:mi>e</mml:mi>
+      <mml:mo>′</mml:mo>
+    </mml:msup>
+  </mml:math>
+</inline-formula>m<inline-formula>
+  <mml:math id="m4135hjfov">
+    <mml:mo>=</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mn>0</mml:mn>
+    <mml:mn>0</mml:mn>
+  </mml:math>
+</inline-formula>&lt; m \leq<inline-formula>
+  <mml:math id="mu54uw8y1f">
+    <mml:mn>0.25</mml:mn>
+    <mml:mo>,</mml:mo>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>m &gt;<inline-formula>
+  <mml:math id="mxdk6zit5o">
+    <mml:mn>0.25</mml:mn>
+    <mml:mn>84</mml:mn>
+    <mml:mn>119</mml:mn>
+    <mml:mn>192</mml:mn>
+    <mml:mn>227</mml:mn>
+    <mml:mn>100</mml:mn>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>;</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mi>D</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>O</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>I</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>W</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mrow>
+      <mml:mo>–</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>–</mml:mo>
+    </mml:mrow>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:msup>
+      <mml:mi>e</mml:mi>
+      <mml:mo>′</mml:mo>
+    </mml:msup>
+    <mml:msup>
+      <mml:mi>p</mml:mi>
+      <mml:mo>′</mml:mo>
+    </mml:msup>
+    <mml:msup>
+      <mml:mi>l</mml:mi>
+      <mml:mo>′</mml:mo>
+    </mml:msup>
+  </mml:math>
+</inline-formula>E$ updates the current level of the group assigned at that forecast’s issue:</p>
+          
+            <disp-formula>
+              <label>(3)</label>
+              <mml:math id="m2pk38gck4">
+                <mml:msub>
+                  <mml:mi>η</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>i</mml:mi>
+                    <mml:mi>g</mml:mi>
+                    <mml:mo>,</mml:mo>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>Π</mml:mi>
+                  <mml:mrow>
+                    <mml:mo>[</mml:mo>
+                    <mml:mo>,</mml:mo>
+                    <mml:mo>]</mml:mo>
+                    <mml:mn>0.01</mml:mn>
+                    <mml:mn>0.5</mml:mn>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>η</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>i</mml:mi>
+                    <mml:mi>g</mml:mi>
+                    <mml:mo>,</mml:mo>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:mo>←</mml:mo>
+                <mml:mo fence="false">{</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo fence="false">}</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mi>γ</mml:mi>
+                <mml:mi>α</mml:mi>
+                <mml:mi>E</mml:mi>
+              </mml:math>
+            </disp-formula>
+          
+          <p>where, <inline-formula>
+  <mml:math id="mhltkrzmwp">
+    <mml:mi>α</mml:mi>
+  </mml:math>
+</inline-formula> is the target error rate and <inline-formula>
+  <mml:math id="m7l7vfy7tv">
+    <mml:mi>Π</mml:mi>
+  </mml:math>
+</inline-formula> denotes clipping. Ungrouped ACI uses one state per node. States begin at <inline-formula>
+  <mml:math id="mfs4q3j3ej">
+    <mml:mi>α</mml:mi>
+  </mml:math>
+</inline-formula> and calibration-segment intervals do not trigger adaptive updates. Every update uses the originally issued bounds, including when that interval used fallback. We record clipping counts. This is an operational bounded adaptation; we claim neither the original unbounded ACI guarantee nor a new conditional coverage theorem.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.6. Strong controls and ablations</title>
+          
+          <p>Two supplementary constructions are specified independently of test outcomes. The expansion-only post hoc CQR variant fits LightGBM quantiles of normalized signed residuals using the first validation half, with early stopping on the second half. Quantile levels are 0.025, 0.05, 0.95 and 0.975. Each model has at most 300 trees, 31 leaves, and a learning rate of 0.05. Frozen full-validation scales convert residual quantiles to flow bounds. Per-node, nonnegative CQR calibration scores expand the sorted bounds using only initial outcomes arrived by test start. Bounds are not subsequently updated; unlike original CQR, negative corrections do not contract the interval. CQR uses all arrived initial calibration records, whereas the primary methods retain at most 1,440; construction and pooling differences are part of this explicitly adapted comparison.</p><p>The sequential control adapts SPCI’s residual-quantile idea with QRFs [<xref ref-type="bibr" rid="ref_22">22</xref>]. It pools standardized signed residuals across nodes, uses five strictly arrived residual lags, group, cycle and node features, and refits every 288 issues. Forests have 100 trees, a maximum depth of eight and a minimum leaf sample count of 20. At most 20,000 records are sampled from the latest 1,440 arrived issues. For each <inline-formula>
+  <mml:math id="mwi89oo2xo">
+    <mml:mi>α</mml:mi>
+  </mml:math>
+</inline-formula>, the shortest predicted interval is selected over <inline-formula>
+  <mml:math id="mvv4ma5958">
+    <mml:mi>β</mml:mi>
+    <mml:mi>α</mml:mi>
+    <mml:mi>α</mml:mi>
+    <mml:mo>∈</mml:mo>
+    <mml:mo fence="false">{</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo fence="false">}</mml:mo>
+    <mml:mn>0</mml:mn>
+    <mml:mn>2</mml:mn>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+  </mml:math>
+</inline-formula> using quantiles <inline-formula>
+  <mml:math id="myhxv6215t">
+    <mml:mo>(</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>+</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mi>β</mml:mi>
+    <mml:mi>α</mml:mi>
+    <mml:mi>β</mml:mi>
+    <mml:mn>1</mml:mn>
+  </mml:math>
+</inline-formula>. Pooling, discrete search and daily refitting are adaptations; no original SPCI coverage theorem is asserted for this implementation.</p><p>Strong comparisons cover complete data and sudden six-hour outages of 30% of sensors, both predictors, both datasets, all three horizons and seeds, additional delays of 0 and 12, and both nominal coverage levels. Ablations use the severe sudden scenario at horizon 12 and remove grouping, scale, adaptive updates, or fallback while retaining the full candidate’s selected learning rate. Infinite intervals in the no-fallback diagnostic remain visible. A separate immediate-truth rolling oracle changes both feedback timing and interval construction. It is non-deployable, not a single-factor delay ablation, and is excluded from deployable rankings. <xref ref-type="table" rid="table_2">Table 2</xref> summarizes the operational differences among these calibration methods.</p>
+          
+            <table-wrap id="table_2">
+              <label>Table 2</label>
+              <caption>
+                <title>Operational calibration differences in the implemented controls</title>
+              </caption>
+              <table><tbody><tr><td colspan="1" rowspan="1"><p>Construction</p></td><td colspan="1" rowspan="1"><p>Calibration Data</p></td><td colspan="1" rowspan="1"><p>Updating Mechanism</p></td><td colspan="1" rowspan="1"><p>Deployment Qualification</p></td></tr><tr><td colspan="1" rowspan="1"><p>Split/rolling/ACI variants</p></td><td colspan="1" rowspan="1"><p>Node-specific absolute or normalized arrived errors; group subsets when eligible</p></td><td colspan="1" rowspan="1"><p>Fixed threshold, rolling threshold, or clipped current-state ACI; frozen point and scale models</p></td><td colspan="1" rowspan="1"><p>Requires time-stamped outcomes and original issued bounds; no transferred conditional guarantee</p></td></tr><tr><td colspan="1" rowspan="1"><p>Expansion-only CQR</p></td><td colspan="1" rowspan="1"><p>Node scores <mml:math id="mwnde2okn3">
+  <mml:mrow>
+    <mml:mi data-mjx-auto-op="false">max</mml:mi>
+  </mml:mrow>
+  <mml:mo>(</mml:mo>
+  <mml:mo>,</mml:mo>
+  <mml:mo>−</mml:mo>
+  <mml:mo>,</mml:mo>
+  <mml:mo>−</mml:mo>
+  <mml:mo>)</mml:mo>
+  <mml:mn>0</mml:mn>
+  <mml:msub>
+    <mml:mi>q</mml:mi>
+    <mml:mrow>
+      <mml:mi>L</mml:mi>
+    </mml:mrow>
+  </mml:msub>
+  <mml:msub>
+    <mml:mi>q</mml:mi>
+    <mml:mrow>
+      <mml:mi>U</mml:mi>
+    </mml:mrow>
+  </mml:msub>
+  <mml:mi>y</mml:mi>
+  <mml:mi>y</mml:mi>
+</mml:math> arrived by first test issue</p></td><td colspan="1" rowspan="1"><p>Quantile predictors fitted before test; a fixed initial correction</p></td><td colspan="1" rowspan="1"><p>Nonnegative scores disallow interval contraction; this differs from original signed-score CQR</p></td></tr><tr><td colspan="1" rowspan="1"><p>Sequential QRF</p></td><td colspan="1" rowspan="1"><p>Pooled normalized residuals and five arrived residual lags, within a 1,440-record window</p></td><td colspan="1" rowspan="1"><p>Daily forest refit on up to 20,000 samples; three-candidate tail allocation</p></td><td colspan="1" rowspan="1"><p>Multinode pooling, delayed features and daily refitting are adaptations, not an exact SPCI replication</p></td></tr></tbody></table>
+            </table-wrap>
+          
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>4. Experimental design and evaluation</title>
+      
+        <sec>
+          
+            <title>4.1. Data and chronological splits</title>
+          
+          <p>The flow channel of the preprocessed Performance Measurement System (PeMS) District 4 traffic dataset (PEMS04) and PeMS District 8 traffic dataset (PEMS08) benchmarks is used; no speed or occupancy target is mixed with flow. The data are obtained from the original authors’ public attention-based spatial-temporal graph neural network (ASTGNN) repository, with benchmark context from the attention-based spatial-temporal graph convolutional network (ASTGCN) study [<xref ref-type="bibr" rid="ref_3">3</xref>]. File shapes and cryptographic checksums are retained in the reproduction materials. PEMS04 has 16,992 steps and 307 sensors; PEMS08 has 17,856 steps and 170 sensors. Each day contains 288 steps. <xref ref-type="table" rid="table_3">Table 3</xref> gives the exact day splits and common test issue counts. <xref ref-type="fig" rid="fig_2">Figure 2</xref> summarizes actual training observations; its shaded ranges describe the data distribution, not prediction intervals.</p>
+          
+            <table-wrap id="table_3">
+              <label>Table 3</label>
+              <caption>
+                <title>Benchmark size and chronological partitions</title>
+              </caption>
+              <table><tbody><tr><td colspan="1" rowspan="1"><p>Data</p></td><td colspan="1" rowspan="1"><p>Nodes</p></td><td colspan="1" rowspan="1"><p>Steps</p></td><td colspan="1" rowspan="1"><p>Train Days</p></td><td colspan="1" rowspan="1"><p>Val. Days</p></td><td colspan="1" rowspan="1"><p>Cal. Days</p></td><td colspan="1" rowspan="1"><p>Test Days</p></td><td colspan="1" rowspan="1"><p>Test Origins</p></td></tr><tr><td colspan="1" rowspan="1"><p>PEMS04</p></td><td colspan="1" rowspan="1"><p>307</p></td><td colspan="1" rowspan="1"><p>16992</p></td><td colspan="1" rowspan="1"><p>35</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>14</p></td><td colspan="1" rowspan="1"><p>4020</p></td></tr><tr><td colspan="1" rowspan="1"><p>PEMS08</p></td><td colspan="1" rowspan="1"><p>170</p></td><td colspan="1" rowspan="1"><p>17856</p></td><td colspan="1" rowspan="1"><p>37</p></td><td colspan="1" rowspan="1"><p>6</p></td><td colspan="1" rowspan="1"><p>6</p></td><td colspan="1" rowspan="1"><p>13</p></td><td colspan="1" rowspan="1"><p>3732</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          
+            <fig id="fig_2">
+              <label>Figure 2</label>
+              <caption>
+                <title>Daily traffic-flow profiles</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_NJV44XSRWzzC-Dnf.png"/>
+            </fig>
+          
+          <p>Forecast origins are at or after the relevant segment’s start, and all three targets lie inside that segment. History may extend into the preceding segment because it was already available. Target labels from the test segment never enter training or validation selection. The public files were already preprocessed, and the original study reports interpolation; the original missingness mask is unavailable. Consequently, the additional outages are synthetic perturbations of preprocessed observations. This study does not establish a causal reconstruction of raw detector data or analyze actual equipment failure logs.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.2. Registered matrix and repetition</title>
+          
+          <p>Seeds 17, 29, and 43 index predictor fitting and outage generation. They vary together, so their dispersion is not a separate estimate of training-only randomness. Within each seed, calibration methods share predictors and masks, allowing paired method comparisons. The core matrix includes both datasets and main predictors, all three seeds and horizons, seven observation conditions, both protocols except duplicate complete-data protocols, three delays, two coverage levels, and six methods. It contains 16,848 interval records. Equal-count random controls add 192 records for the primary contrast only: horizon 12, additional delay 12, 90% coverage, normalized ACI, and grouped ACI. The completed main total is therefore 17,040 records. This focused control scope was fixed without selecting on test scores.</p>
+          <p>Basic point comparisons contain 594 records; strong interval comparisons contain 576. The ablation files contain 192 deployable ablation records and 48 stored oracle diagnostics. The oracle ignores the nominal comparison-delay label, so its duplicated labels are not independent information conditions. Counts describe configuration records, not independent statistical replicates.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.3. Accuracy, reliability, and alerts</title>
+          
+          <p>Point accuracy is evaluated with MAE and root mean squared error (RMSE), retaining legitimate zero flows. For a fixed horizon and the $n<inline-formula>
+  <mml:math id="mjiqwy0b6d">
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mrow>
+      <mml:mo>–</mml:mo>
+    </mml:mrow>
+  </mml:math>
+</inline-formula>\mathcal{S}$,</p>
+          
+            <disp-formula>
+              <label>(4)</label>
+              <mml:math id="mzf7441di3">
+                <mml:mi>M</mml:mi>
+                <mml:mi>A</mml:mi>
+                <mml:mi>E</mml:mi>
+                <mml:mi>R</mml:mi>
+                <mml:mi>M</mml:mi>
+                <mml:mi>S</mml:mi>
+                <mml:mi>E</mml:mi>
+                <mml:mo>=</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mfrac>
+                  <mml:mn>1</mml:mn>
+                  <mml:mi>n</mml:mi>
+                </mml:mfrac>
+                <mml:munderover>
+                  <mml:mo>∑</mml:mo>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>,</mml:mo>
+                    <mml:mi>i</mml:mi>
+                    <mml:mi>t</mml:mi>
+                    <mml:mrow>
+                      <mml:mo data-mjx-variant="-tex-calligraphic">)</mml:mo>
+                      <mml:mo>∈</mml:mo>
+                      <mml:mi data-mjx-variant="-tex-calligraphic">S</mml:mi>
+                    </mml:mrow>
+                  </mml:mrow>
+                  <mml:mrow/>
+                </mml:munderover>
+                <mml:mrow>
+                  <mml:mo>|</mml:mo>
+                  <mml:mo>−</mml:mo>
+                  <mml:mo>|</mml:mo>
+                  <mml:msub>
+                    <mml:mi>y</mml:mi>
+                    <mml:mrow>
+                      <mml:mi>i</mml:mi>
+                      <mml:mi>t</mml:mi>
+                      <mml:mi>h</mml:mi>
+                      <mml:mo>,</mml:mo>
+                      <mml:mo>+</mml:mo>
+                    </mml:mrow>
+                  </mml:msub>
+                  <mml:msub>
+                    <mml:mrow>
+                      <mml:mrow>
+                        <mml:mover>
+                          <mml:mi>y</mml:mi>
+                          <mml:mo>^</mml:mo>
+                        </mml:mover>
+                      </mml:mrow>
+                    </mml:mrow>
+                    <mml:mrow>
+                      <mml:mi>i</mml:mi>
+                      <mml:mi>t</mml:mi>
+                      <mml:mi>h</mml:mi>
+                      <mml:mo>,</mml:mo>
+                      <mml:mo>+</mml:mo>
+                    </mml:mrow>
+                  </mml:msub>
+                </mml:mrow>
+                <mml:mstyle scriptlevel="0">
+                  <mml:mspace width="1em"/>
+                </mml:mstyle>
+                <mml:mstyle scriptlevel="0">
+                  <mml:mspace width="1em"/>
+                </mml:mstyle>
+                <mml:msup>
+                  <mml:mrow>
+                    <mml:mo>[</mml:mo>
+                    <mml:mo>]</mml:mo>
+                    <mml:mfrac>
+                      <mml:mn>1</mml:mn>
+                      <mml:mi>n</mml:mi>
+                    </mml:mfrac>
+                    <mml:munderover>
+                      <mml:mo>∑</mml:mo>
+                      <mml:mrow>
+                        <mml:mo>(</mml:mo>
+                        <mml:mo>,</mml:mo>
+                        <mml:mi>i</mml:mi>
+                        <mml:mi>t</mml:mi>
+                        <mml:mrow>
+                          <mml:mo data-mjx-variant="-tex-calligraphic">)</mml:mo>
+                          <mml:mo>∈</mml:mo>
+                          <mml:mi data-mjx-variant="-tex-calligraphic">S</mml:mi>
+                        </mml:mrow>
+                      </mml:mrow>
+                      <mml:mrow/>
+                    </mml:munderover>
+                    <mml:msup>
+                      <mml:mrow>
+                        <mml:mo>(</mml:mo>
+                        <mml:mo>−</mml:mo>
+                        <mml:mo>)</mml:mo>
+                        <mml:msub>
+                          <mml:mi>y</mml:mi>
+                          <mml:mrow>
+                            <mml:mi>i</mml:mi>
+                            <mml:mi>t</mml:mi>
+                            <mml:mi>h</mml:mi>
+                            <mml:mo>,</mml:mo>
+                            <mml:mo>+</mml:mo>
+                          </mml:mrow>
+                        </mml:msub>
+                        <mml:msub>
+                          <mml:mrow>
+                            <mml:mrow>
+                              <mml:mover>
+                                <mml:mi>y</mml:mi>
+                                <mml:mo>^</mml:mo>
+                              </mml:mover>
+                            </mml:mrow>
+                          </mml:mrow>
+                          <mml:mrow>
+                            <mml:mi>i</mml:mi>
+                            <mml:mi>t</mml:mi>
+                            <mml:mi>h</mml:mi>
+                            <mml:mo>,</mml:mo>
+                            <mml:mo>+</mml:mo>
+                          </mml:mrow>
+                        </mml:msub>
+                      </mml:mrow>
+                      <mml:mrow>
+                        <mml:mn>2</mml:mn>
+                      </mml:mrow>
+                    </mml:msup>
+                  </mml:mrow>
+                  <mml:mrow>
+                    <mml:mn>1</mml:mn>
+                    <mml:mn>2</mml:mn>
+                    <mml:mrow>
+                      <mml:mo>/</mml:mo>
+                    </mml:mrow>
+                  </mml:mrow>
+                </mml:msup>
+              </mml:math>
+            </disp-formula>
+          
+          <p>For issued bounds <inline-formula>
+  <mml:math id="mjqdxl9ra6">
+    <mml:mo>[</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>]</mml:mo>
+    <mml:mi>L</mml:mi>
+    <mml:mi>U</mml:mi>
+  </mml:math>
+</inline-formula>, coverage includes endpoint equality and width is <inline-formula>
+  <mml:math id="mhl2ezaswf">
+    <mml:mi>U</mml:mi>
+    <mml:mi>L</mml:mi>
+    <mml:mo>−</mml:mo>
+  </mml:math>
+</inline-formula>. The interval score combines width with a penalty proportional to the magnitude of an uncovered error [<xref ref-type="bibr" rid="ref_21">21</xref>]:</p>
+          
+            <disp-formula>
+              <label>(5)</label>
+              <mml:math id="ml3w1u0qzc">
+                <mml:msub>
+                  <mml:mrow>
+                    <mml:mi>I</mml:mi>
+                    <mml:mi>S</mml:mi>
+                  </mml:mrow>
+                  <mml:mrow>
+                    <mml:mi>α</mml:mi>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mrow>
+                    <mml:mn>1</mml:mn>
+                  </mml:mrow>
+                  <mml:mrow>
+                    <mml:mi>y</mml:mi>
+                    <mml:mi>L</mml:mi>
+                    <mml:mo>&lt;</mml:mo>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mrow>
+                    <mml:mn>1</mml:mn>
+                  </mml:mrow>
+                  <mml:mrow>
+                    <mml:mi>y</mml:mi>
+                    <mml:mi>U</mml:mi>
+                    <mml:mo>&gt;</mml:mo>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:mo>(</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>;</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mi>L</mml:mi>
+                <mml:mi>U</mml:mi>
+                <mml:mi>y</mml:mi>
+                <mml:mi>U</mml:mi>
+                <mml:mi>L</mml:mi>
+                <mml:mi>L</mml:mi>
+                <mml:mi>y</mml:mi>
+                <mml:mi>y</mml:mi>
+                <mml:mi>U</mml:mi>
+                <mml:mfrac>
+                  <mml:mn>2</mml:mn>
+                  <mml:mi>α</mml:mi>
+                </mml:mfrac>
+                <mml:mfrac>
+                  <mml:mn>2</mml:mn>
+                  <mml:mi>α</mml:mi>
+                </mml:mfrac>
+              </mml:math>
+            </disp-formula>
+          
+          <p>All scores are expressed in recorded flow units except coverage and rates. Interval scores are compared within a nominal coverage level; the larger penalty at 95% does not itself indicate a worse method than at 90%. Coverage is reported both over all sensor-time targets and as a mean of node coverage. Those two values coincide here because every node has the same scored issue count. They should not be interpreted as distinct independent corroborations.</p><p>Availability-specific summaries distinguish complete, partly missing, and severely missing histories, currently unavailable observations, and recovering histories. Block events receive before, during, and after issue-time summaries. Random controls receive a registered comparison window, not a fabricated outage event. Sample counts accompany each summary. Global coverage can conceal a poorer subgroup because most daily sensor-time records are not in the block outage.</p><p>Statistical high-flow events are defined by <inline-formula>
+  <mml:math id="m995c3szhe">
+    <mml:msub>
+      <mml:mi>y</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>t</mml:mi>
+        <mml:mi>h</mml:mi>
+        <mml:mo>,</mml:mo>
+        <mml:mo>+</mml:mo>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> exceeding the node’s training 90th percentile. An upper-bound rule alerts when $U<inline-formula>
+  <mml:math id="mo98sxy3iq">
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mo>;</mml:mo>
+    <mml:mo>−</mml:mo>
+  </mml:math>
+</inline-formula>L<inline-formula>
+  <mml:math id="mdvif9g07k">
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>P</mml:mi>
+    <mml:mi>R</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>N</mml:mi>
+    <mml:mi>R</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>U</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>L</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>P</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>P</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>N</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>N</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>H</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>c \in \{ 1,2,5,10\}<inline-formula>
+  <mml:math id="mpsotdx1wv">
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>(c\, FN + FP)/n$. These are sensitivity scenarios, not measured economic savings, roadway capacity exceedances, or congestion labels. The alert rules are threshold heuristics, not calibrated individual event probabilities.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.4. Paired statistical analysis and verification</title>
+          
+          <p>The registered primary contrast is grouped normalized ACI minus normalized ACI under the severe sudden outage at horizon 12, additional delay 12, and nominal coverage 90%, separately for each dataset and predictor. Daily scores are grouped by target date. We first average matching daily method differences over the three seeds, then resample whole target days jointly with replacement 2,000 times. The 2.5th and 97.5th percentiles give a descriptive paired day-bootstrap interval. Nodes are not treated as independent observations. The 14 and 13 test days are few, and independent-day resampling does not eliminate interday dependence; these intervals should not be overstated as exact time-series guarantees. The four primary intervals are pointwise rather than family-wise adjusted; they are interpreted descriptively. Other comparisons are exploratory.</p><p>The predeclared visual case is sensor index zero on the third target test day, rather than a favorable sensor selected from test errors. Configuration, numerical-source, and cache checksums are preserved. Missing or invalid records remain pending or failed. Tests check arrival times, unrevealed-outcome perturbations, finite-sample ranks, input filling, score arithmetic, incomplete-run handling, and evidence export. These checks verify implementation behavior, not statistical coverage guarantees or model superiority.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.5. Implementation and reproducibility</title>
+          
+          <p>The experiments use Python 3.12.14, PyTorch 2.8.0 with Compute Unified Device Architecture (CUDA) 12.8, LightGBM 4.7.0, and quantile-forest 1.4.2. Graph training was performed on an NVIDIA GeForce RTX 5070 Laptop graphics processing unit (GPU). The supplied environment manifest and dependency lock record the implementation versions; configuration and result checksums identify the audited runs. Figures are redrawn from these records with Arial labels, vector Portable Document Format (PDF) output and raster counterparts at 600 dots per inch. Numerical-source verification and representative replay check consistency with the stored results, while successful execution does not itself establish a statistical guarantee.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.6. Post-review robustness analyses</title>
+          
+          <p>The following exploratory analyses were specified after peer review and are separate from the registered 17,040-record matrix. Unless stated otherwise, they retain the sudden six-hour 30%-sensor outage, horizon 60 minutes, nominal coverage 90%, seeds 17/29/43, frozen models, fitted scales, and validation-selected rates. They do not replace the original settings with test-selected alternatives. Full seed-level outputs are supplied as comma-separated values (CSV) files.</p><p>For spatial outages, we use the public PEMS04/PEMS08 edge lists distributed with the same ASTGNN benchmark repository. Node indices are checked against the flow arrays. We symmetrize connectivity, choose a daily seed node, and expand in breadth-first order, randomizing neighbors, until <inline-formula>
+  <mml:math id="m0pb4k3o0e">
+    <mml:mo fence="false">⌈</mml:mo>
+    <mml:mo fence="false">⌉</mml:mo>
+    <mml:mn>0.3</mml:mn>
+    <mml:mi>N</mml:mi>
+  </mml:math>
+</inline-formula> sensors are selected. If a component is exhausted, expansion restarts at an unselected node. The failed-node set remains fixed for the six-hour window. Daily missing-cell counts exactly match the original dispersed blocks. This is a topology-based stress test; the graph is not a map of shared power or communications infrastructure.</p><p>Grouping sensitivity uses minimum counts of 50, 100, and 200, with all other choices fixed. We independently count arrived same-group scores before fallback, and report group counts, fallback, coverage deviations, widths and scores. Group IDs are 3<inline-formula>
+  <mml:math id="mbouwyfxny">
+    <mml:mi>a</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mo>+</mml:mo>
+  </mml:math>
+</inline-formula>, where availability $a<inline-formula>
+  <mml:math id="mftgi0vmr0">
+    <mml:mo>=</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mn>0</mml:mn>
+    <mml:mn>1</mml:mn>
+    <mml:mn>2</mml:mn>
+    <mml:mn>25</mml:mn>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>p$ = 1, 2, 0 denotes the original two windows or their complement. Unrepresented groups are absent, not treated as zero-coverage observations.</p><p>Delay diagnostics replay additional delays of 0, 30, and 60 minutes. Issue-relative stages are the first 60 minutes of outage, the remaining five hours, the first 60 minutes after restoration, and a later recovery window. Affected-sensor analyses use the sensors selected for that day’s outage; identifying this retrospective evaluation subset does not change issue-time calibration. We also report 30-minute bins, observation-age bins, and historical missing proportions. Additional one-factor probes change the normalized-ACI buffer to 288 or 720 records, or its rate to 0.001/0.005/0.02, holding the remaining primary choices fixed. These probes assess sensitivity, not a newly optimized method.</p><p>For uncertainty, we resample overlapping, noncircular blocks of two or three consecutive target days, concatenate them, and truncate to the original day count. Each of 5,000 resamples preserves the paired method difference after averaging the three seed-specific daily scores. An independent-day rerun with the same draw count is included alongside the original 2,000-draw analysis. On PEMS08, we also cross all three trained-model seeds with all three outage-mask seeds for each predictor. The point-MAE decomposition separates predictor fitting from mask variation; the interval-score contrast additionally includes the fitted scale/rate bundle associated with each training seed. Row, column, and interaction sums of squares describe these nine cells; they are not population variance estimates or extra independent datasets.</p><p>Finally, the LightGBM input ablation zeros the missing-fraction and age features at inference and inspects all trained tree splits. High-flow evaluation adds the training-only 95th percentile (q95) to the original 90th percentile (q90) and reports TP/FP/TN/FN, precision, false-positive rate, and false-negative rate for upper, lower, and point alerts. Both thresholds denote relatively high observed flow, not verified congestion or capacity exceedance.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="results">
+      <title>5. Results</title>
+      <p>All registered configurations completed and passed implementation and provenance checks. Coverage shortfalls and expected infinite no-fallback diagnostics were retained as findings, not filtered as failed executions. The main matrix contains 17,040 records: basic point comparisons 594, strong interval comparisons 576, and ablation/diagnostic comparisons 240. Analyses below retain every registered seed. The primary tables use the severe sudden scenario, a 60-minute forecast horizon, 60-minute additional delay, and 90% nominal coverage unless specified otherwise. Complete machine-readable matrices, seed dispersion, and secondary 95% results accompany the manuscript.</p>
+      
+        <sec>
+          
+            <title>5.1. Point accuracy and equal-count outages</title>
+          
+          <p> <xref ref-type="table" rid="table_4">Table 4</xref> and <xref ref-type="fig" rid="fig_3">Figure 3</xref> report actual errors under the six-hour outage. AGCRN has the lowest MAE among the five predictors in both networks at each reported horizon. For example, its 60-minute MAEs are 23.50 and 20.14, compared with LightGBM’s 29.35 and 22.97. This is a comparison of the implemented predictor settings, not an isolated causal effect of graph structure: inputs and validation selection criteria differ. The seasonal mean is a useful reference, but its invariance to missing input does not make it accurate.</p>
+          
+            <table-wrap id="table_4">
+              <label>Table 4</label>
+              <caption>
+                <title>Point MAE under severe sudden outages</title>
+              </caption>
+              <table><tr><td >Data</td><td >Predictor</td><td >15 min</td><td >30 min</td><td >60 min</td></tr><tr><td >PEMS04</td><td >Persistence</td><td >28.81</td><td >34.13</td><td >46.06</td></tr><tr><td >PEMS04</td><td >Seasonal mean</td><td >38.35</td><td >38.36</td><td >38.36</td></tr><tr><td >PEMS04</td><td >Ridge</td><td >25.37</td><td >28.71</td><td >35.10</td></tr><tr><td >PEMS04</td><td >LightGBM</td><td >23.66</td><td >25.76</td><td >29.35</td></tr><tr><td >PEMS04</td><td >AGCRN</td><td >21.68</td><td >22.34</td><td >23.50</td></tr><tr><td >PEMS08</td><td >Persistence</td><td >22.63</td><td >27.29</td><td >37.61</td></tr><tr><td >PEMS08</td><td >Seasonal mean</td><td >36.23</td><td >36.24</td><td >36.26</td></tr><tr><td >PEMS08</td><td >Ridge</td><td >20.25</td><td >23.30</td><td >29.31</td></tr><tr><td >PEMS08</td><td >LightGBM</td><td >18.45</td><td >20.13</td><td >22.97</td></tr><tr><td >PEMS08</td><td >AGCRN</td><td >17.42</td><td >18.37</td><td >20.14</td></tr></table>
+            </table-wrap>
+          
+          
+            <fig id="fig_3">
+              <label>Figure 3</label>
+              <caption>
+                <title>Point prediction error during outages</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_dOg1bUmR31mRITa-.png"/>
+            </fig>
+          
+          <p>Equal-count random controls distinguish a concentrated sensor failure from the amount of missing information. <xref ref-type="table" rid="table_5">Table 5</xref> shows higher point MAE and normalized-ACI interval score for continuous blocks than for their equal-count random counterparts in all four primary combinations. The full daily sensor-time missing rates are 7.57% and 7.50%; they are not 30% because only a sensor subset is suppressed for six hours. The block/control score differences do not arise from an unequal missing-cell count. The remaining one-hour and 10% sensor controls are retained in the supplementary CSV, under both protocols. The block/control comparison uses identical daily missing-cell counts in the displayed contrast.</p>
+          
+            <table-wrap id="table_5">
+              <label>Table 5</label>
+              <caption>
+                <title>Severe block outages versus equal-count random controls</title>
+              </caption>
+              <table><tbody><tr><td colspan="1" rowspan="1"><p>Data</p></td><td colspan="1" rowspan="1"><p>Predictor</p></td><td colspan="1" rowspan="1"><p>Missing (%)</p></td><td colspan="1" rowspan="1"><p>Block MAE</p></td><td colspan="1" rowspan="1"><p>Random MAE</p></td><td colspan="1" rowspan="1"><p>Block Score</p></td><td colspan="1" rowspan="1"><p>Random Score</p></td></tr><tr><td colspan="1" rowspan="1"><p>PEMS04</p></td><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>7.57</p></td><td colspan="1" rowspan="1"><p>29.35</p></td><td colspan="1" rowspan="1"><p>26.20</p></td><td colspan="1" rowspan="1"><p>166.34</p></td><td colspan="1" rowspan="1"><p>151.05</p></td></tr><tr><td colspan="1" rowspan="1"><p>PEMS04</p></td><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>7.57</p></td><td colspan="1" rowspan="1"><p>23.50</p></td><td colspan="1" rowspan="1"><p>20.57</p></td><td colspan="1" rowspan="1"><p>146.23</p></td><td colspan="1" rowspan="1"><p>125.83</p></td></tr><tr><td colspan="1" rowspan="1"><p>PEMS08</p></td><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>7.50</p></td><td colspan="1" rowspan="1"><p>22.97</p></td><td colspan="1" rowspan="1"><p>20.39</p></td><td colspan="1" rowspan="1"><p>126.53</p></td><td colspan="1" rowspan="1"><p>116.90</p></td></tr><tr><td colspan="1" rowspan="1"><p>PEMS08</p></td><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>7.50</p></td><td colspan="1" rowspan="1"><p>20.14</p></td><td colspan="1" rowspan="1"><p>17.58</p></td><td colspan="1" rowspan="1"><p>126.23</p></td><td colspan="1" rowspan="1"><p>109.91</p></td></tr></tbody></table>
+            </table-wrap>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.2. Aggregate coverage conceals unavailable-input risk</title>
+          
+          <p><xref ref-type="table" rid="table_6">Table 6</xref> and <xref ref-type="table" rid="table_7">Table 7</xref> report all six primary methods and both strong controls. Fixed split behavior is not uniformly undercovered: PEMS08 AGCRN attains 92.28% aggregate coverage, whereas the other three split settings attain 84.17–87.30%. Even the conservative aggregate result conceals a large local deficit. Its coverage on targets issued with an unavailable sensor input is only 75.11%. Across the four split settings, currently unavailable coverage ranges from 50.57% to 75.11%.</p>
+          
+            <table-wrap id="table_6">
+              <label>Table 6</label>
+              <caption>
+                <title>PEMS04 interval reliability in the primary contrast</title>
+              </caption>
+              <table><tbody><tr><td colspan="1" rowspan="1"><p>Predictor</p></td><td colspan="1" rowspan="1"><p>Method</p></td><td colspan="1" rowspan="1"><p>Coverage (%)</p></td><td colspan="1" rowspan="1"><p>Width</p></td><td colspan="1" rowspan="1"><p>Interval Score</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Split</p></td><td colspan="1" rowspan="1"><p>86.99</p></td><td colspan="1" rowspan="1"><p>114.02</p></td><td colspan="1" rowspan="1"><p>206.81</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Rolling</p></td><td colspan="1" rowspan="1"><p>89.28</p></td><td colspan="1" rowspan="1"><p>126.73</p></td><td colspan="1" rowspan="1"><p>205.36</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>ACI</p></td><td colspan="1" rowspan="1"><p>89.78</p></td><td colspan="1" rowspan="1"><p>136.34</p></td><td colspan="1" rowspan="1"><p>209.78</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Scaled rolling</p></td><td colspan="1" rowspan="1"><p>89.71</p></td><td colspan="1" rowspan="1"><p>119.23</p></td><td colspan="1" rowspan="1"><p>165.61</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Scaled ACI</p></td><td colspan="1" rowspan="1"><p>89.92</p></td><td colspan="1" rowspan="1"><p>121.29</p></td><td colspan="1" rowspan="1"><p>166.34</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Grouped ACI</p></td><td colspan="1" rowspan="1"><p>89.31</p></td><td colspan="1" rowspan="1"><p>119.27</p></td><td colspan="1" rowspan="1"><p>165.83</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Pooled sequential QRF</p></td><td colspan="1" rowspan="1"><p>87.11</p></td><td colspan="1" rowspan="1"><p>110.39</p></td><td colspan="1" rowspan="1"><p>174.41</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Expansion CQR</p></td><td colspan="1" rowspan="1"><p>90.63</p></td><td colspan="1" rowspan="1"><p>122.20</p></td><td colspan="1" rowspan="1"><p>164.17</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Split</p></td><td colspan="1" rowspan="1"><p>84.17</p></td><td colspan="1" rowspan="1"><p>86.36</p></td><td colspan="1" rowspan="1"><p>178.94</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Rolling</p></td><td colspan="1" rowspan="1"><p>88.85</p></td><td colspan="1" rowspan="1"><p>102.41</p></td><td colspan="1" rowspan="1"><p>171.35</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>ACI</p></td><td colspan="1" rowspan="1"><p>89.88</p></td><td colspan="1" rowspan="1"><p>112.26</p></td><td colspan="1" rowspan="1"><p>174.30</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Scaled rolling</p></td><td colspan="1" rowspan="1"><p>89.03</p></td><td colspan="1" rowspan="1"><p>95.66</p></td><td colspan="1" rowspan="1"><p>145.91</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Scaled ACI</p></td><td colspan="1" rowspan="1"><p>89.96</p></td><td colspan="1" rowspan="1"><p>100.71</p></td><td colspan="1" rowspan="1"><p>146.23</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Grouped ACI</p></td><td colspan="1" rowspan="1"><p>89.16</p></td><td colspan="1" rowspan="1"><p>98.06</p></td><td colspan="1" rowspan="1"><p>146.13</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Pooled sequential QRF</p></td><td colspan="1" rowspan="1"><p>87.03</p></td><td colspan="1" rowspan="1"><p>89.63</p></td><td colspan="1" rowspan="1"><p>148.66</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Expansion CQR</p></td><td colspan="1" rowspan="1"><p>88.27</p></td><td colspan="1" rowspan="1"><p>92.58</p></td><td colspan="1" rowspan="1"><p>146.14</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          
+            <table-wrap id="table_7">
+              <label>Table 7</label>
+              <caption>
+                <title>PEMS08 interval reliability in the primary contrast</title>
+              </caption>
+              <table><tbody><tr><td colspan="1" rowspan="1"><p>Predictor</p></td><td colspan="1" rowspan="1"><p>Method</p></td><td colspan="1" rowspan="1"><p>Coverage (%)</p></td><td colspan="1" rowspan="1"><p>Width</p></td><td colspan="1" rowspan="1"><p>Interval Score</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Split</p></td><td colspan="1" rowspan="1"><p>87.30</p></td><td colspan="1" rowspan="1"><p>90.47</p></td><td colspan="1" rowspan="1"><p>162.28</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Rolling</p></td><td colspan="1" rowspan="1"><p>89.21</p></td><td colspan="1" rowspan="1"><p>99.10</p></td><td colspan="1" rowspan="1"><p>160.91</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>ACI</p></td><td colspan="1" rowspan="1"><p>89.81</p></td><td colspan="1" rowspan="1"><p>105.84</p></td><td colspan="1" rowspan="1"><p>163.70</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Scaled rolling</p></td><td colspan="1" rowspan="1"><p>89.74</p></td><td colspan="1" rowspan="1"><p>92.43</p></td><td colspan="1" rowspan="1"><p>126.21</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Scaled ACI</p></td><td colspan="1" rowspan="1"><p>89.90</p></td><td colspan="1" rowspan="1"><p>93.31</p></td><td colspan="1" rowspan="1"><p>126.53</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Grouped ACI</p></td><td colspan="1" rowspan="1"><p>89.72</p></td><td colspan="1" rowspan="1"><p>93.28</p></td><td colspan="1" rowspan="1"><p>126.68</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Pooled sequential QRF</p></td><td colspan="1" rowspan="1"><p>87.26</p></td><td colspan="1" rowspan="1"><p>83.82</p></td><td colspan="1" rowspan="1"><p>135.17</p></td></tr><tr><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>Expansion CQR</p></td><td colspan="1" rowspan="1"><p>91.86</p></td><td colspan="1" rowspan="1"><p>92.59</p></td><td colspan="1" rowspan="1"><p>123.48</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Split</p></td><td colspan="1" rowspan="1"><p>92.28</p></td><td colspan="1" rowspan="1"><p>109.82</p></td><td colspan="1" rowspan="1"><p>154.81</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Rolling</p></td><td colspan="1" rowspan="1"><p>90.58</p></td><td colspan="1" rowspan="1"><p>95.94</p></td><td colspan="1" rowspan="1"><p>146.22</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>ACI</p></td><td colspan="1" rowspan="1"><p>89.92</p></td><td colspan="1" rowspan="1"><p>94.31</p></td><td colspan="1" rowspan="1"><p>146.67</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Scaled rolling</p></td><td colspan="1" rowspan="1"><p>90.91</p></td><td colspan="1" rowspan="1"><p>91.12</p></td><td colspan="1" rowspan="1"><p>127.26</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Scaled ACI</p></td><td colspan="1" rowspan="1"><p>89.96</p></td><td colspan="1" rowspan="1"><p>87.97</p></td><td colspan="1" rowspan="1"><p>126.23</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Grouped ACI</p></td><td colspan="1" rowspan="1"><p>89.89</p></td><td colspan="1" rowspan="1"><p>89.51</p></td><td colspan="1" rowspan="1"><p>127.39</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Pooled sequential QRF</p></td><td colspan="1" rowspan="1"><p>88.04</p></td><td colspan="1" rowspan="1"><p>77.78</p></td><td colspan="1" rowspan="1"><p>125.50</p></td></tr><tr><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>Expansion CQR</p></td><td colspan="1" rowspan="1"><p>93.09</p></td><td colspan="1" rowspan="1"><p>98.25</p></td><td colspan="1" rowspan="1"><p>130.66</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>Normalized ACI achieves aggregate coverage between 89.90% and 89.96%, but currently unavailable coverage spans 82.62% to 90.31%. The discrepancy remains substantial in PEMS04. Grouping yields small local improvements in some settings, including PEMS04, but also lowers aggregate coverage and is not uniformly better locally. <xref ref-type="fig" rid="fig_4">Figure 4</xref> and the sample-counted supplementary table make this distinction visible. The aggregate and unavailable-input summaries refer to different sets of scored targets.</p>
+          
+            <fig id="fig_4">
+              <label>Figure 4</label>
+              <caption>
+                <title>Aggregate and unavailable-input coverage</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_FtinZd3_VRiLnl6E.png"/>
+            </fig>
+          
+          <p>Complete-input coverage is also not uniformly nominal. The supplementary clean table shows that PEMS08 AGCRN split intervals are already conservative before outages. The primary comparisons report empirical coverage separately for complete-input and outage conditions.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.3. Scale normalization and strong quantile controls</title>
+          
+          <p>Compared with unnormalized rolling intervals, normalized rolling reduces the primary interval score by 12.97–21.57% across the four dataset-predictor combinations. The methods share point predictions; the improvement therefore concerns interval construction rather than improved point accuracy. Availability-specific coverage remains below nominal in some settings, as reported in <xref ref-type="fig" rid="fig_4">Figure 4</xref>.</p>
+          <p>Strong controls prevent the six primary methods from defining the entire comparison. Expansion-only CQR is competitive for LightGBM: its PEMS04 score is 164.17 with 90.63% coverage, and its PEMS08 score is 123.48 with 91.86% coverage. Both scores are lower than the corresponding normalized adaptive scores. For AGCRN, however, CQR attains 88.27% coverage in PEMS04 and 93.09% in PEMS08, with different associated widths and scores.</p><p>The pooled sequential QRF has narrower intervals but approximately 87–88% coverage in all four primary settings. Its PEMS08 AGCRN interval score is 125.50, with coverage below the requested 90%. <xref ref-type="fig" rid="fig_5">Figure 5</xref> shows the width and coverage together. All values refer to the adapted controls specified in Methods.</p>
+          
+            <fig id="fig_5">
+              <label>Figure 5</label>
+              <caption>
+                <title>Coverage–width tradeoffs</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_mftM7MGu25wW-fVg.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.4. Feedback delay</title>
+          
+          <p>Additional delay produces only small changes in whole-test coverage in this primary contrast: the maximum range across 0, 30 and 60 minutes, over the six primary methods and four settings, is 0.09 percentage points. <xref ref-type="fig" rid="fig_6">Figure 6</xref> retains all delay columns even where rounding makes them look alike. Delay-zero still waits for the target horizon. The initial arrived calibration set also differs across delay settings for fixed split intervals. The remaining horizons, nominal levels and protocols are supplied in the full matrices rather than selected according to favorable outcomes.</p>
+          
+            <fig id="fig_6">
+              <label>Figure 6</label>
+              <caption>
+                <title>Coverage deviations under delayed feedback</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_8fyggyFPzJvZa4r8.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.5. Incremental availability–phase grouping</title>
+          
+          <p>The registered paired contrast evaluates grouping against normalized ACI, not against an unnormalized method. <xref ref-type="table" rid="table_8">Table 8</xref> reports its equally weighted mean daily score difference. Three intervals contain zero. The PEMS08 AGCRN difference is positive at 1.17, with a percentile interval [0.07, 2.41], indicating a higher mean daily score in that setting. The intervals are descriptive pointwise day-bootstrap summaries with few days and possible interday dependence; no family-wise-adjusted significance claim is made.</p>
+          
+            <table-wrap id="table_8">
+              <label>Table 8</label>
+              <caption>
+                <title>Registered paired day-bootstrap grouping contrast</title>
+              </caption>
+              <table><tbody><tr><td colspan="1" rowspan="1"><p>Data</p></td><td colspan="1" rowspan="1"><p>Predictor</p></td><td colspan="1" rowspan="1"><p>Daily Score Difference</p></td><td colspan="1" rowspan="1"><p>2.5th Percentile</p></td><td colspan="1" rowspan="1"><p>97.5th Percentile</p></td><td colspan="1" rowspan="1"><p>Days</p></td></tr><tr><td colspan="1" rowspan="1"><p>PEMS04</p></td><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>$-$0.51</p></td><td colspan="1" rowspan="1"><p>$-$1.13</p></td><td colspan="1" rowspan="1"><p>0.15</p></td><td colspan="1" rowspan="1"><p>14</p></td></tr><tr><td colspan="1" rowspan="1"><p>PEMS04</p></td><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>$-$0.11</p></td><td colspan="1" rowspan="1"><p>$-$1.36</p></td><td colspan="1" rowspan="1"><p>0.98</p></td><td colspan="1" rowspan="1"><p>14</p></td></tr><tr><td colspan="1" rowspan="1"><p>PEMS08</p></td><td colspan="1" rowspan="1"><p>LightGBM</p></td><td colspan="1" rowspan="1"><p>0.15</p></td><td colspan="1" rowspan="1"><p>-0.33</p></td><td colspan="1" rowspan="1"><p>0.64</p></td><td colspan="1" rowspan="1"><p>13</p></td></tr><tr><td colspan="1" rowspan="1"><p>PEMS08</p></td><td colspan="1" rowspan="1"><p>AGCRN</p></td><td colspan="1" rowspan="1"><p>1.17</p></td><td colspan="1" rowspan="1"><p>0.07</p></td><td colspan="1" rowspan="1"><p>2.41</p></td><td colspan="1" rowspan="1"><p>13</p></td></tr></tbody></table>
+            </table-wrap>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.6. Fallback, adaptive updates and registered cases</title>
+          
+          <p>Removing scale worsens the primary score in all four ablations. Removing adaptive updates does not have a uniform effect: three settings have slightly smaller scores but lower coverage, whereas PEMS08 AGCRN becomes more conservative and has a larger score. Coverage and score changes therefore differ across the four settings.</p><p>Individual primary seeded runs fall back on 6.80–6.94% of all targets. Without fallback, 2.28–2.34% of targets have infinite interval widths when averaged within each setting, making the mean width and interval score infinite. These values are retained and not replaced by finite caps. Full numerical ablations are in the supplement. The immediate-truth rolling oracle is separately labeled: it changes feedback timing and construction, so its differences cannot be attributed to delay alone.</p><p><xref ref-type="fig" rid="fig_7">Figure 7</xref> uses the predeclared sensor and date for AGCRN seed 17. The registered sensor remains observed in both selected cases, and the selection was retained rather than changed to a more dramatic failure. The gray region refers to the network’s registered issue-time outage schedule shifted to target coordinates; it is not an outage of sensor zero. The case illustrates issued intervals rather than directly affected-sensor coverage. All unavailable sensors contribute to the conditional summaries.</p>
+          
+            <fig id="fig_7">
+              <label>Figure 7</label>
+              <caption>
+                <title>Registered forecast cases</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_acQ6wYRjY2HotcFX.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.7. High-flow alert tradeoffs</title>
+          
+          <p> <xref ref-type="fig" rid="fig_8">Figure 8</xref> evaluates both threshold policies for normalized ACI, grouped ACI, and the two strong controls. A lower-bound policy produces fewer false positives but misses many events; an upper-bound policy is more precautionary. The preferred rule changes with the hypothetical cost ratio. Alert-loss ordering differs from interval-score ordering, and grouping does not produce a uniform loss advantage. The plotted losses come from actual confusion counts, while the cost ratios remain assumptions. They do not measure transport welfare, congestion prevention, or monetary savings.</p>
+          
+            <fig id="fig_8">
+              <label>Figure 8</label>
+              <caption>
+                <title>High-flow alert sensitivity</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_9cllsMYX8MtokeUQ.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.8. Robustness and mechanism diagnostics</title>
+          
+          
+            <sec>
+              
+                <title>5.8.1 Spatially clustered failures</title>
+              
+              <p>The topology-based stress test produces the following three-seed mean normalized-ACI outcomes: PEMS04 LightGBM: MAE 29.62, coverage 89.93%, score 166.61; PEMS04 AGCRN: MAE 23.76, coverage 89.97%, score 146.99; PEMS08 LightGBM: MAE 23.08, coverage 89.88%, score 126.24; PEMS08 AGCRN: MAE 19.70, coverage 89.98%, score 121.08. The complete comparison reports MAE, RMSE, aggregate and unavailable-input coverage, width, and interval score for both normalized and grouped ACI in Supplement R1. Equal missing volume does not imply equal prediction impact; results are interpreted for the sampled connected neighborhoods, not as a universal ordering of spatial and dispersed failures. Component restarts are recorded, so the PEMS04 masks are not misrepresented as single connected components.</p>
+            </sec>
+          
+          
+            <sec>
+              
+                <title>5.8.2 Reliability across observation ages</title>
+              
+              <p>For PEMS08 AGCRN split intervals, coverage falls from 93.23% at observation ages 1–15 minutes to 79.24% at 61–120 minutes and 68.47% at 241–360 minutes. Corresponding interval scores are 149.33, 245.74, and 437.00. <xref ref-type="fig" rid="fig_9">Figure 9</xref> shows all four settings; historical-missingness curves and counts are in Supplement R2. This graded deterioration gives more detail than a single unavailable category. It does not identify a universal alarm cutoff: age, cycle phase, and outage duration are associated under this fixed schedule, and full-history missingness merges substantially different ages.</p>
+              
+                <fig id="fig_9">
+                  <label>Figure 9</label>
+                  <caption>
+                    <title>Observation-age diagnostics</title>
+                  </caption>
+                  <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_p7JF7qvsO16dOA6k.png"/>
+                </fig>
+              
+            </sec>
+          
+          
+            <sec>
+              
+                <title>5.8.3 Delay during outage and recovery</title>
+              
+              <p>Across affected-sensor stage summaries for split, normalized ACI, and grouped ACI, the largest coverage range over the three delays is 0.97 percentage points, and the largest score range is 16.08. These are larger and more informative local effects than the original whole-test coverage range. The affected-only subset and time aggregation differ from the original aggregate comparison, so the two numbers are not interchangeable. Supplement R3 contains stage counts and time curves. A 12-step extra delay replaces at most a small fraction of a full 1,440-record pool, while the six-hour disruption persists for 72 steps. During a sustained outage, the largest normalized-ACI coverage range across four settings grows from 0.70 percentage points at rate 0.001 and window 1440 to 1.42 with window 288, or to 3.52 with rate 0.02 and window 1440. These one-factor probes support configuration-dependent delay sensitivity but do not establish one causal explanation; they leave outage duration fixed and do not equate buffer length with the residual-memory scale in delayed-feedback theory.</p>
+            </sec>
+          
+          
+            <sec>
+              
+                <title>5.8.4 Group sparsity and fallback</title>
+              
+              <p>Raising the minimum count from 100 to 200 increases overall fallback from approximately 6.8–6.9% to 31.2%; at 50 it is approximately 4.4%. In PEMS04, threshold 50 yields some infinite intervals and hence infinite mean width and score, even though the infinite fraction is small. With the clipped minimum level 0.01, a group can have 50 eligible scores yet still lack the requested finite rank. We retain these outcomes rather than silently truncating them. For threshold 100, partly missing groups and the severely missing phase-1 group fall back at every evaluated issue; severely missing phase-0 groups fall back on about 65–66% of issues. The partial groups average only about 3–4 arrived same-group scores. Thus the partition is often operationally inactive where it was intended to help. Threshold 200 shifts it further toward the node pool; its group-specific ACI state still differs from normalized ACI. Detailed scores, coverage, raw counts, and frequencies appear in Supplement R4.</p>
+            </sec>
+          
+          
+            <sec>
+              
+                <title>5.8.5 Dependence and independent seed axes</title>
+              
+              <p>The original PEMS08 AGCRN daily score penalty remains 1.17, but its two-day block interval is [$-$0.08,2.82], and its three-day interval is [$-$0.20,3.14]. Both include zero, unlike the original independent-day interval. The other three settings also retain intervals crossing zero. We therefore interpret the observed penalty descriptively and do not infer robust evidence of harm from the original positive lower bound. The PEMS08 crossed-seed experiment and its decomposition are reported in Supplement R5. It separates mask variation from predictor training for point MAE; the calibration comparison has a broader training-bundle effect. Nine seed combinations and 13 test days remain a limited basis for generalization.</p>
+            </sec>
+          
+          
+            <sec>
+              
+                <title>5.8.6 Missingness-feature ablation and alert counts</title>
+              
+              <p>All six fitted LightGBM predictor ensembles have zero splits on the missing-fraction and age features across their three horizon models. Setting those two input columns to zero leaves the 60-minute predictions exactly unchanged. The predictors were trained on complete inputs, where those columns are constant. Merely listing availability columns therefore overstates their effective use by the point predictor. This null ablation does not apply to the separately fitted, outage-exposed scale models, and does not remove differences in temporal summaries, node information, graph aggregation, or validation criteria between predictors.</p><p>Supplement R6 adds q90/q95 confusion counts and precision/FPR/FNR. In the representative PEMS08 AGCRN seed-17 normalized-ACI q90 case, upper-bound alerts have TP = 67,944, FP = 121,289, TN = 441,248 and FN = 3,959: precision 35.90%, FPR 21.56% and FNR 5.51%. Lower-bound alerts increase precision to 97.04% but miss 90.21% of high-flow events. At q95, the upper policy’s precision is 26.57%, and FNR is 9.44%. These are statistical high-demand flags, not calibrated probabilities of congestion; the different thresholds also define different event prevalences.</p>
+            </sec>
+          
+        </sec>
+      
+    </sec>
+    <sec sec-type="discussion">
+      <title>6. Discussion</title>
+      
+        <sec>
+          
+            <title>6.1. Availability and temporal clustering</title>
+          
+          <p>The principal finding is that aggregate coverage can conceal poor reliability among forecasts issued without current sensor input. A six-hour block affecting approximately 30% of sensors leaves most daily sensor-time targets outside the interruption. Their contribution can consequently dominate aggregate coverage even when the unavailable-input subgroup is poorly covered. The PEMS08 AGCRN split result demonstrates this discrepancy within the evaluated data; it does not establish a claim about arbitrary subgroups or another sensor population.</p><p>The equal-count controls further show that the arrangement of missing observations matters in the primary contrast. Continuous outages produce higher MAE and normalized-ACI interval scores than their equal-count random counterparts across all four dataset–predictor settings. Stale histories are a plausible contributor, but this experiment does not isolate staleness from every other consequence of the mask pattern. BRITS and GRIN offer learned approaches to reconstruction [<xref ref-type="bibr" rid="ref_13">13</xref>], [<xref ref-type="bibr" rid="ref_14">14</xref>]; future comparisons could test whether causally restricted imputation reduces these deficits. Retrospective imputation performance alone would not establish issue-time interval reliability.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>6.2. Feedback latency and adaptation</title>
+          
+          <p>The registered severe contrast does not show a large aggregate coverage penalty from additional delays up to 60 minutes. This result narrows the delay expectation under the tested conditions rather than contradicting delayed-feedback theory [<xref ref-type="bibr" rid="ref_11">11</xref>], [<xref ref-type="bibr" rid="ref_20">20</xref>]. The post-review affected-sensor and transition analyses show larger local differences than the whole-test summary. Shorter-buffer and fixed-rate probes are reported in Supplement R3. Their results constrain, but do not identify, the mechanism: phase composition, residual persistence, the long window and adaptation rate may all matter. Longer delays and different disruption durations still require further testing. Regardless of the observed magnitude, enforcing outcome arrival remains necessary to prevent the use of future information.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>6.3. Normalization, grouping, and statistical scope</title>
+          
+          <p>Scale normalization provides the most consistent score improvement within the primary rolling comparison. Because point forecasts are unchanged, this improvement concerns the representation of residual uncertainty. Grouping then trades residual relevance against sample availability. The fallback frequencies and infinite no-fallback intervals demonstrate that finely partitioned histories can lack adequate arrived scores. Some local coverage improvements coexist with unfavorable global score changes; the paired contrast therefore supplies no basis for describing grouped calibration as generally superior.</p><p>These findings complement adaptive calibration research without replicating its theoretical settings. Validation-selected rates differ from online rate adaptation [<xref ref-type="bibr" rid="ref_17">17</xref>], [<xref ref-type="bibr" rid="ref_18">18</xref>], and clipped current-state updates differ from the delayed recursion of El Halabi and Brandt [<xref ref-type="bibr" rid="ref_11">11</xref>]. CQR and sequential QRF also use different pools and fitting schedules. Their empirical coverage and efficiency must be assessed under the disclosed implementations. In particular, the width and miss penalties captured by the interval score [<xref ref-type="bibr" rid="ref_21">21</xref>] explain why a narrow interval or a nominal coverage label alone is insufficient for model selection. No new coverage theorem or causal architecture advantage follows from these comparisons.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>6.4. Transport use, limitations, and future work</title>
+          
+          <p>For monitoring practice, the evaluation supports reporting coverage and sample counts by observable availability, alongside width and interval score. Alert selection should then reflect the intended consequences of false positives and missed high-flow observations. Upper- and lower-endpoint rules address different error priorities; neither a coverage statistic nor either threshold rule supplies an individual event probability. These operational implications concern assessment and policy selection, not demonstrated congestion reduction or monetary savings.</p><p>The evidence is bounded by the benchmark and information model. The data were preprocessed, original missingness masks are absent, and earlier interpolation cannot be reversed by a causal replay. The registered masks sample sensor subsets uniformly; the post-review masks add graph-neighborhood clustering but still do not reconstruct shared hardware failures. Homogeneous delays are configured rather than measured. Audited truth remains available despite live-input loss, and offline fitting does not reproduce an entire acquisition system. Validation against recorded device failures, real infrastructure-correlated interruptions and heterogeneous feedback should therefore precede deployment.</p><p>Comparisons and inference have further limits. AGCRN and LightGBM use different features and validation selection criteria. The incomplete-series neural approach of Chen et al. [<xref ref-type="bibr" rid="ref_10">10</xref>] is not reproduced, and no superiority claim extends to it or the cited imputation methods. The original three seeds jointly vary fitting and outage masks, while only 13 or 14 target test days support the primary bootstrap. The post-review PEMS08 seed crossing separates the two axes, and the moving-block analysis preserves short interday runs. These additions weaken the apparent certainty of the original positive grouping penalty, but cannot establish long-range dependence control, population variance components or transfer to longer observation periods. The present contribution is a controlled, reproducible account of reliability failures and calibration tradeoffs within the stated benchmarks.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>6.5. Operational information requirements</title>
+          
+          <p><xref ref-type="fig" rid="fig_10">Figure 10</xref> describes a proposed integration workflow. Acquisition should retain sensor identifiers, measurement times, receipt times and explicit availability flags, so a repeated old value is distinguishable from a fresh observation with the same flow. Each issued forecast should retain its history age, missing fraction, model version, group, scale and original interval. A verified outcome is matched to its target and admitted only after its recorded arrival; absent or unverified labels cannot be treated as available merely because a nominal delay has elapsed. The deployed pool would need an online ordered-score structure rather than the experiment’s offline coordinate-compression implementation.</p>
+          
+            <fig id="fig_10">
+              <label>Figure 10</label>
+              <caption>
+                <title>Proposed operational information flow</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_DQdNIqizjX3DnzA1.png"/>
+            </fig>
+          
+          <p>Reliability assessment should retain subgroup denominators and interval scores alongside coverage, and evaluate alert false positives and false negatives against a locally chosen action objective. High flow alone need not mean congestion: congested breakdown may reduce measured flow, and operational capacity assessment requires additional speed, occupancy and site information. The q95 sensitivity is a stricter statistical threshold, not a validated intervention threshold. Variable delays, out-of-order outcomes, irregular sampling, persistent missing labels and changing detector quality require explicit eligibility and aging rules followed by field validation. The present fixed-grid, fixed-delay replay has not demonstrated these capabilities.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="conclusions">
+      <title>7. Conclusions</title>
+      <p>This study evaluates traffic prediction intervals under separately controlled sensor outages and delayed feedback. Across the registered primary contrast, continuous interruptions increase point errors and interval scores relative to equal-count random missingness, while scale normalization improves rolling scores in both datasets and predictor settings. Aggregate coverage nevertheless obscures unavailable-input deficits, and availability–phase grouping offers no consistent incremental advantage. Sparse-group fallback at the registered threshold prevents the infinite intervals observed in the no-fallback and lower-threshold diagnostics; quantile controls and endpoint-based alerts reveal additional coverage, width and loss tradeoffs. Extra feedback delays up to 60 minutes produce only a small aggregate coverage change in the registered contrast, while post-review affected-sensor stage analyses reveal larger local changes. Moving-block intervals further limit the evidence for a stable grouping effect. The central empirical contribution is therefore an assessment protocol linking information arrival, observable availability and decision-relevant reliability. Applying that protocol to actual device-failure and acquisition records is the next step toward dependable transport monitoring; the benchmark findings alone do not establish deployment guarantees.</p>
+    </sec>
+  </body>
+  <back>
+    <ack>
+      <title>Acknowledgments</title>
+      
+    </ack>
+    <app-group>
+      <app>
+        <title>Appendix</title>
+        
+      </app>
+    </app-group>
+    <notes>
+      <title>Author Contributions</title>
+      <p>Conceptualization, L.G. and Y.L.; methodology, L.G. and Y.L.; software, L.G.; validation, Y.L.; formal analysis, Y.L.; investigation, L.G. and Y.L.; data curation, Y.L.; writing—original draft preparation, L.G.; writing—review and editing, L.G. and Y.L.; visualization, Y.L.; project administration, L.G. and Y.L. All authors have read and agreed to the published version of the manuscript. L.G. and Y.L. contributed equally to this work.</p>
+    </notes>
+    <notes>
+      <title>Funding</title>
+      
+    </notes>
+    <notes>
+      <title>Informed Consent Statement</title>
+      
+    </notes>
+    <notes>
+      <title>Data Availability Statement</title>
+      <p>The public PEMS04/PEMS08 flow arrays and topology files are distributed by the ASTGNN benchmark repository (https://github.com/guoshnBJTU/ASTGNN/tree/main/data). The original and post-review numerical results, analysis code, configuration descriptions and source checksums accompany this revision; full prediction caches and trained models are available from the corresponding author upon request.</p>
+    </notes>
+    <notes notes-type="COI-statement">
+      <title>Conflicts of Interest</title>
+      <p>The authors declare no conflicts of interest.</p>
+    </notes>
+    <ref-list>
+      <title>References</title>
+      <ref id="ref_1">
+        <label>1.</label>
+        <element-citation publication-type="journal">
+          <article-title>Diffusion convolutional recurrent neural network: Data-driven traffic forecasting</article-title>
+          <page-range>arXiv:1707.01926</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Li</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Yu</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Shahabi</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Liu</surname>
+              <given-names>Y.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.48550/arXiv.1707.01926</pub-id>
+          <year>2017</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_2">
+        <label>2.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Spatio-temporal graph convolutional networks: A deep learning framework for traffic forecasting</article-title>
+          <page-range>3634-3640</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Yu</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Yin</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Zhu</surname>
+              <given-names>Z.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.24963/ijcai.2018/505</pub-id>
+          <source>, undefined</source>
+          <year>2018</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_3">
+        <label>3.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Attention based spatial-temporal graph convolutional networks for traffic flow forecasting</article-title>
+          <issue>1</issue>
+          <page-range>922-929</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Guo</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Lin</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Feng</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Song</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Wan</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1609/aaai.v33i01.3301922</pub-id>
+          <source>, undefined</source>
+          <volume>33</volume>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_4">
+        <label>4.</label>
+        <element-citation publication-type="journal">
+          <article-title>Graph WaveNet for deep spatial-temporal graph modeling</article-title>
+          <page-range>arXiv:1906.00121</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wu</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Pan</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Long</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Jiang</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>C.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.48550/arXiv.1906.00121</pub-id>
+          <source>arXiv preprint</source>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_5">
+        <label>5.</label>
+        <element-citation publication-type="conf-paper">
+          <article-title>Adaptive graph convolutional recurrent network for traffic forecasting</article-title>
+          <page-range>17804-17815</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Bai</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Yao</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>C.</given-names>
+            </name>
+          </person-group>
+          <source>NIPS'20: Proceedings of the 34th International Conference on Neural Information Processing Systems</source>
+          <volume>33</volume>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_6">
+        <label>6.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Vovk</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Gammerman</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Shafer</surname>
+              <given-names>G.</given-names>
+            </name>
+          </person-group>
+          <source>Algorithmic Learning in a Random World</source>
+          <publisher-name>Springer</publisher-name>
+          <year>2005</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_7">
+        <label>7.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Conformalized quantile regression</article-title>
+          <page-range>3543-3553</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Romano</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Patterson</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Candès</surname>
+              <given-names>E. J.</given-names>
+            </name>
+          </person-group>
+          <source>, https://dl.acm.org/doi/10.5555/3454287.3454605</source>
+          <volume>32</volume>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_8">
+        <label>8.</label>
+        <element-citation publication-type="conf-paper">
+          <article-title>Adaptive conformal inference under distribution shift</article-title>
+          <page-range>1660-1672</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Gibbs</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Candès</surname>
+              <given-names>E. J.</given-names>
+            </name>
+          </person-group>
+          <source>NIPS'21: Proceedings of the 35th International Conference on Neural Information Processing Systems</source>
+          <year>2021</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_9">
+        <label>9.</label>
+        <element-citation publication-type="conf-paper">
+          <article-title>Urban traffic forecasting with integrated travel time and data availability in a conformal graph neural network framework</article-title>
+          <page-range>2482-2487</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Patil</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Ahmed</surname>
+              <given-names>Q.</given-names>
+            </name>
+            <name>
+              <surname>Midlam-Mohler</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/ITSC58415.2024.10920016</pub-id>
+          <publisher-place>Edmonton, AB, Canada</publisher-place>
+          <source>2024 IEEE 27th International Conference on Intelligent Transportation Systems (ITSC)</source>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_10">
+        <label>10.</label>
+        <element-citation publication-type="journal">
+          <article-title>Post-training adaptive conformal prediction for incomplete time series</article-title>
+          <page-range>6659</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Chen</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Zhou</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Cheng</surname>
+              <given-names>L.</given-names>
+            </name>
+          </person-group>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_11">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <article-title>Adaptive conformal inference under delayed feedback: Coverage guarantees and a delay-to-memory diagnostic</article-title>
+          <page-range>arXiv:2609.07251</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>El Halabi</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Brandt</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.48550/arXiv.2609.07251</pub-id>
+          <source>arXiv preprint</source>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_12">
+        <label>12.</label>
+        <element-citation publication-type="conf-paper">
+          <article-title>LightGBM: A highly efficient gradient boosting decision tree</article-title>
+          <page-range>3149-3157</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ke</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Meng</surname>
+              <given-names>Q.</given-names>
+            </name>
+            <name>
+              <surname>Finley</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Chen</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Ma</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Ye</surname>
+              <given-names>Q.</given-names>
+            </name>
+            <name>
+              <surname>T.-Y. Liu</surname>
+              <given-names>T.Y.</given-names>
+            </name>
+          </person-group>
+          <source>NIPS'17: Proceedings of the 31st International Conference on Neural Information Processing Systems</source>
+          <year>2017</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_13">
+        <label>13.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>BRITS: Bidirectional recurrent imputation for time series</article-title>
+          <page-range>6776-6786</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Cao</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Zhou</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>Y.</given-names>
+            </name>
+          </person-group>
+          <source>, https://dl.acm.org/doi/10.5555/3327757.3327783</source>
+          <year>2018</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_14">
+        <label>14.</label>
+        <element-citation publication-type="conf-paper">
+          <article-title>Filling the G_ap_s: Multivariate time series imputation by graph neural networks (GRIN)</article-title>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Cini</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Marisca</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Alippi</surname>
+              <given-names>C.</given-names>
+            </name>
+          </person-group>
+          <source>10th International Conference on Learning Representations  (ICLR 2022)</source>
+          <year>2022</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_15">
+        <label>15.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Conformal prediction interval for dynamic time-series</article-title>
+          <page-range>11559-11569</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Xu</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Xie</surname>
+              <given-names>Y.</given-names>
+            </name>
+          </person-group>
+          <source>, https://proceedings.mlr.press/v139/xu21h.html</source>
+          <volume>139</volume>
+          <year>2021</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_16">
+        <label>16.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Sequential predictive conformal inference for time series</article-title>
+          <page-range>38707-38727</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Xu</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Xie</surname>
+              <given-names>Y.</given-names>
+            </name>
+          </person-group>
+          <source>, https://proceedings.mlr.press/v202/xu23r.html</source>
+          <volume>202</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_17">
+        <label>17.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Adaptive conformal predictions for time series</article-title>
+          <page-range>25834-25866</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zaffran</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Féron</surname>
+              <given-names>O.</given-names>
+            </name>
+            <name>
+              <surname>Goude</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Josse</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>A. Dieuleveut</surname>
+            </name>
+          </person-group>
+          <source>, https://proceedings.mlr.press/v162/zaffran22a.html</source>
+          <volume>162</volume>
+          <year>2022</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_18">
+        <label>18.</label>
+        <element-citation publication-type="journal">
+          <article-title>Conformal inference for online prediction with arbitrary distribution shifts</article-title>
+          <issue>162</issue>
+          <page-range>1-36</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Gibbs</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Candès</surname>
+              <given-names>E. J.</given-names>
+            </name>
+          </person-group>
+          <volume>25</volume>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_19">
+        <label>19.</label>
+        <element-citation publication-type="journal">
+          <article-title>Conformal prediction beyond exchangeability</article-title>
+          <issue>2</issue>
+          <page-range>816-845</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Barber</surname>
+              <given-names>R. F.</given-names>
+            </name>
+            <name>
+              <surname>Candes</surname>
+              <given-names>E. J.</given-names>
+            </name>
+            <name>
+              <surname>Ramdas</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Tibshirani</surname>
+              <given-names>R. J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1214/23-AOS2276</pub-id>
+          <volume>51</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_20">
+        <label>20.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Adaptive conformal inference for multi-step ahead time-series forecasting online</article-title>
+          <page-range>250-263</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hallberg Szabadváry</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <source>, https://proceedings.mlr.press/v230/hallberg-szabadvary24a.html</source>
+          <volume>230</volume>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_21">
+        <label>21.</label>
+        <element-citation publication-type="journal">
+          <article-title>Strictly proper scoring rules, prediction, and estimation</article-title>
+          <issue>477</issue>
+          <page-range>359-378</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Gneiting</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Raftery</surname>
+              <given-names>A. E.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1198/016214506000001437</pub-id>
+          <source>J. Am. Stat. Assoc.</source>
+          <volume>102</volume>
+          <year>2007</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_22">
+        <label>22.</label>
+        <element-citation publication-type="journal">
+          <article-title>Quantile regression forests</article-title>
+          <issue>35</issue>
+          <page-range>983-999</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Meinshausen</surname>
+              <given-names>N.</given-names>
+            </name>
+          </person-group>
+          <source>J. Mach. Learn. Res.</source>
+          <volume>7</volume>
+          <year>2006</year>
+        </element-citation>
+      </ref>
+    </ref-list>
+  </back>
+</article>
