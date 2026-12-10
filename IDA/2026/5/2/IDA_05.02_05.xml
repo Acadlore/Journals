@@ -1,0 +1,1175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN" "JATS-journalpublishing1-3.dtd">
+<article xml:lang="en" dtd-version="1.3" article-type="research-article" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+  <front>
+    <journal-meta>
+      <journal-id journal-id-type="publisher-id">IDA</journal-id>
+      <journal-id journal-id-type="doi">10.56578</journal-id>
+      <journal-title-group>
+        <journal-title>Information Dynamics and Applications</journal-title>
+        <abbrev-journal-title abbrev-type="issn">Inf. Dyn. Appl.</abbrev-journal-title>
+        <abbrev-journal-title abbrev-type="publisher">IDA</abbrev-journal-title>
+      </journal-title-group>
+      <issn publication-format="electronic">2958-1494</issn>
+      <issn publication-format="print">2958-1486</issn>
+      <publisher>
+        <publisher-name>Acadlore</publisher-name>
+      </publisher>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="publisher-id">AR-Ao6XwojRUOSjDVv1qarOFDpxYPc6DIHZ</article-id>
+      <article-id pub-id-type="doi">10.56578/ida050205</article-id>
+      <article-categories>
+        <subj-group>
+          <subject>Articles</subject>
+        </subj-group>
+      </article-categories>
+      <title-group>
+        <article-title>A Governance and Compliance Control Framework for Medallion Architecture</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author" rid="aff_1">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0009-0000-8382-9495</contrib-id>
+          <name>
+            <surname>Jhala</surname>
+            <given-names>Bharatsinh Narendrasinh</given-names>
+          </name>
+          <email>reachbharatsinh@gmail.com</email>
+        </contrib>
+        <aff id="aff_1">Independent Researcher, Plainsboro Township, 08536 New Jersey, United States</aff>
+      </contrib-group>
+      <pub-date publication-format="electronic" date-type="pub">
+        <day>29</day>
+        <month>06</month>
+        <year>2026</year>
+      </pub-date>
+      <volume>5</volume>
+      <issue>2</issue>
+      <fpage>130</fpage>
+      <lpage>141</lpage>
+      <page-range>130-141</page-range>
+      <history>
+        <date date-type="received">
+          <day>10</day>
+          <month>05</month>
+          <year>2026</year>
+        </date>
+        <date date-type="accepted">
+          <day>23</day>
+          <month>06</month>
+          <year>2026</year>
+        </date>
+      </history>
+      <permissions>
+        <copyright-statement>©2026 by the author(s)</copyright-statement>
+        <copyright-year>2026</copyright-year>
+        <license license-type="open-access" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+          <license-p> Published by Acadlore Publishing Services Limited, Hong Kong. This article is available for free download and can be reused and cited, provided that the original published version is credited, under the CC BY 4.0 license.</license-p>
+        </license>
+      </permissions>
+      <abstract><p>The Medallion Architecture, comprising Bronze, Silver, and Gold data layers, is widely adopted in enterprise data lakes and lakehouse platforms. However, its conventional implementation has primarily emphasized progressive data transformation, while governance and regulatory compliance requirements have often remained insufficiently specified. In regulated environments, this limitation may introduce risks associated with unauthorized data access, inadequate data quality assurance, insufficient protection of sensitive information, and unclear accountability. To address these challenges, a compliance-first governance framework was developed. Three core control dimensions were established, one per data layer: access boundaries (Bronze), data quality gates (Silver), and sensitivity-aware transformations (Gold). These layer-specific controls were complemented by cross-layer governance requirements encompassing data ownership, data lineage, and audit trails. The proposed framework was evaluated through a structured mapping of its control requirements against the technical safeguards specified in the Health Insurance Portability and Accountability Act (HIPAA) Security Rule, the security and privacy control catalog established in National Institute of Standards and Technology Special Publication 800-53 Revision 5 (NIST SP 800-53 Rev. 5), the requirements of the Federal Trade Commission (FTC) Safeguards Rule, and the data protection principles of the General Data Protection Regulation (GDPR). This mapping establishes requirement-level traceability and does not constitute empirical validation. Furthermore, a taxonomy comprising six operational failure modes was synthesized from practitioner experience in regulated data platform environments. This taxonomy was used to illustrate its applicability to operational risk scenarios. By embedding explicit governance obligations within successive data refinement layers, the proposed framework provides a systematic approach to translating regulatory and organizational requirements into implementable architectural controls. The resulting framework offers a reproducible reference architecture for strengthening data governance, supporting compliance assessments, and improving accountability in regulated enterprise data lakehouse environments.</p></abstract>
+      <kwd-group>
+        <kwd>Medallion Architecture</kwd>
+        <kwd>Data governance</kwd>
+        <kwd>Bronze-Silver-Gold layers</kwd>
+        <kwd>Data quality gate</kwd>
+        <kwd>Access control</kwd>
+        <kwd>Data lineage</kwd>
+        <kwd>Regulated data platform</kwd>
+        <kwd>Lakehouse compliance</kwd>
+      </kwd-group>
+      <counts>
+        <count count-type="contributors" count="1"/>
+        <fig-count count="3"/>
+        <table-count count="4"/>
+        <ref-count count="28"/>
+      </counts>
+    </article-meta>
+  </front>
+  <body>
+    <sec sec-type="intro">
+      <title>1. Introduction</title>
+      <p>Enterprise data platform engineering has converged on the Medallion Architecture as the predominant staging pattern for lakehouse implementations. Bronze, Silver, and Gold—the three layers of the pattern—provide a shared vocabulary for raw ingestion, conformance and cleansing, and curated consumption, respectively [<xref ref-type="bibr" rid="ref_1">1</xref>], [<xref ref-type="bibr" rid="ref_2">2</xref>]. Adoption of this vocabulary across healthcare, financial services, and government data platform programs reflects the pattern’s practical utility as an engineering convention: teams working on separate data product domains immediately understand what Bronze means, what Silver promises, and what Gold is expected to deliver [<xref ref-type="bibr" rid="ref_3">3</xref>], [<xref ref-type="bibr" rid="ref_4">4</xref>].</p><p>Governance implications of those layers have received substantially less attention than their technical mechanics. Designed and documented as a transformation model, the Medallion Architecture specifies how data matures through successive refinement stages [<xref ref-type="bibr" rid="ref_1">1</xref>], [<xref ref-type="bibr" rid="ref_5">5</xref>]—not who may read each layer, what quality obligations must be satisfied before promotion between layers, what sensitivity-aware transformations are required before specific consumer populations receive Gold access, or who bears accountability when a dataset is found incorrect, over-disclosed, or undocumented. In unregulated environments, these omissions represent design decisions appropriately left to implementing organizations. In regulated environments, practitioner experience indicates they represent an architectural deficiency with direct compliance consequences.</p><p>Regulatory instruments make the stakes concrete. The Health Insurance Portability and Accountability Act (HIPAA) Security Rule requires covered entities to implement access controls, audit controls, integrity controls, and transmission security for all electronic protected health information [<xref ref-type="bibr" rid="ref_6">6</xref>]. A Bronze layer preserving raw clinical data without defined access principles, audit logging, and separate encryption key material would be difficult to reconcile with the technical safeguards under 45 C.F.R. § 164.312. The Federal Trade Commission (FTC) Safeguards Rule requires financial institutions to implement and maintain a data classification program [<xref ref-type="bibr" rid="ref_7">7</xref>]. A Gold dataset built generically, without a named consumer population and documented transformation rationale, is difficult to defend in a regulatory examination. Article 5 of the General Data Protection Regulation (GDPR) requires that personal data be limited to what is necessary for the purposes for which it is processed [<xref ref-type="bibr" rid="ref_8">8</xref>]; serving the broadest available Gold dataset to authenticated users does not satisfy that obligation without additional architectural controls.</p><p>Components of this governance challenge have been examined in isolation across several literature streams. Data lake management research has cataloged architectural challenges, including metadata management, schema evolution, and data quality [<xref ref-type="bibr" rid="ref_3">3</xref>], [<xref ref-type="bibr" rid="ref_4">4</xref>], [<xref ref-type="bibr" rid="ref_9">9</xref>]. Data governance scholarship has identified critical success factors—stewardship, ownership, and policy enforcement—relevant to any data asset program [<xref ref-type="bibr" rid="ref_10">10</xref>]. Provenance literature has established technical requirements for traceable transformation records [<xref ref-type="bibr" rid="ref_11">11</xref>]. What the literature has not produced is a synthesis of these requirements into a compliance-first governance architecture expressed within the Medallion pattern itself—a gap indicating that the existing literature treats governance as a policy overlay rather than an architectural obligation.</p><p>This gap is distinct from the coverage already provided by general-purpose data management frameworks. DAMA International’s Data Management Body of Knowledge (DAMA-DMBOK) [<xref ref-type="bibr" rid="ref_12">12</xref>], the data management profession’s dominant reference framework, catalogs governance as one of several knowledge areas alongside data architecture, data quality, and metadata management, and treats each as a largely independent discipline applied across an organization’s data estate; it does not specify how those disciplines attach to the specific layer boundaries of a Bronze-Silver-Gold pipeline, nor does it operationalize them as enforceable, per-layer, pipeline-level obligations. The contribution of this article is narrower and more specific than a general governance framework: it is a mapping of a subset of DAMA-DMBOK’s governance, quality, and lineage disciplines onto the three Medallion layers and their cross-layer relationships, expressed as obligations enforceable by the platform’s own pipeline infrastructure rather than as organizational policy applied above it.</p><p>A governance framework was constructed by operationalizing one primary obligation per Medallion layer—access boundary at Bronze, quality gate at Silver, sensitivity-aware transformation at Gold—alongside three cross-layer obligations: named ownership, lineage as a designed platform output, and a tamper-evident queryable audit trail. The framework was evaluated against HIPAA, National Institute of Standards and Technology Special Publication 800-53 Revision 5 (NIST SP 800-53 Rev. 5), the FTC Safeguards Rule, and the GDPR and grounded in a six-mode failure taxonomy informed by practitioner experience in regulated data platform environments. Sections 2 through 5 present the related work, framework design, evaluation results, and synthesis in turn. The proposed framework is summarized, with detailed specifications of the key governance controls for each layer, including the Silver-layer data quality contract and the Gold-layer transformation catalog.</p>
+    </sec>
+    <sec sec-type="">
+      <title>2. Related work</title>
+      
+        <sec>
+          
+            <title>2.1. Lakehouse architecture and the medallion pattern</title>
+          
+          <p>Resolving the limitations of traditional data warehouses—data staleness, high total cost of ownership, and lack of native support for machine learning workloads—motivated the formalization of the lakehouse concept by Zaharia et al. [<xref ref-type="bibr" rid="ref_1">1</xref>]. Lakehouse platforms preserve raw data in open direct-access formats while providing first-class query capability over the same storage layer. Delta Lake supplied the transaction layer supporting atomicity, consistency, isolation, and durability guarantees that made this architecture viable at enterprise scale, enabling schema enforcement, time-travel queries, and atomic writes over cloud object stores [<xref ref-type="bibr" rid="ref_2">2</xref>], typically executing atop distributed processing engines such as Apache Spark [<xref ref-type="bibr" rid="ref_13">13</xref>]. These capabilities support reliable data management and provide a foundation for organizing data throughout successive processing stages. The Medallion Architecture emerged as the staging discipline naturally complementary to these transaction guarantees: Bronze for immutable raw ingestion, Silver for validated and conformed data, and Gold for curated consumption. This layered approach provides a structured progression from raw data to refined datasets for downstream use. <xref ref-type="table" rid="table_1">Table 1</xref> presents an overview of the compliance-first governance framework.</p>
+          
+            <table-wrap id="table_1">
+              <label>Table 1</label>
+              <caption>
+                <title>Compliance-first governance framework overview: layer, primary obligation, mechanism, and regulatory anchor</title>
+              </caption>
+              <table><tr><th >Layer</th><th >Primary Obligation</th><th >Key Mechanism</th><th >Regulatory Anchor</th></tr><tr><td >Bronze</td><td >Access boundary</td><td >Role-attribute access taxonomy; separate encryption key hierarchy; immutable storage</td><td >HIPAA, 45 C.F.R. § 164.312(a); NIST AC-2, AC-3</td></tr><tr><td >Silver</td><td >Quality gate</td><td >Signed quality contract (5 dimensions); promotion evidence record</td><td >HIPAA, 45 C.F.R. § 164.312(b); NIST AU-2, SI-10</td></tr><tr><td >Gold</td><td >Sensitivity-aware transformation</td><td >Consumer-population specification; transformation catalog; Gold audit obligation</td><td >HIPAA Minimum Necessary Standard; NIST AC-3; GDPR Art. 5</td></tr><tr><td >Cross-layer</td><td >Ownership + lineage + audit trail</td><td >Named owner per layer; engineered lineage output; tamper-evident trail</td><td >HIPAA, 45 C.F.R. § 164.312(b); NIST AU-11; FTC Safeguards Rule, 16 C.F.R. Part 314</td></tr></table>
+            </table-wrap>
+          
+          <p>Prior literature on data lake management has cataloged schema evolution, dataset discovery, metadata management, and data quality as the primary operational challenges [<xref ref-type="bibr" rid="ref_4">4</xref>], [<xref ref-type="bibr" rid="ref_9">9</xref>]. Giebler et al. [<xref ref-type="bibr" rid="ref_14">14</xref>] identified access control, data quality, and provenance as open problems in data lake implementations but did not develop operational specifications for these obligations within the Medallion layer structure. The gap this study addresses—a compliance-first reframing of Bronze-Silver-Gold as governance architectural units—remains unoccupied in the data engineering literature.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.2. Data governance frameworks in regulated environments</title>
+          
+          <p>Critical success factors for enterprise data governance programs—stewardship, quality assurance, policy enforcement, access management, and ownership assignment—are well-characterized in the management information systems literature [<xref ref-type="bibr" rid="ref_10">10</xref>]. The dominant framing positions governance as a policy and process layer applied above the platform rather than expressed within it. Regulatory instruments impose a different relationship between governance and architecture.</p><p>Each regulatory regime applicable to covered entities specifies technical obligations that no policy document alone satisfies. The HIPAA Security Rule specifies access controls, audit controls, integrity controls, and transmission security for electronic protected health information [<xref ref-type="bibr" rid="ref_6">6</xref>]. NIST SP 800-53 Rev. 5 provides an authoritative control catalog spanning access control, audit and accountability, and system integrity control families, comprising more than 1,000 security and privacy controls and control enhancements organized across 20 control families [<xref ref-type="bibr" rid="ref_15">15</xref>]. The FTC Safeguards Rule requires a data classification program and a designated security officer [<xref ref-type="bibr" rid="ref_7">7</xref>]. The GDPR mandates data minimization, purpose limitation, and demonstrable compliance [<xref ref-type="bibr" rid="ref_8">8</xref>]. The growth of medical and enterprise big data has similarly outpaced the privacy and governance architectures on which earlier systems were designed, reinforcing the case for architectural rather than purely policy-based controls [<xref ref-type="bibr" rid="ref_16">16</xref>]. Meeting these obligations requires architectural expression—a constraint that the governance reframing proposed in this study is designed to satisfy.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.3. Data quality models and contract specifications</title>
+          
+          <p>Consumer-facing data quality—the properties that make data useful and reliable to the people and systems that depend on it—was distinguished from producer-measured data quality by Wang and Strong [<xref ref-type="bibr" rid="ref_17">17</xref>], who established the foundational taxonomy of quality dimensions: accuracy, completeness, consistency, timeliness, and contextual fit. Batini et al. [<xref ref-type="bibr" rid="ref_18">18</xref>] systematized assessment and improvement methodologies across heterogeneous data sources. Schelter et al. [<xref ref-type="bibr" rid="ref_19">19</xref>] demonstrated that quality constraint verification at a production pipeline scale is feasible through a declarative constraint application programming interface that executes unit tests for data at runtime. In regulated healthcare environments, Weiskopf and Weng [<xref ref-type="bibr" rid="ref_20">20</xref>] identified five quality dimensions relevant to electronic health record reuse through a review of 95 publications: completeness, correctness, concordance, plausibility, and currency.</p><p>The quality contract—a documented, signed assertion of what a Silver dataset claims about itself, enforceable at promotion time and retained as a governance artifact—is not an established standard in prior literature. Assessment frameworks [<xref ref-type="bibr" rid="ref_17">17</xref>], [<xref ref-type="bibr" rid="ref_18">18</xref>] and automated verification systems [<xref ref-type="bibr" rid="ref_19">19</xref>] address individual aspects but have not been synthesized into an auditable promotion mechanism for Medallion layer governance.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.4. Data lineage and provenance</title>
+          
+          <p>Herschel et al. [<xref ref-type="bibr" rid="ref_11">11</xref>] distinguished three provenance types with distinct implications for enterprise data platform compliance: why-provenance (which source tuples contributed to a result), how-provenance (how values were derived) and where-provenance (the original location of values). Regulated platforms require all three: why-provenance supports audit questions about record inclusion, how-provenance supports questions about computed values, and where-provenance supports chain-of-custody requirements. The distinction between lineage as documentation—maintained by engineers at irregular intervals—and lineage as an engineered platform output produced automatically at each execution is derived from the potential for audit readiness; only the latter produces evidence that reflects the current platform state [<xref ref-type="bibr" rid="ref_11">11</xref>]. Sawadogo and Darmont [<xref ref-type="bibr" rid="ref_3">3</xref>] identified lineage metadata management as a primary open challenge for data lake architectures at enterprise scale.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.5. Data mesh, regulatory artificial intelligence frameworks, and privacy-enhancing technologies</title>
+          
+          <p>Recent literature has begun to treat data architecture governance as a first-order design concern rather than an afterthought. Goedegebuure et al. [<xref ref-type="bibr" rid="ref_21">21</xref>], synthesizing 114 industrial reports in a systematic gray literature review, characterized data mesh as a decentralized, domain-oriented alternative to centralized data platforms, in which each business domain owns and governs the data products it produces. This is a materially different governance posture from that proposed in the present study: the framework in this research operationalizes governance as a property of the Bronze-Silver-Gold pipeline within a single platform boundary, with obligations attached to layers rather than to organizational domains, and does not require an organization to first undertake the domain-decomposition and federated-ownership restructuring that data mesh adoption entails. The two approaches are complementary rather than competing: a domain team operating within a data mesh topology can apply the layer-level obligations proposed in this study inside its own data product boundary, using them as the internal architectural discipline for how that domain’s Bronze, Silver, and Gold datasets are governed. Harby and Zulkernine [<xref ref-type="bibr" rid="ref_22">22</xref>] provided a more recent survey and experimental evaluation of lakehouse platforms, confirming that the governance gap identified in Section 2.1—technical mechanics without accompanying access, quality, or disclosure obligations—persists across current lakehouse implementations.</p><p>Two further developments bear on the framework’s stated future scope. The NIST Artificial Intelligence Risk Management Framework [<xref ref-type="bibr" rid="ref_23">23</xref>] establishes governance expectations for artificial intelligence system trustworthiness, including data provenance and access-control requirements for training data, which extend naturally to the artificial intelligence-training-workload direction identified as future work in Section 5: a Gold dataset assembled for model training carries a consumer population—the model and its downstream deployments—whose authorization and disclosure obligations this framework’s per-layer structure could specify explicitly. The Organization for Economic Co-operation and Development (OECD) survey of privacy-enhancing technologies [<xref ref-type="bibr" rid="ref_24">24</xref>] catalogs techniques, including differential privacy, secure multi-party computation, and synthetic data generation, which extend the de-identification and generalization techniques in the Gold transformation catalog, as described in NIST SP 800-188 [<xref ref-type="bibr" rid="ref_25">25</xref>], by providing additional formal privacy guarantees where required by regulatory regimes.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>3. Methodology</title>
+      
+        <sec>
+          
+            <title>3.1. Research design</title>
+          
+          <p>This study followed a design science research methodology structured according to the six-activity process model of Peffers et al. [<xref ref-type="bibr" rid="ref_26">26</xref>]. The problem identification and motivation activity analyzed regulatory instruments—the HIPAA Security Rule, NIST SP 800-53 Rev. 5, the FTC Safeguards Rule, and the GDPR—for technical safeguard requirements applicable to data platform architecture, and synthesized peer-reviewed literature on data governance, data quality, data lake management, and data provenance to establish that the Medallion Architecture, as conventionally documented, specifies data movement without specifying who may read each layer, what quality must be demonstrated before promotion, what sensitivity-aware transformation is required before access, or who is accountable for each layer’s contents. The objectives-of-a-solution activity fixed the target artifact as a governance framework operationalizing one primary obligation per layer—an access boundary at Bronze, a quality gate at Silver, and a sensitivity-aware transformation at Gold—together with three cross-layer obligations for ownership, lineage, and audit trail, rather than a policy layer applied above the Medallion pattern. The design and development activity produced the per-layer and cross-layer obligation specifications presented in Sections 3.2 through 3.5, together with the six-mode failure taxonomy presented in Section 4.1, each derived by mapping the regulatory requirements identified during problem identification onto the corresponding Medallion layer or cross-layer relationship.</p><p>The demonstration activity took the form of structured mapping of each framework component against the technical safeguard standards of HIPAA (45 C.F.R. § 164.312), NIST SP 800-53 Rev. 5 control families, the FTC Safeguards Rule (16 C.F.R. Part 314), and GDPR Article 5 (Section 4.2), together with a worked governance retrofit sequence (Section 4.3); demonstration in this study denotes structured regulatory-requirement mapping rather than a live pilot deployment, and no claim of empirical validation in a production environment is made. The evaluation activity assessed the framework against the completeness of regulatory coverage achieved (Section 4.2) and against the six-mode failure taxonomy synthesized from practitioner experience in regulated data platform environments (Section 4.1), which functions in this research as a diagnostic evaluation criterion rather than as a statistically validated empirical finding, a scope boundary Section 4.4 states explicitly. The framework is technology-agnostic at the principle level; where cloud-native implementation examples are required, Amazon Web Services (AWS) Lake Formation and Amazon S3 are referenced as representative instances. The communication activity is represented by this article: Section 2 situates the problem in prior literature, Sections 3.2 through 3.5 present the framework design, Section 4 presents the demonstration, evaluation, and implementation pathway, and Section 5 concludes.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.2. Bronze as an access boundary</title>
+          
+          <p>Among the three Medallion layers, Bronze is the most sensitive by design—no redaction, masking, aggregation, or classification-based filtering has been applied, and the layer holds every record exactly as received. This characteristic, which makes Bronze valuable as a faithful ingestion record, simultaneously makes its access boundary the most consequential in the architecture. The standard Medallion description leaves this boundary undefined.</p><p>Read access to Bronze is limited to an explicitly named set of principals: ingestion pipelines executing under service accounts scoped to the Bronze storage partition; data engineers directly responsible for those pipelines, authorized by role attribute rather than individual identity; and privacy and security personnel who require raw record access for incident investigation. Business analysts, program staff, and data scientists are excluded by default—not on grounds of trust, but on grounds that their legitimate downstream needs are served by Silver and Gold once those layers are mature. The taxonomy is implemented through attribute-based access control [<xref ref-type="bibr" rid="ref_27">27</xref>] enforced at the storage layer. Access authorization and enforcement under 45 C.F.R. § 164.312(a) are supported through role-attribute assignment [<xref ref-type="bibr" rid="ref_6">6</xref>], with unique user identification maintained via individual service-account and personnel identifiers layered beneath each role. <xref ref-type="fig" rid="fig_1">Figure 1</xref> shows the access control architecture of the Bronze layer.</p>
+          
+            <fig id="fig_1">
+              <label>Figure 1</label>
+              <caption>
+                <title>Bronze layer access control architecture: principal taxonomy, network segmentation, key hierarchy separation, and monthly review cycle</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/10/img_VdEG4lmam-xCdao3.png"/>
+            </fig>
+          
+          <p>Bronze records are stored immutably, including malformed records. A silent record drop at ingestion creates an audit deficiency: the organization cannot demonstrate fidelity to a regulator if the raw received state is not preserved. Source attribution is maintained at the record level—which source system, which extraction run identifier, and which timestamp—stored as record metadata rather than in a separate system. This structure provides the chain-of-custody requirement: the provenance of each Bronze record is reconstructible from the record itself.</p><p>Storage-layer encryption with key material separate from the Silver and Gold key hierarchy prevents a downstream credential compromise from extending to Bronze. Network segmentation prevents direct query tool connections without privileged access elevation. Access policy review cadence is monthly rather than annual—calibrated to the observed pattern in regulated data platform engagements at which access exceptions accumulate and solidify into defaults.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.3. Silver as a quality gate</title>
+          
+          <p>Where Bronze preserves data exactly as received, Silver is the layer at which the organization decides what it is willing to assert about the data it serves to downstream consumers. That decision—and the evidence that supports it—is the governance obligation the standard Medallion description leaves unnamed.</p><p>Each Silver dataset is governed by an explicit quality contract: a documented, signed statement of what the dataset claims about itself, enforceable by the pipeline and retained in the data catalog as a governance artifact. As shown in <xref ref-type="table" rid="table_2">Table 2</xref>, the contract covers five dimensions synthesized from the quality literature [<xref ref-type="bibr" rid="ref_17">17</xref>], [<xref ref-type="bibr" rid="ref_18">18</xref>], [<xref ref-type="bibr" rid="ref_20">20</xref>]: schema conformance; referential integrity; completeness with documented late-arrival handling; timeliness monitored against a defined service expectation; and column-level sensitivity classification enforceable by downstream access control. A Silver dataset without a signed contract is an unasserted Bronze dataset in the wrong partition.</p>
+          
+            <table-wrap id="table_2">
+              <label>Table 2</label>
+              <caption>
+                <title>Silver quality contract: five dimensions, definitions, validation logic, and compliance references</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Dimension</p></th><th colspan="1" rowspan="1"><p>Definition</p></th><th colspan="1" rowspan="1"><p>Validation Logic</p></th><th colspan="1" rowspan="1"><p>Compliance Reference</p></th></tr><tr><td colspan="1" rowspan="1"><p>Schema conformance</p></td><td colspan="1" rowspan="1"><p>All fields match the registered schema; no unexpected nulls in mandatory columns</p></td><td colspan="1" rowspan="1"><p>Schema registry comparison at promotion time; hard-fail on deviation</p></td><td colspan="1" rowspan="1"><p>NIST SI-10; HIPAA, 45 C.F.R. § 164.312(c)</p></td></tr><tr><td colspan="1" rowspan="1"><p>Referential integrity</p></td><td colspan="1" rowspan="1"><p>Foreign key relationships to reference datasets hold; no orphaned records</p></td><td colspan="1" rowspan="1"><p>Join validation against reference data at promotion; orphan to exception store</p></td><td colspan="1" rowspan="1"><p>HIPAA, 45 C.F.R. § 164.312(c)</p></td></tr><tr><td colspan="1" rowspan="1"><p>Completeness</p></td><td colspan="1" rowspan="1"><p>Required fields populated above threshold; late-arrival window documented</p></td><td colspan="1" rowspan="1"><p>Null-rate check per column against threshold; late-arrival service-level agreement logged</p></td><td colspan="1" rowspan="1"><p>Weiskopf and Weng [<xref ref-type="bibr" rid="ref_20">20</xref>]; NIST SI-10</p></td></tr><tr><td colspan="1" rowspan="1"><p>Timeliness</p></td><td colspan="1" rowspan="1"><p>Data arrives and is promoted within a defined service-level window</p></td><td colspan="1" rowspan="1"><p>Promotion timestamp vs. source extraction timestamp; service-level agreement breach to alert</p></td><td colspan="1" rowspan="1"><p>Wang and Strong [<xref ref-type="bibr" rid="ref_17">17</xref>]; FTC Safeguards Rule, 16 C.F.R. Part 314</p></td></tr><tr><td colspan="1" rowspan="1"><p>Sensitivity classification</p></td><td colspan="1" rowspan="1"><p>Every column bears a sensitivity class (personally identifiable information, protected health information, confidential, or public)</p></td><td colspan="1" rowspan="1"><p>Catalog classification check; unclassified columns block promotion</p></td><td colspan="1" rowspan="1"><p>HIPAA Minimum Necessary Standard; GDPR Art. 5; FTC § 314</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>Data promoted from Bronze to Silver generates a promotion evidence record capturing the validation logic executed, what passed and what failed, records routed to the exception store with failure reasons, and the pipeline identifier, version, execution timestamp, and authorizing service account identity. Automated quality constraint evaluation [<xref ref-type="bibr" rid="ref_19">19</xref>] provides the technical mechanism; the promotion evidence record provides the governance artifact supporting HIPAA, 45 C.F.R. § 164.312(b) audit control requirements [<xref ref-type="bibr" rid="ref_6">6</xref>]. Downstream reliance on Silver data is warranted because the promotion evidence record demonstrates that the quality contract was satisfied at a specific, auditable point in time.</p>
+          <table><tbody><tr><th colspan="1" rowspan="1"><p style="text-align: justify">Algorithm 1 Promotion of Bronze Data to the Silver Layer</p></th></tr><tr><td colspan="1" rowspan="1"><p style="text-align: justify">Require: Bronze dataset <inline-formula>
+  <mml:math id="ma1a5ibomf">
+    <mml:mi>b</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>_</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+  </mml:math>
+</inline-formula>, quality contract <inline-formula>
+  <mml:math id="m0ndyisf30">
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula></p><p style="text-align: justify">1: <inline-formula>
+  <mml:math id="myi42dh8ll">
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula> ← {</p><p style="text-align: justify"><inline-formula>
+  <mml:math id="mgt93mbny9">
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+  </mml:math>
+</inline-formula> <code>"schema_conformance": check_schema(bronze_df, contract.schema),</code></p><p style="text-align: justify"><inline-formula>
+  <mml:math id="m1ap2ytkc6">
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+  </mml:math>
+</inline-formula><code>"referential_integrity": check_fk(bronze_df, contract.fk_refs),</code></p><p style="text-align: justify"><inline-formula>
+  <mml:math id="mt8ds8iiu8">
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+  </mml:math>
+</inline-formula><code>"completeness": check_nulls(bronze_df, contract.required_cols,</code></p><p style="text-align: right"><code>contract.completeness_threshold),</code></p><p style="text-align: justify"><inline-formula>
+  <mml:math id="mqd8umy9w4">
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+  </mml:math>
+</inline-formula><code>"timeliness": check_sla(bronze_df, contract.sla_window),</code></p><p style="text-align: justify"><inline-formula>
+  <mml:math id="me9vs65rm9">
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+  </mml:math>
+</inline-formula><code>"sensitivity_labels": check_classified(bronze_df,</code></p><p style="text-align: right"><code>contract.sensitivity_map),</code></p><p style="text-align: justify">2: }</p><p style="text-align: justify">3: <inline-formula>
+  <mml:math id="mnn23pi96b">
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula> = <code>all</code> <inline-formula>
+  <mml:math id="m7ukemqgo3">
+    <mml:mo>(</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mi>r</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula></p><p style="text-align: justify">4: <code>write_promotion_evidence_record(</code> ipeline_id=PIPELINE_ID, version=PIPELINE_VERSION,</p><p style="text-align: justify"><inline-formula>
+  <mml:math id="m097xln62z">
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+  </mml:math>
+</inline-formula><code>executed_at=now(), executor=SERVICE_ACCOUNT, results=results, passed=passed)</code></p><p style="text-align: justify">5: if <inline-formula>
+  <mml:math id="mz7oj5yp6f">
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula> then</p><p style="text-align: justify">6: <inline-formula>
+  <mml:math id="md0clqbqhn">
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+  </mml:math>
+</inline-formula><inline-formula>
+  <mml:math id="mlll09k4sd">
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>_</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+  </mml:math>
+</inline-formula> ← <code>apply_conforming_transforms</code> (<inline-formula>
+  <mml:math id="msuunbp1qv">
+    <mml:mi>b</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>_</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>)</p><p style="text-align: justify">7: <inline-formula>
+  <mml:math id="mj6xvqo4p6">
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+  </mml:math>
+</inline-formula><code>write_lineage_record(</code>source=bronze_df.lineage_id, target="silver." + contract.dataset_name,</p><p style="text-align: justify"><inline-formula>
+  <mml:math id="mbucuty805">
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+  </mml:math>
+</inline-formula><code>transform_ref=contract.transform_version)</code></p><p style="text-align: justify">8: return <code>promote(silver_df, catalog_entry=contract.dataset_name)</code></p><p style="text-align: justify">9: else</p><p style="text-align: justify">10: <inline-formula>
+  <mml:math id="mkbe5raagw">
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+  </mml:math>
+</inline-formula><code>route_to_exception_store(bronze_df, results)</code></p><p style="text-align: justify">11: <inline-formula>
+  <mml:math id="m1llsu649g">
+    <mml:mstyle scriptlevel="0">
+      <mml:mspace width="1em"/>
+    </mml:mstyle>
+  </mml:math>
+</inline-formula>return <code>none</code></p><p style="text-align: justify">12: end if</p></td></tr></tbody></table>
+          <p>The promotion evidence record and the lineage record are both produced as a side effect of the promotion call itself, not authored separately after the fact; this is what makes them auditable as engineered platform outputs consistent with the lineage-as-designed-output principle of Section 3.5, rather than reconstructed documentation of uncertain currency.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.4. Gold as a sensitivity-aware transformation stage</title>
+          
+          <p>The disclosure decision—what the organization is willing to reveal and to which population—is made when a Gold dataset is constructed. Standard descriptions of Gold as the business-ready consumption layer are accurate as far as they go; they do not capture that the transformations applied between Silver and Gold are regulatory decisions, not engineering optimizations, and that those decisions must be made against a specific named consumer population rather than inferred from the data’s structure.</p><p>The consumer population for each Gold dataset is specified before construction begins. The same Silver source may produce multiple Gold datasets: a clinically detailed view accessible to authorized clinical users under purpose-of-use controls; a de-identified analytical view for research users under a data use agreement, produced per NIST SP 800-188 standards [<xref ref-type="bibr" rid="ref_25">25</xref>]; and a statistically aggregated public reporting view. The transformation applied in each case is governed by the specific consumer population’s authorization.</p><p>Three items must be demonstrable on demand for every Gold dataset: the source Silver derivation, the transformations applied, and the consumer population the dataset was designed for. A Gold dataset subsequently accessed by a population broader than specified constitutes a compliance event under both HIPAA minimum necessary principles [<xref ref-type="bibr" rid="ref_6">6</xref>] and GDPR data minimization obligations [<xref ref-type="bibr" rid="ref_8">8</xref>]—the obligation attaches at the point of broader access, not at the point of original construction.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.5. Cross-layer obligations</title>
+          
+          <p>Ownership, lineage, and audit trail span all three layers. Each represents a property of the relationships among layers rather than a property of any individual layer, and none can be delegated to Bronze, Silver, or Gold alone.</p><p>Named ownership is maintained at each layer: the ingestion engineer or source system team at Bronze; the data steward who signed the quality contract at Silver; the business consumer whose use case the dataset was built for at Gold. A dataset without a named owner is abandoned data—in regulated environments, abandoned data at Bronze accumulates breach notification risk at a rate proportional to its sensitivity classification. Ownership is maintained in the data catalog and reviewed quarterly; change of ownership is a documented governance event. <xref ref-type="table" rid="table_3">Table 3</xref> shows the sensitivity-aware transformation catalog, while <xref ref-type="fig" rid="fig_2">Figure 2</xref> shows the cross-layer governance obligations overlay.</p>
+          
+            <table-wrap id="table_3">
+              <label>Table 3</label>
+              <caption>
+                <title>Sensitivity-aware transformation catalog: five types, descriptions, conditions, and regulatory basis</title>
+              </caption>
+              <table><tr><th >Transformation</th><th >Description</th><th >Condition for Use</th><th >Regulatory Basis</th></tr><tr><td >Masking</td><td >Partial obscuring of field value; format preserved</td><td >Consumer authorized for field's sensitivity classification</td><td >HIPAA, 45 C.F.R. § 164.512; NIST SP 800-188</td></tr><tr><td >Tokenization</td><td >Field replaced with deterministic token; referential integrity preserved</td><td >The consumer needs to link records across datasets but not to see the original value (e.g., a medical record number replaced by a token that preserves join keys)</td><td >NIST SP 800-188; GDPR Article 5</td></tr><tr><td >Generalization</td><td >Precise values replaced with broader categories (e.g., exact age <mml:math id="mn3xyu8j9a">
+  <mml:mo>→</mml:mo>
+</mml:math> age-band)</td><td >Cross-dataset analysis required; individual identity must remain controlled</td><td >HIPAA Safe Harbor; NIST SP 800-188</td></tr><tr><td >Suppression</td><td >Fields or rows removed where rare-value combinations create re-identification risk</td><td >De-identified analytical datasets; population-level analysis</td><td >NIST SP 800-188; GDPR Article 25</td></tr><tr><td >Aggregation</td><td >Individual records replaced with summary statistics</td><td >Residual risk after generalization; small-cell suppression</td><td >HIPAA Minimum Necessary Standard; GDPR Art. 5</td></tr></table>
+            </table-wrap>
+          
+          
+            <fig id="fig_2">
+              <label>Figure 2</label>
+              <caption>
+                <title>Cross-layer governance obligations overlay: ownership assignment, lineage pipeline integration, and audit trail retention across Bronze-Silver-Gold</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/10/img_tb_09D35AW3ZkXBe.png"/>
+            </fig>
+          
+          <p>Data lineage is produced by the pipeline infrastructure as a designed output at each execution, not assembled from engineering documentation after the fact. The distinction is consequential: an auditor’s question about data origin is answerable in seconds from a lineage query, not in days from a manual trace through documentation that may or may not reflect the current pipeline state [<xref ref-type="bibr" rid="ref_11">11</xref>]. HIPAA 45 C.F.R. § 164.312(b) audit control requirements for data-origin queries are supported by the lineage store [<xref ref-type="bibr" rid="ref_6">6</xref>].</p><p>The regulated data platform’s audit trail is an intentional deliverable capturing who accessed which dataset at which layer, at what time, for what stated purpose, and under which authorization. Retention periods are calibrated to applicable regulatory requirements—HIPAA specifies a minimum six-year retention for supporting documentation [<xref ref-type="bibr" rid="ref_6">6</xref>]; NIST SP 800-53 AU-11 specifies retention calibrated to legal hold obligations [<xref ref-type="bibr" rid="ref_15">15</xref>]. The trail is tamper-evident and queryable at response times that make it practically useful in an audit or incident investigation; technical compliance with a trail that requires days to query does not satisfy the practical standard regulators apply.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>4. Results and discussion</title>
+      
+        <sec>
+          
+            <title>4.1. Failure mode analysis</title>
+          
+          <p>Six failure modes were synthesized from practitioner experience and observed patterns in regulated data platform environments, presented as informed practitioner judgment rather than as statistically validated findings. Each has a structural cause and a structural remedy. <xref ref-type="table" rid="table_4">Table 4</xref> summarizes the full taxonomy; the following paragraphs characterize each mode.</p>
+          
+            <table-wrap id="table_4">
+              <label>Table 4</label>
+              <caption>
+                <title>Failure mode analysis: structural cause, observable indicator, and structural remedy for six regulated deployment failure modes</title>
+              </caption>
+              <table><tr><th >Failure Mode</th><th >Structural Cause</th><th >Observable Indicator</th><th >Structural Remedy</th></tr><tr><td >Permeable Bronze Boundary</td><td >Access exceptions granted during platform build-out are never revoked</td><td >Bronze read access held by business analyst or data scientist accounts</td><td >Monthly access review; retention must be actively justified</td></tr><tr><td >Silver Without a Contract</td><td >Quality contract not required as a pipeline deployment prerequisite</td><td >The audit question “What does this dataset guarantee?” produces no answer</td><td >Pipeline deployment gate: contract + steward required before promotion</td></tr><tr><td >Gold Built for Reuse</td><td >Gold datasets designed for the broadest plausible audience, not the named population</td><td >Multiple teams with different authorizations accessing the same Gold dataset</td><td >Named consumer population in every Gold specification; reuse = governance event</td></tr><tr><td >Lineage as Afterthought</td><td >Lineage planned as a documentation deliverable rather than an engineered output</td><td >The lineage record does not reflect the current pipeline configuration at audit</td><td >Lineage instrumented in pipeline code from sprint 1; completeness measured</td></tr><tr><td >Cataloging Gap</td><td >Catalog maintenance deferred to a documentation phase that never arrives</td><td >Organization cannot enumerate sensitive assets without manual storage scans</td><td >Catalog entry required as a pipeline definition output at deployment</td></tr><tr><td >Stewardship Vacancy</td><td >Steward departs without a designated successor; no offboarding requirement</td><td >The Silver dataset quality contract has no named accountable owner</td><td >Stewardship succession required at offboarding; vacancy = critical gap</td></tr></table>
+            </table-wrap>
+          
+          <p>Failure Mode 1 — The Permeable Bronze Boundary: Read access exceptions at Bronze accumulate as early operational expediencies harden into defaults. When downstream layers are not yet production-ready, broader access is granted temporarily; no review process exists to prompt revocation when those layers mature. Monthly access review at Bronze—with the justification burden on retention rather than revocation—addresses the structural cause.</p><p>Failure Mode 2 — Silver Without a Contract: Absence of an explicit quality contract makes it impossible to answer, in an audit or incident investigation, what a Silver dataset guarantees about itself. The structural remedy is a pipeline deployment gate: no dataset may be promoted to Silver without a signed contract and a named steward.</p><p>Failure Mode 3 — Gold Built for Reuse, Not a Population: Sensitivity-aware transformations calibrated to the broadest plausible audience rather than a specific named consumer population create silent compliance events when additional, differently authorized teams access the dataset. A named consumer population requirement in every Gold specification, with population change treated as a governance event, addresses the structural cause.</p><p>Failure Mode 4 — Lineage as Afterthought: Treating lineage as a documentation deliverable rather than an engineered pipeline output produces a record that is incomplete from the platform’s first production day and unverifiable during audit. Lineage instrumented in pipeline code from the first sprint, measured as a completeness metric, addresses the root cause.</p><p>Failure Mode 5 — The Cataloging Gap: The absence of a maintained catalog at each layer means the organization cannot answer what sensitive data it holds and where without manual storage enumeration. Catalog entry as a required pipeline definition output—not a documentation phase deliverable—is the structural remedy.</p><p>Failure Mode 6 — Stewardship Vacancy: Pipelines continue to run and consumers continue to rely on data after the steward who signed the quality contract departs without designating a successor. Stewardship succession as a standard offboarding obligation, with vacancy treated as a critical compliance gap reported to the data governance program, is the structural remedy.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.2. Regulatory compliance mapping</title>
+          
+          <p>Structured mapping against HIPAA Security Rule technical safeguard standards indicates that the framework’s components address each required implementation specification examined below. Access control obligations under 45 C.F.R. § 164.312(a) are supported at three levels: the Bronze access principal taxonomy addresses access authorization and enforcement through role-attribute assignment [<xref ref-type="bibr" rid="ref_27">27</xref>], with unique user identification maintained via individual service-account and personnel identifiers layered beneath each role; monthly attribute-based access control policy review addresses access establishment and modification; and the separate Bronze encryption key hierarchy addresses encryption and decryption [<xref ref-type="bibr" rid="ref_6">6</xref>]. </p><p>Audit control obligations under 45 C.F.R. § 164.312(b) are supported collectively by the Silver promotion evidence record, the Gold derivation audit record, and the cross-layer audit trail—together enabling post-hoc reconstruction of any data access pathway from source system to consumer endpoint. Integrity control under 45 C.F.R. § 164.312(c)(1) is supported by the Silver quality contract’s validation logic and by the Bronze immutability model.</p><p>Mapping against NIST SP 800-53 Rev. 5 indicates strong alignment across the Access Control (AC), Audit and Accountability (AU), and System and Information Integrity (SI) control families [<xref ref-type="bibr" rid="ref_15">15</xref>]. AC-2 and AC-3 are addressed by the Bronze access taxonomy; AU-2, AU-3, and AU-9 by the promotion evidence record and cross-layer audit trail; SI-10 by the quality contract’s schema conformance and referential-integrity checks; and SI-7 by the Bronze immutability model. The FTC Safeguards Rule data classification requirement [<xref ref-type="bibr" rid="ref_7">7</xref>] is operationalized through the Gold transformation catalog’s column-level classification-governed transformation logic. GDPR data minimization and purpose limitation (Article 5) [<xref ref-type="bibr" rid="ref_8">8</xref>] are operationalized through the consumer-population-governed transformation specification and the Gold audit obligation’s requirement that population reuse constitute a compliance event.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.3. Implementation pathway</title>
+          
+          <p> <xref ref-type="fig" rid="fig_3">Figure 3</xref> shows the Gold-first governance retrofit pathway. Starting at Gold rather than Bronze is the counterintuitive recommendation this framework makes, grounded in change-management research rather than in platform-specific empirical evidence. Kotter’s analysis of large-scale organizational change identifies the absence of visible short-term wins as a primary reason transformation efforts fail [<xref ref-type="bibr" rid="ref_28">28</xref>]: initiatives that defer all visible results to a late implementation stage lose the stakeholder sponsorship needed to sustain them. Applied to governance retrofit, this predicts that business stakeholders who authorize governance investment respond to improvements that are visible to them; Gold datasets—the layer most directly accessed by analysts and reporting consumers—provide that visibility, while Bronze access tightening produces no visible business analytics change and risks generating compliance fatigue before governance work reaches the layers that matter most operationally.</p>
+          
+            <fig id="fig_3">
+              <label>Figure 3</label>
+              <caption>
+                <title>Gold-first governance retrofit pathway: three-stage implementation sequence with governance event checkpoints and lineage instrumentation timeline</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/10/img_tNqZGY1mMZ2j0iP7.png"/>
+            </fig>
+          
+          <p>In practice, the sequence proceeds as follows. Existing Gold datasets are inventoried; named consumer populations are identified or designated; transformations currently applied are reviewed against those populations’ authorizations; and mismatches are scheduled as prioritized remediation items. Silver quality contracts are then established for the Silver datasets feeding each well-governed Gold use case: stewards are designated, and exception stores are instrumented. Bronze access exceptions are retired through the monthly review cycle—they lose their downstream justification once Silver and Gold are disciplined, reducing organizational resistance to their revocation. Throughout all three stages, lineage instrumentation and promotion evidence records are deployed as designed pipeline outputs from the first sprint, not deferred to a later phase.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.4. Limitations</title>
+          
+          <p>Three scope boundaries apply. The framework was designed for single-tenant lakehouse configurations; multi-tenant architectures require tenant isolation mechanisms beyond what is specified in this study. The Bronze provenance preservation specification requires source systems to emit record-level source attribution at ingestion; legacy source systems without record-level metadata require ingestion-stage remediation before the Bronze specifications are fully auditable. The Gold transformation catalog references NIST SP 800-188 de-identification standards [<xref ref-type="bibr" rid="ref_25">25</xref>] as its technical basis; organizations operating under GDPR pseudonymization requirements may need to adapt the catalog accordingly.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="conclusions">
+      <title>5. Conclusions</title>
+      <p>Governance obligations have always been implicit in the Medallion Architecture—Bronze always carried access risk, Silver always carried quality assertion responsibility, and Gold always carried disclosure responsibility. What the standard description omitted was naming those obligations and specifying them as infrastructure requirements. The compliance-first framework developed in this study names them, operationalizes them per layer, and evaluates them against the four regulatory instruments most relevant to regulated enterprise data platform environments: the HIPAA Security Rule, NIST SP 800-53 Rev. 5, the FTC Safeguards Rule, and the GDPR.</p><p>The primary contribution—operationalizing governance obligations within the Medallion pattern rather than above it—produces an architecture in which Bronze access control, Silver quality assertion, and Gold disclosure decision are enforced by the platform infrastructure rather than by periodic policy review. That distinction separates an architecture that merely asserts support for compliance from one whose compliance-relevant controls are built into the platform and can be inspected; this study assesses that design through regulatory mapping rather than operational deployment. The six-mode failure taxonomy is the secondary contribution: operational diagnostic criteria derived from practitioner experience in regulated data platform environments, each with a structural cause and a structural remedy. The Gold-first implementation pathway translates the framework into a governance retrofit sequence calibrated to how organizations actually make and sustain governance investment decisions.</p><p>Three directions merit priority in future research: extension of the framework to multi-tenant lakehouse architectures, where cross-entity minimum necessary obligations require tenant isolation mechanisms not addressed in this study; the application of the governance reframing to lakehouse platforms serving artificial intelligence model training workloads, where what may be exposed to a model at each layer is the dominant governance question; and standardization of Silver quality contracts across organizations operating under common regulatory regimes, enabling interoperable data exchange without per-pair governance negotiation.</p>
+    </sec>
+  </body>
+  <back>
+    <ack>
+      <title>Acknowledgments</title>
+      
+    </ack>
+    <app-group>
+      <app>
+        <title>Appendix</title>
+        
+      </app>
+    </app-group>
+    <notes>
+      <title>Author Contributions</title>
+      
+    </notes>
+    <notes>
+      <title>Funding</title>
+      
+    </notes>
+    <notes>
+      <title>Informed Consent Statement</title>
+      
+    </notes>
+    <notes>
+      <title>Data Availability Statement</title>
+      <p>Not applicable. </p>
+    </notes>
+    <notes notes-type="COI-statement">
+      <title>Conflicts of Interest</title>
+      <p>The author declares no conflicts of interest.</p>
+    </notes>
+    <ref-list>
+      <title>References</title>
+      <ref id="ref_1">
+        <label>1.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Lakehouse: A new generation of open platforms that unify data warehousing and advanced analytics</article-title>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zaharia</surname>
+              <given-names>Matei</given-names>
+            </name>
+            <name>
+              <surname>Ghodsi</surname>
+              <given-names>Ali</given-names>
+            </name>
+            <name>
+              <surname>Xin</surname>
+              <given-names>Reynold</given-names>
+            </name>
+            <name>
+              <surname>Armbrust</surname>
+              <given-names>Michael</given-names>
+            </name>
+          </person-group>
+          <source>, https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf</source>
+          <year>2021</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_2">
+        <label>2.</label>
+        <element-citation publication-type="journal">
+          <article-title>Delta Lake: High-performance ACID table storage over cloud object stores</article-title>
+          <issue>12</issue>
+          <page-range>3411-3424</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Armbrust</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Das</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Sun</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Yavuz</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Zhu</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Murthy</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Torres</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Hovell</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Ionescu</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Luszczak</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>et al.</surname>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.14778/3415478.3415560</pub-id>
+          <source>Proc. VLDB Endow.</source>
+          <volume>13</volume>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_3">
+        <label>3.</label>
+        <element-citation publication-type="journal">
+          <article-title>On data lake architectures and metadata management</article-title>
+          <issue>1</issue>
+          <page-range>97-120</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Sawadogo</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Darmont</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1007/s10844-020-00608-7</pub-id>
+          <source>J. Intell. Inf. Syst.</source>
+          <volume>56</volume>
+          <year>2021</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_4">
+        <label>4.</label>
+        <element-citation publication-type="journal">
+          <article-title>Data Lakes: A survey of functions and systems</article-title>
+          <issue>12</issue>
+          <page-range>12571-12590</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hai</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Koutras</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Quix</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Jarke</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TKDE.2023.3270101</pub-id>
+          <source>IEEE Trans. Knowl. Data Eng.</source>
+          <volume>35</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_5">
+        <label>5.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Data wrangling: The challenging journey from the wild to the lake</article-title>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Terrizzano</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Schwarz</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Roth</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Colino</surname>
+              <given-names>J. E.</given-names>
+            </name>
+          </person-group>
+          <publisher-name>California, USA</publisher-name>
+          <source>, https://www.cidrdb.org/cidr2015/Papers/CIDR15_Paper2.pdf</source>
+          <year>2015</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_6">
+        <label>6.</label>
+        <element-citation publication-type="report">
+          <article-title>Health insurance portability and accountability act security rule</article-title>
+          <source>, undefined</source>
+          <year>2003</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_7">
+        <label>7.</label>
+        <element-citation publication-type="report">
+          <article-title>Standards for safeguarding customer information</article-title>
+          <source>, undefined</source>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_8">
+        <label>8.</label>
+        <element-citation publication-type="report">
+          <article-title>General data protection regulation</article-title>
+          <source>, undefined</source>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_9">
+        <label>9.</label>
+        <element-citation publication-type="journal">
+          <article-title>Data lake management: Challenges and opportunities</article-title>
+          <issue>12</issue>
+          <page-range>1986-1989</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Nargesian</surname>
+              <given-names>Fatemeh</given-names>
+            </name>
+            <name>
+              <surname>Zhu</surname>
+              <given-names>Erkang</given-names>
+            </name>
+            <name>
+              <surname>Miller</surname>
+              <given-names>Renee J.</given-names>
+            </name>
+            <name>
+              <surname>Pu</surname>
+              <given-names>Ken Q.</given-names>
+            </name>
+            <name>
+              <surname>Arocena</surname>
+              <given-names>Patricia C.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.14778/3352063.3352116</pub-id>
+          <source>Proc. VLDB Endow.</source>
+          <volume>12</volume>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_10">
+        <label>10.</label>
+        <element-citation publication-type="journal">
+          <article-title>Data governance activities: An analysis of the literature</article-title>
+          <issue>sup1</issue>
+          <page-range>64-75</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Alhassan</surname>
+              <given-names>Ibrahim</given-names>
+            </name>
+            <name>
+              <surname>Sammon</surname>
+              <given-names>David</given-names>
+            </name>
+            <name>
+              <surname>Daly</surname>
+              <given-names>Mary</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/12460125.2016.1187397</pub-id>
+          <source>J. Decis. Syst.</source>
+          <volume>25</volume>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_11">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <article-title>A survey on provenance: What for? What form? What from?</article-title>
+          <issue>6</issue>
+          <page-range>881-906</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Herschel</surname>
+              <given-names>Melanie</given-names>
+            </name>
+            <name>
+              <surname>Diestelkämper</surname>
+              <given-names>Ralf</given-names>
+            </name>
+            <name>
+              <surname>Ben Lahmar</surname>
+              <given-names>Houssem</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1007/s00778-017-0486-1</pub-id>
+          <source>VLDB J.</source>
+          <volume>26</volume>
+          <year>2017</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_12">
+        <label>12.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>DAMA International</surname>
+            </name>
+          </person-group>
+          <source>DAMA-DMBOK: Data Management Body of Knowledge</source>
+          <publisher-name>Technics Publications</publisher-name>
+          <year>2017</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_13">
+        <label>13.</label>
+        <element-citation publication-type="journal">
+          <article-title>Apache Spark: A unified engine for big data processing</article-title>
+          <issue>11</issue>
+          <page-range>56-65</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zaharia</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Reynold  Xin</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Wendell</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Das</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Armbrust</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Dave</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Meng</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Rosen</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Venkataraman</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Franklin</surname>
+              <given-names>Michael J.</given-names>
+            </name>
+            <name>
+              <surname>et al.</surname>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1145/2934664</pub-id>
+          <source>Commun. ACM</source>
+          <volume>59</volume>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_14">
+        <label>14.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Giebler</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Gröger</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Hoos</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Schwarz</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Mitschang</surname>
+              <given-names>B.</given-names>
+            </name>
+          </person-group>
+          <article-title>Leveraging the data lake: Current state and challenges</article-title>
+          <source>Big Data Analytics and Knowledge Discovery</source>
+          <publisher-name>Springer</publisher-name>
+          <year>2019</year>
+          <page-range>179-188</page-range>
+        </element-citation>
+      </ref>
+      <ref id="ref_15">
+        <label>15.</label>
+        <element-citation publication-type="report">
+          <article-title>Security and privacy controls for information systems and organizations</article-title>
+          <source>, https://doi.org/10.6028/NIST.SP.800-53r5</source>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_16">
+        <label>16.</label>
+        <element-citation publication-type="journal">
+          <article-title>Privacy in the age of medical big data</article-title>
+          <issue>1</issue>
+          <page-range>37-43</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Price</surname>
+              <given-names>W. Nicholson</given-names>
+            </name>
+            <name>
+              <surname>Cohen</surname>
+              <given-names>I. Glenn</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1038/s41591-018-0272-7</pub-id>
+          <source>Nat. Med.</source>
+          <volume>25</volume>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_17">
+        <label>17.</label>
+        <element-citation publication-type="journal">
+          <article-title>Beyond accuracy: What data quality means to data consumers</article-title>
+          <issue>4</issue>
+          <page-range>5-33</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wang</surname>
+              <given-names>Richard Y.</given-names>
+            </name>
+            <name>
+              <surname>Strong</surname>
+              <given-names>Diane M.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/07421222.1996.11518099</pub-id>
+          <source>J. Manag. Inf. Syst.</source>
+          <volume>12</volume>
+          <year>1996</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_18">
+        <label>18.</label>
+        <element-citation publication-type="journal">
+          <article-title>Methodologies for data quality assessment and improvement</article-title>
+          <issue>3</issue>
+          <page-range>1-52</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Batini</surname>
+              <given-names>Carlo</given-names>
+            </name>
+            <name>
+              <surname>Cappiello</surname>
+              <given-names>Cinzia</given-names>
+            </name>
+            <name>
+              <surname>Francalanci</surname>
+              <given-names>Chiara</given-names>
+            </name>
+            <name>
+              <surname>Maurino</surname>
+              <given-names>Andrea</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1145/1541880.1541883</pub-id>
+          <source>ACM Comput. Surv.</source>
+          <volume>41</volume>
+          <year>2009</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_19">
+        <label>19.</label>
+        <element-citation publication-type="journal">
+          <article-title>Automating large-scale data quality verification</article-title>
+          <issue>12</issue>
+          <page-range>1781-1794</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Schelter</surname>
+              <given-names>Sebastian</given-names>
+            </name>
+            <name>
+              <surname>Lange</surname>
+              <given-names>Dustin</given-names>
+            </name>
+            <name>
+              <surname>Schmidt</surname>
+              <given-names>Philipp</given-names>
+            </name>
+            <name>
+              <surname>Celikel</surname>
+              <given-names>Meltem</given-names>
+            </name>
+            <name>
+              <surname>Biessmann</surname>
+              <given-names>Felix</given-names>
+            </name>
+            <name>
+              <surname>Grafberger</surname>
+              <given-names>Andreas</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.14778/3229863.3229867</pub-id>
+          <source>Proc. VLDB Endow.</source>
+          <volume>11</volume>
+          <year>2018</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_20">
+        <label>20.</label>
+        <element-citation publication-type="journal">
+          <article-title>Methods and dimensions of electronic health record data quality assessment: Enabling reuse for clinical research</article-title>
+          <issue>1</issue>
+          <page-range>144-151</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Weiskopf</surname>
+              <given-names>Nicole G.</given-names>
+            </name>
+            <name>
+              <surname>Weng</surname>
+              <given-names>Chunhua</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1136/amiajnl-2011-000681</pub-id>
+          <source>J. Am. Med. Inform. Assoc.</source>
+          <volume>20</volume>
+          <year>2013</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_21">
+        <label>21.</label>
+        <element-citation publication-type="journal">
+          <article-title>Data mesh: A systematic gray literature review</article-title>
+          <issue>1</issue>
+          <page-range>11:1-11:36</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Goedegebuure</surname>
+              <given-names>Abel</given-names>
+            </name>
+            <name>
+              <surname>Kumara</surname>
+              <given-names>Indika</given-names>
+            </name>
+            <name>
+              <surname>Driessen</surname>
+              <given-names>Stefan</given-names>
+            </name>
+            <name>
+              <surname>Di Nucci</surname>
+              <given-names>Dario</given-names>
+            </name>
+            <name>
+              <surname>Monsieur</surname>
+              <given-names>Geert</given-names>
+            </name>
+            <name>
+              <surname>Heuvel</surname>
+              <given-names>Willem Jan</given-names>
+            </name>
+            <name>
+              <surname>Tamburri</surname>
+              <given-names>Damian A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1145/3687301</pub-id>
+          <source>ACM Comput. Surv.</source>
+          <volume>57</volume>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_22">
+        <label>22.</label>
+        <element-citation publication-type="journal">
+          <article-title>Data lakehouse: A survey and experimental study</article-title>
+          <page-range>102460</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Harby</surname>
+              <given-names>Ahmed A.</given-names>
+            </name>
+            <name>
+              <surname>Zulkernine</surname>
+              <given-names>Farhana H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.is.2024.102460</pub-id>
+          <source>Inf. Syst.</source>
+          <volume>127</volume>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_23">
+        <label>23.</label>
+        <element-citation publication-type="report">
+          <article-title>Artificial intelligence risk management framework (AI RMF 1.0)</article-title>
+          <source>, https://doi.org/10.6028/NIST.AI.100-1</source>
+          <year>2023</year>
+          <publisher-name>NIST AI 100-1</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_24">
+        <label>24.</label>
+        <element-citation publication-type="report">
+          <article-title>Emerging privacy-enhancing technologies: Current regulatory and policy approaches</article-title>
+          <source>, https://doi.org/10.1787/bf121be4-en</source>
+          <year>2023</year>
+          <publisher-name>OECD Publishing, Paris,</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_25">
+        <label>25.</label>
+        <element-citation publication-type="report">
+          <article-title>De-identifying government datasets: Techniques and governance</article-title>
+          <source>, https://doi.org/10.6028/NIST.SP.800-188</source>
+          <year>2023</year>
+          <publisher-name>NIST Special Publication</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_26">
+        <label>26.</label>
+        <element-citation publication-type="journal">
+          <article-title>A design science research methodology for information systems research</article-title>
+          <issue>3</issue>
+          <page-range>45-77</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Peffers</surname>
+              <given-names>Ken</given-names>
+            </name>
+            <name>
+              <surname>Tuunanen</surname>
+              <given-names>Tuure</given-names>
+            </name>
+            <name>
+              <surname>Rothenberger</surname>
+              <given-names>Marcus A.</given-names>
+            </name>
+            <name>
+              <surname>Chatterjee</surname>
+              <given-names>Samir</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.2753/MIS0742-1222240302</pub-id>
+          <source>J. Manag. Inf. Syst.</source>
+          <volume>24</volume>
+          <year>2007</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_27">
+        <label>27.</label>
+        <element-citation publication-type="report">
+          <article-title>Guide to attribute based access control (ABAC): Definition and considerations</article-title>
+          <source>, https://doi.org/10.6028/NIST.SP.800-162</source>
+          <year>2014</year>
+          <publisher-name>National Institute of Standards and Technology</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_28">
+        <label>28.</label>
+        <element-citation publication-type="journal">
+          <article-title>Leading change: Why transformation efforts fail</article-title>
+          <issue>2</issue>
+          <page-range>59-67</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Kotter</surname>
+              <given-names>John P.</given-names>
+            </name>
+          </person-group>
+          <source>Harv. Bus. Rev.</source>
+          <volume>73</volume>
+          <year>1995</year>
+        </element-citation>
+      </ref>
+    </ref-list>
+  </back>
+</article>
