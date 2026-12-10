@@ -1,0 +1,723 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN" "JATS-journalpublishing1-3.dtd">
+<article xml:lang="en" dtd-version="1.3" article-type="research-article" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+  <front>
+    <journal-meta>
+      <journal-id journal-id-type="publisher-id">IDA</journal-id>
+      <journal-id journal-id-type="doi">10.56578</journal-id>
+      <journal-title-group>
+        <journal-title>Information Dynamics and Applications</journal-title>
+        <abbrev-journal-title abbrev-type="issn">Inf. Dyn. Appl.</abbrev-journal-title>
+        <abbrev-journal-title abbrev-type="publisher">IDA</abbrev-journal-title>
+      </journal-title-group>
+      <issn publication-format="electronic">2958-1494</issn>
+      <issn publication-format="print">2958-1486</issn>
+      <publisher>
+        <publisher-name>Acadlore</publisher-name>
+      </publisher>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="publisher-id">AR-KLP80CuGQhZwrnFwzdRjFYSlO3dzEe8J</article-id>
+      <article-id pub-id-type="doi">10.56578/ida050202</article-id>
+      <article-categories>
+        <subj-group>
+          <subject>Articles</subject>
+        </subj-group>
+      </article-categories>
+      <title-group>
+        <article-title>Development of Unified DOCSIS Chipset: Streamlining Multi-Vendor Deployment and Performance</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author" rid="aff_1">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0009-0003-1797-2412</contrib-id>
+          <name>
+            <surname>Talluri</surname>
+            <given-names>Harsha Vardhani</given-names>
+          </name>
+          <email>hvtalluri@gmail.com</email>
+        </contrib>
+        <aff id="aff_1">Independent Researcher, 80134 Parker, United States</aff>
+      </contrib-group>
+      <pub-date publication-format="electronic" date-type="pub">
+        <day>27</day>
+        <month>06</month>
+        <year>2026</year>
+      </pub-date>
+      <volume>5</volume>
+      <issue>2</issue>
+      <fpage>84</fpage>
+      <lpage>93</lpage>
+      <page-range>84-93</page-range>
+      <history>
+        <date date-type="received">
+          <day>06</day>
+          <month>05</month>
+          <year>2026</year>
+        </date>
+        <date date-type="accepted">
+          <day>21</day>
+          <month>06</month>
+          <year>2026</year>
+        </date>
+      </history>
+      <permissions>
+        <copyright-statement>©2026 by the author(s)</copyright-statement>
+        <copyright-year>2026</copyright-year>
+        <license license-type="open-access" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+          <license-p> Published by Acadlore Publishing Services Limited, Hong Kong. This article is available for free download and can be reused and cited, provided that the original published version is credited, under the CC BY 4.0 license.</license-p>
+        </license>
+      </permissions>
+      <abstract><p>As multi-vendor Data Over Cable Service Interface Specification (DOCSIS)-based implementations have rapidly progressed from piloting to rollout in national broadband networks, differences in modulation, channelization, and error correction at the chipset level have elevated the importance of architectural standardization. This article examined both the technical and operational case for a behaviorally uniform DOCSIS chipset platform. Drawing on qualitative engineering analysis grounded in published DOCSIS specifications, cable plant operational practices, and established deployment frameworks, the article investigated chipset platforming strategies in multi-vendor and phased deployment environments, as well as centralized network monitoring architectures. Behaviorally consistent chipset platforms reduce cross-vendor interoperability failures, lower the engineering training burden, and improve predictability of network operations at scale, thereby reducing mean time to resolution (MTTR) through a standardized diagnostics and monitoring interface. The convergence of core DOCSIS functions onto a single chipset reduces configuration error rates, simplifies maintenance processes, and increases throughput stability. These benefits are complemented by the industry’s ongoing migration toward DOCSIS 4.0 and high-split spectrum architectures, which transform a forward-compatible chipset platform into the most operationally and economically rational path for operators seeking to accelerate nationally-scaled deployments while preserving service quality.</p></abstract>
+      <kwd-group>
+        <kwd>Unified chipset</kwd>
+        <kwd>Multi-vendor</kwd>
+        <kwd>Broadband</kwd>
+        <kwd>Network operations</kwd>
+        <kwd>High-split</kwd>
+        <kwd>Data Over Cable Service Interface Specifications 4.0</kwd>
+      </kwd-group>
+      <counts>
+        <count count-type="contributors" count="1"/>
+        <fig-count count="2"/>
+        <table-count count="3"/>
+        <ref-count count="21"/>
+      </counts>
+    </article-meta>
+  </front>
+  <body>
+    <sec sec-type="intro">
+      <title>1. Introduction</title>
+      <p>Cable network operators, particularly those with large national networks, face increasing complexity in network operations and rising demands for upstream and downstream bandwidth owing to the extension of broadband cable data networks. Large and nationwide Data Over Cable Service Interface Specifications (DOCSIS) cable networks generally consist of equipment from multiple vendors, each implementing upstream bonding, downstream bonding, modulation, and forward error correction (FEC) capabilities according to their own interpretation or implementation of the DOCSIS specifications. The specification provides a common technical foundation; however, due to differences at the chipset level, device-level diagnostic output and performance under non-optimal signal conditions could vary significantly across vendors [<xref ref-type="bibr" rid="ref_1">1</xref>].</p><p>This variability imposes a real operational cost. Field engineers should maintain proficiency across multiple vendor platforms; network management systems should reconcile multiple telemetry formats and troubleshooting logic should account for chipset-level behavioral differences. For operators targeting a national footprint, these inefficiencies aggregate to measurable impacts on deployment velocity, mean time to resolution (MTTR), and network consistency [<xref ref-type="bibr" rid="ref_2">2</xref>]. In response, the cable industry has increasingly converged toward procuring devices built on chipsets that integrate modulation and demodulation, channel bonding, error correction, and signal processing within a single hardware platform, referred to as unified DOCSIS chipset. It is important to note that CableLabs has not standardized a single mandated chipset; rather, the trend reflects procurement-driven convergence in which operators specify chipset behavioral requirements that effectively drive vendor selection toward a small number of compatible implementations. Because vendors select chipsets and operators select devices, the practical mechanism for achieving chipset uniformity across a deployment is the specification of behavioral and diagnostic requirements at the device procurement level. When devices across the population share a common chipset implementation, they exhibit consistent behavior that reduces vendor-specific idiosyncrasies and provides a more predictable operational model. They also provide an upgrade path for next-generation DOCSIS functionality [<xref ref-type="bibr" rid="ref_3">3</xref>].</p><p>The strategic significance of this convergence is amplified by the economic realities of the DOCSIS 4.0 specification and the migration to high-split upstream topologies. A deployment built on a behaviorally uniform chipset platform could absorb transitions of protocol generation through coordinated firmware and configuration changes rather than disruptive hardware replacement campaigns, hence substantially reducing capital expenditure and service disruption [<xref ref-type="bibr" rid="ref_4">4</xref>].</p><p>This article examined the design considerations, multi-vendor deployment challenges, implementation methodology, and operational impact of unified DOCSIS chipset development, drawing on the cable network engineering literature and established deployment practice. Section 2 outlines the technical architecture of unified chipsets. Section 3 covers the challenges of multi-vendor environments and mitigation strategies. Section 4 discusses the implementation framework. Section 5 addresses operational and customer impacts. Sections 6 and 7 present strategic lessons and conclusions, respectively.</p>
+    </sec>
+    <sec sec-type="">
+      <title>2. Technical foundations of unified data over cable service interface specifications chipsets</title>
+      <p>The technical foundations presented in this section and the comparative analysis summarized in <xref ref-type="table" rid="table_1">Table 1</xref> draw on the primary DOCSIS specification documents published by CableLabs, including the DOCSIS 3.1 physical layer specification, the DOCSIS 3.1 Media Access Control (MAC) and upper-layer protocols interface specification, and the DOCSIS 4.0 physical layer specification [<xref ref-type="bibr" rid="ref_1">1</xref>], [<xref ref-type="bibr" rid="ref_4">4</xref>], [<xref ref-type="bibr" rid="ref_5">5</xref>]. These were supplemented by peer-reviewed engineering literature addressing DOCSIS 3.1 deployment and Orthogonal Frequency Division Multiplexing/Orthogonal Frequency Division Multiple Access (OFDM/OFDMA) implementation [<xref ref-type="bibr" rid="ref_2">2</xref>], [<xref ref-type="bibr" rid="ref_3">3</xref>], [<xref ref-type="bibr" rid="ref_6">6</xref>], and by peer-reviewed studies on Low-Density Parity Check (LDPC) decoder architecture and error-correction performance [<xref ref-type="bibr" rid="ref_7">7</xref>], [<xref ref-type="bibr" rid="ref_8">8</xref>]. Specification documents and technical reports were selected based on their direct relevance to chipset-level modulation, channel bonding, error correction, and diagnostic interface requirements across DOCSIS generations. Sources addressing adjacent topics, such as physical plant design or subscriber-facing service tiers, were excluded from the comparative scope. The evaluation criteria applied in <xref ref-type="table" rid="table_1">Table 1</xref>, including modulation order, spectrum allocation, error correction scheme, channel bonding architecture, and degree of functional integration, correspond to the chipset-relevant parameters that each specification generation defined explicitly, to allow a like-for-like comparison across DOCSIS 3.0, 3.1, and 4.0.</p>
+      
+        <table-wrap id="table_1">
+          <label>Table 1</label>
+          <caption>
+            <title>Comparison of DOCSIS generation: Chipset integration requirements</title>
+          </caption>
+          <table><tr><th >Parameter</th><th >DOCSIS 3.0</th><th >DOCSIS 3.1</th><th >DOCSIS 4.0</th></tr><tr><td >Downstream modulation (max)</td><td >256 QAM</td><td >4,096 QAM</td><td >4,096 QAM</td></tr><tr><td >Upstream modulation (max)</td><td >64 QAM</td><td >4,096 QAM (OFDMA)</td><td >4,096 QAM (FDX/ESD)<mml:math id="m2gmaz0vyq">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mrow>
+      <mml:mo>‡</mml:mo>
+    </mml:mrow>
+  </mml:msup>
+</mml:math></td></tr><tr><td >Downstream spectrum (max)</td><td >860 MHz</td><td >1.2 GHz</td><td >1.8 GHz (ESD ceiling)<mml:math id="m5n23jkizq">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mrow>
+      <mml:mo>∗</mml:mo>
+    </mml:mrow>
+  </mml:msup>
+</mml:math></td></tr><tr><td >Upstream spectrum (max)</td><td >42 MHz (low split)</td><td >204 MHz (high split)</td><td >684 MHz (FDX/ESD)</td></tr><tr><td >Max downstream throughput</td><td >1 Gbps</td><td >5 Gbps</td><td >10 Gbps</td></tr><tr><td >Max upstream throughput</td><td >200 Mbps</td><td >1--2 Gbps</td><td >6 Gbps</td></tr><tr><td >Error correction scheme</td><td >Reed--Solomon</td><td >LDPC</td><td >LDPC (enhanced)</td></tr><tr><td >Channel bonding</td><td >SC-QAM only</td><td >OFDM + SC-QAM</td><td >OFDM + FDX/ESD</td></tr><tr><td >Unified chipset feasibility</td><td >Partial<mml:math id="mkabggjp92">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mrow>
+      <mml:mo>†</mml:mo>
+    </mml:mrow>
+  </mml:msup>
+</mml:math></td><td >Full<mml:math id="mcb2dfgiwa">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mrow>
+      <mml:mo>†</mml:mo>
+    </mml:mrow>
+  </mml:msup>
+</mml:math></td><td >Full (forward-compatible)<mml:math id="m42gt9l16v">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mrow>
+      <mml:mo>†</mml:mo>
+    </mml:mrow>
+  </mml:msup>
+</mml:math></td></tr></table>
+        </table-wrap>
+      
+      <p>As shown in <xref ref-type="fig" rid="fig_1">Figure 1</xref>, the value of a unified DOCSIS chipset derives from its integration of functions that are otherwise distributed across discrete hardware components in a conventional multi-chipset data path: Quadrature Amplitude Modulation (QAM), Orthogonal Frequency Division Multiplexing (OFDM), and Orthogonal Frequency Division Multiple Access (OFDMA) modulation and demodulation, upstream and downstream channel management, turbo-code and Low-Density Parity-Check (LDPC) FEC, and physical-layer signal processing [<xref ref-type="bibr" rid="ref_5">5</xref>]. All these functions implemented on a single silicon substrate using a common firmware stack free the chipset from the inter-component interface variations that are a persistent source of behavioral inconsistency in multi-chipset design.</p>
+      
+        <fig id="fig_1">
+          <label>Figure 1</label>
+          <caption>
+            <title>Unified DOCSIS chipset architecture</title>
+          </caption>
+          <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/7/img_3Le7SHgkjCliMFyk.jpeg"/>
+        </fig>
+      
+      <p>From a modulation standpoint, chipsets targeting the current DOCSIS generation should be able to support the full mandatory range of modulation orders from Quadrature Phase Shift Keying (QPSK) through 4096-QAM in the downstream, as specified in DOCSIS 3.1 and carried forward in DOCSIS 4.0 [<xref ref-type="bibr" rid="ref_1">1</xref>]. Adaptive modulation order selection based on channel signal-to-noise ratio (SNR) conditions is governed entirely within the unified firmware, to ensure identical decision thresholds and hysteresis behavior across all devices. This removes a primary source of performance variability across heterogeneous chipset populations and permits plant-wide optimization against a single and detail-characterized adaptive modulation model.</p><p>The chipset consolidates QAM/OFDM-OFDMA modulation and demodulation, upstream/downstream channel bonding and burst profile management, LDPC/turbo FEC error correction, and the Simple Network Management Protocol (SNMP)/Operations Support System Interface (OSSI) diagnostic interface onto a single silicon substrate and common firmware stack. Downstream and upstream radio frequency (RF) signaling is exchanged with the cable modem termination system (CMTS) and Remote PHY Devices (RPDs), where PHY refers to the physical layer, while standardized telemetry is passed to the network management system, thus producing behaviorally consistent operation across the multi-vendor Customer Premises Equipment (CPE) population regardless of the device manufacturer.</p><p>Dynamic channel bonding, as defined in DOCSIS 3.1, permits OFDM downstream channels to bond up to 192 MHz of contiguous spectrum, while OFDMA upstream channels support flexible bonding across available upstream bandwidth [<xref ref-type="bibr" rid="ref_6">6</xref>]. A unified chipset manages all bonding state machines, the balancing of channel utilization, and burst profile assignments within a single control plane, to eliminate the inter-component coordination latency and failure modes present in distributed bonding architectures.</p><p>Error correction is a third area of direct operational consequence. The LDPC error correction codes employed in DOCSIS 3.1 and later are computationally intensive, and different chipset implementations of the LDPC decoder could produce significantly different uncorrectable error rates under identical plant conditions [<xref ref-type="bibr" rid="ref_7">7</xref>], [<xref ref-type="bibr" rid="ref_8">8</xref>], [<xref ref-type="bibr" rid="ref_10">10</xref>]. A single chipset implementation presents a deterministic error correction baseline, allowing Network Operations Centers (NOCs) to establish reliable performance thresholds and anomaly detection criteria calibrated to a known decoder architecture.</p><p>Unified chipsets also standardize performance monitoring and diagnostic interfaces. The DOCSIS 3.1 and 3.0 specifications define a comprehensive operational dataset, including receive power levels, SNR, pre- and post-FEC error counts, and channel utilization, exposed through SNMP and the DOCSIS OSSI [<xref ref-type="bibr" rid="ref_1">1</xref>]. Since the telemetry produced by a uniform chipset population is consistent in format, granularity, and updated frequency across all deployed instances, network management systems could consume this data without vendor-specific normalization layers.</p><p>This chipset-level standardization is complementary to, rather than a substitute for, broader access-network architectural evolution. The industry’s Distributed Access Architecture relocates PHY-layer functions from the centralized headend to remote nodes positioned closer to the network edge, an approach codified in CableLabs’ Distributed Converged Cable Access Platform (CCAP) Architecture specifications, further detailed in vendor implementation guidance for Remote PHY deployments, and analyzed in peer-reviewed comparative performance studies of Remote-PHY and Remote-MACPHY architectures [<xref ref-type="bibr" rid="ref_11">11</xref>], [<xref ref-type="bibr" rid="ref_12">12</xref>], [<xref ref-type="bibr" rid="ref_13">13</xref>]. A unified chipset operating within a Remote PHY device inherits the same behavioral-consistency benefits described above, extending predictable modulation, bonding, and diagnostic behavior into the distributed portion of the access network.</p><p>The engineering value proposition of a unified chipset could simply be reduced to a single word: predictability. Predictable modulation behavior, predictable error correction performance, predictable diagnostic output, and predictable upgrade behavior collectively minimize operational risk and cognitive burden for engineering teams responsible for network health at scale.</p>
+    </sec>
+    <sec sec-type="">
+      <title>3. Considerations of multi-vendor deployment</title>
+      <p>Nationwide DOCSIS networks are heterogeneous ecosystems incorporating CMTSs, RPDs, and CPE from multiple vendors across multiple product generations. The introduction of a chipset-level behavioral standard into such an environment does not immediately eliminate vendor diversity as it introduces a common behavioral substrate within a continuing multi-vendor landscape. CMTSs, RPDs, amplifiers, and legacy CPE not yet replaced would retain their vendor-specific characteristics. The unified chipset addresses the CPE chipset-level behavioral surface; it does not resolve the full dimensional complexity of a heterogeneous access network. Understanding this scope boundary is essential for realistic planning.</p><p>Within that scope, however, the operational impact of behavioral unification is substantial. The most costly interoperability challenges in multi-vendor DOCSIS networks are generally understood to arise less from protocol non-compliance, since CableLabs’ certification process is designed to provide reasonable assurance at the specification boundary [<xref ref-type="bibr" rid="ref_1">1</xref>], and more from implementation-level behaviors that the specification permits but does not constrain: timing of upstream ranging response, burst profile selection aggressiveness, and partial service state handling are canonical examples, each representing a dimension of the behavioral space in which vendor chipset designers exercise implementation discretion [<xref ref-type="bibr" rid="ref_2">2</xref>]. When devices across the CPE population share a common chipset, this behavioral space collapses to a single implementation, and operators could maintain a single set of operational policies, configuration templates, and troubleshooting decision trees applicable to any device in the population.</p><p>Laboratory interoperability testing in multi-vendor environments is designed to expose the behavioral dimensions that remain heterogeneous after chipset unification, specifically the interactions between unified chipset CPE and legacy CMTS and RPD infrastructure. Upstream ranging under impaired plant conditions, OFDM/OFDMA channel initialization sequences, and partial service recovery behaviors are the highest-priority test scenarios, as these are the conditions under which implementation-level divergence between CPE and infrastructure equipment is most likely to produce service-affecting interactions [<xref ref-type="bibr" rid="ref_1">1</xref>]. Documented validation results from this testing, including peer-reviewed comparative performance analyses of modular cable access architectures, provide the baseline against which field deployment anomalies are assessed [<xref ref-type="bibr" rid="ref_10">10</xref>].</p><p>The training efficiency implied by chipset unification is among the most practically significant operational benefits in multi-vendor environments. Maintaining proficiency across multiple vendor chipsets requires not only initial training investment but continuous refresher training as firmware versions evolve [<xref ref-type="bibr" rid="ref_2">2</xref>], [<xref ref-type="bibr" rid="ref_14">14</xref>]. A uniform chipset concentrates this investment on a single behavioral model, applicable across the entire CPE population regardless of device vendors. The engineering expertise developed against this model would be expected to transfer directly to any devices incorporating the chipset, enabling faster diagnosis and reduced MTTR for service-affecting events.</p><p>Firmware lifecycle management benefits from unification in ways that compound over time. In heterogeneous environments, compatibility verification before each firmware update should cover interactions among the updated firmware and all chipset variants in the deployed population, all CMTS generations, and all RPD implementations [<xref ref-type="bibr" rid="ref_11">11</xref>], [<xref ref-type="bibr" rid="ref_15">15</xref>]. This burden of verification grows with the diversity of chipsets and constrains the frequency of safe firmware updates. A unified chipset reduces the compatibility verification matrix to a single behavioral model, to allow more frequent and comprehensive updates with reduced operational risk. <xref ref-type="table" rid="table_2">Table 2</xref> summarizes these operational contrasts across the key dimensions discussed above—troubleshooting workflow, training efficiency, firmware management, telemetry normalization, anomaly detection accuracy, configuration error rate, and maintenance window risk—alongside the corresponding directional impact of chipset unification on each.</p><p>The landscape of chipset vendors itself illustrates this convergence in practice. Recent DOCSIS 4.0 silicon releases from Broadcom have integrated support for both Full Duplex DOCSIS (FDX) and Extended Spectrum DOCSIS (ESD) variants of the specification within a single chipset family, explicitly marketed as unified silicon, while a competing chipset from MaxLinear targets the ESD variant alone [<xref ref-type="bibr" rid="ref_4">4</xref>]. This vendor-level bifurcation carries downstream commercial implications for operators: access to some chipset families has reportedly been governed by joint development agreements limited to a subset of large operators, a constraint that may shape which behavioral standardization strategies are practically available to a given deployment.</p>
+      
+        <table-wrap id="table_2">
+          <label>Table 2</label>
+          <caption>
+            <title>Matrix of operational impact: Unified vs. heterogeneous chipset environments</title>
+          </caption>
+          <table><tr><th >Operational Dimension</th><th >Heterogeneous Chipset Environment</th><th >Unified Chipset Environment</th><th >Impact Direction</th></tr><tr><td >Troubleshooting workflow</td><td >Vendor-specific diagnostic procedures required</td><td >Single diagnostic framework across all devices</td><td ><mml:math id="m539skwx55">
+  <mml:mo>↓</mml:mo>
+</mml:math> MTTR</td></tr><tr><td >Training of engineers</td><td >Multiple vendor curricula; platform-specific syntax</td><td >Single chipset behavioral model</td><td ><mml:math id="mchy0deceo">
+  <mml:mo>↓</mml:mo>
+</mml:math> Training cost</td></tr><tr><td >Firmware management</td><td >Multiple vendor release cycles; per-platform regression testing</td><td >Single vendor coordination; one regression baseline</td><td ><mml:math id="m6jdwxoql6">
+  <mml:mo>↓</mml:mo>
+</mml:math> Operational overhead</td></tr><tr><td >Telemetry normalization</td><td >Vendor-specific format reconciliation in NMS</td><td >Consistent format, granularity, and update cadence</td><td ><mml:math id="m99s0c3nen">
+  <mml:mo>↓</mml:mo>
+</mml:math> NMS complexity</td></tr><tr><td >Anomaly detection accuracy</td><td >Chipset-specific noise confounds detection thresholds</td><td >Uniform behavioral baseline improves signal-to-noise</td><td ><mml:math id="m1afa51rpd">
+  <mml:mo>↑</mml:mo>
+</mml:math> Detection precision</td></tr><tr><td >Configuration error rate</td><td >Higher; vendor-specific template variations</td><td >Lower; single standardized template set</td><td ><mml:math id="mf03vimtt2">
+  <mml:mo>↓</mml:mo>
+</mml:math> Error frequency</td></tr><tr><td >Maintenance window risk</td><td >Elevated; per-platform change procedures</td><td >Reduced; uniform change management process</td><td ><mml:math id="mh44nu1fxo">
+  <mml:mo>↓</mml:mo>
+</mml:math> Disruption risk</td></tr><tr><td >AI/ML model performance</td><td >Degraded by heterogeneous behavioral signatures</td><td >Improved by uniform and high-fidelity telemetry input</td><td ><mml:math id="mjtswie4md">
+  <mml:mo>↑</mml:mo>
+</mml:math> Model accuracy</td></tr></table>
+        </table-wrap>
+      
+    </sec>
+    <sec sec-type="">
+      <title>4. Strategies for implementation</title>
+      <p>Nationwide deployment of a unified DOCSIS chipset platform requires a phased and structured implementation methodology that captures the efficiency gains of standardization, while managing the inherent risks of large-scale infrastructural change. The following framework reflects the best practices of cable network deployment at enterprise scale.</p>
+      
+        <sec>
+          
+            <title>4.1. Laboratory validation</title>
+          
+          <p>Implementation begins with a thorough laboratory validation phase conducted in an environment that replicates the target network’s CMTS, RPD, and CPE configuration. The objectives of validation include confirming chipset compliance with DOCSIS 3.1 and 4.0 certification requirements, characterizing performance across the full range of supported modulation orders and channel bonding configurations, and verifying the accuracy and completeness of diagnostic telemetry output [<xref ref-type="bibr" rid="ref_1">1</xref>]. Edge-case behaviors—conditions of partial service, scenarios of plant impairment, and high-utilization stress tests—require particular attention, as these operating modes may not be adequately exercised by standard certification test suites.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.2. Phased field deployment</title>
+          
+          <p>Following laboratory validation, a controlled field trial in selected geographies provides operational validation under actual plant conditions. A phased approach limits the exposure of any unforeseen chipset behaviors identified in the field and generates a body of operational experience that informs configuration templates and troubleshooting documentation used in subsequent deployment phases [<xref ref-type="bibr" rid="ref_2">2</xref>]. Key metrics such as provisioning success rates, upstream ranging performance, error correction statistics, and customer-reported service quality indicators serve as quantitative signals of readiness for broader deployment.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.3. Centralized monitoring infrastructure</title>
+          
+          <p>Unified chipsets deliver maximum value when the underlying network management infrastructure can efficiently consume, normalize, and analyze the standardized telemetry stream at scale. This activity corresponds to Phase 5 (Full Deployment and Optimization) of the implementation framework summarized in <xref ref-type="table" rid="table_3">Table 3</xref>. Operators should configure network management systems to leverage the unified chipset’s consistent diagnostic output and establish anomaly detection thresholds calibrated to its known performance characteristics [<xref ref-type="bibr" rid="ref_16">16</xref>], [<xref ref-type="bibr" rid="ref_17">17</xref>]. The behavioral homogeneity of a unified chipset population enables the detection of plant degradation before it produces customer-impacting service events, as the absence of chipset-specific behavioral noise improves the effective SNR of the monitoring function. This aligns closely with the cable industry’s Proactive Network Maintenance (PNM) framework, which defines standardized key-performance-indicator collection from cable modems and CMTS platforms specifically to support this kind of centralized analysis [<xref ref-type="bibr" rid="ref_18">18</xref>]. Recent academic works have reinforced the practical value of this approach: machine-learning models trained on PNM telemetry have been shown to reliably distinguish network-side faults from subscriber-premise issues and to localize the specific device responsible for upstream noise incidents, thus outperforming manually configured threshold-based tools in both respects [<xref ref-type="bibr" rid="ref_19">19</xref>].</p>
+          
+            <table-wrap id="table_3">
+              <label>Table 3</label>
+              <caption>
+                <title>Framework of phased implementation: Stages, objectives, and key activities</title>
+              </caption>
+              <table><tr><th >Phase</th><th >Stage</th><th >Primary Objectives</th><th >Key Activities</th></tr><tr><td >1</td><td >Laboratory Validation</td><td >Confirm specification compliance; characterize baseline performance</td><td >DOCSIS 3.1/4.0 certification testing; edge-case stress testing; telemetry output verification</td></tr><tr><td >2</td><td >Phased Field Deployment</td><td >Operational validation under real-plant conditions</td><td >Select geography rollout; upstream ranging validation; and NOC monitoring calibration</td></tr><tr><td >3</td><td >Training and Enablement</td><td >Build field and NOC proficiency in unified chipset model</td><td >Chipset-specific training delivery; troubleshooting decision-tree validation</td></tr><tr><td >4</td><td >Phased National Rollout</td><td >Scale deployment while managing legacy coexistence</td><td >Region-by-region rollout; backward-compatibility matrix enforcement; mixed-population upstream monitoring</td></tr><tr><td >5</td><td >Full Deployment and Optimization</td><td >Optimize plant settings for unified chipset population and activate AI/ML monitoring</td><td >Optimization of plant-wide modulation order; predictive maintenance model training</td></tr></table>
+            </table-wrap>
+          
+          <p>As shown in <xref ref-type="fig" rid="fig_2">Figure 2</xref>, the five-stage sequence begins with laboratory validation against the target network’s CMTS/RPD/CPE configuration, proceeds through a controlled field trial in selected geographies, runs field and NOC training concurrently with early rollout phases, scales through phased national deployment with legacy coexistence management, and finally concludes with plant-wide optimization once the unified chipset population reaches its full scale. Each stage generates the operational evidence and documentation required to de-risk progression to the next stage. <xref ref-type="table" rid="table_3">Table 3</xref> details the objectives and key activities corresponding to each stage.</p>
+          
+            <fig id="fig_2">
+              <label>Figure 2</label>
+              <caption>
+                <title>Framework of the phased deployment of unified DOCSIS chipset</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/7/img_x0f9_Rvlpzy8Xbai.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.4. Training and enablement of field engineers</title>
+          
+          <p>Concurrent with the field deployment phase, a structured training program equips both field and NOC engineers with chipset-specific proficiency covering provisioning procedures, interpretation of diagnostic commands, and troubleshooting decision trees [<xref ref-type="bibr" rid="ref_2">2</xref>]. The upfront training investment recovers through reduced MTTR and lowered escalation rates. All training materials are validated against results from laboratory and field trials to ensure they reflect the operational realities of the deployment rather than laboratory conditions.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.5. Integration of legacy device and backward compatibility</title>
+          
+          <p>Since nationwide deployments will always include legacy devices not scheduled for immediate replacement, deployment planning addresses coexistence scenarios. This work corresponds to Phase 4 (Phased National Rollout) of the implementation framework summarized in <xref ref-type="table" rid="table_3">Table 3</xref>, in which legacy coexistence management proceeds alongside regional rollout. This includes configuring the CMTS upstream channel profile to accommodate both chipset generations and monitoring mixed-population upstream channels for chipset-specific impairments [<xref ref-type="bibr" rid="ref_1">1</xref>]. A backward compatibility matrix, maintained in coordination with the chipset vendor, provides the operational reference required to manage this transitional period effectively.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>5. Operational and customer impact</title>
+      <p>The operational impact of deploying unified chipsets manifests across multiple dimensions of network engineering practice. The most immediate effect is the troubleshooting workflow. In heterogeneous chipset environments, engineers initiating diagnosis of a service-affecting event should first identify the chipset in the affected device and apply the appropriate diagnostic procedure for that platform. In a unified chipset environment, engineers proceed directly to symptom-level analysis using a single and well-characterized diagnostic framework. This reduction in troubleshooting overhead becomes significant at scale, since the aggregate efficiency gain across many concurrent NOC investigations produces measurable improvement in throughput [<xref ref-type="bibr" rid="ref_2">2</xref>].</p><p>Operations of preventive maintenance benefit similarly. Periodic tasks such as upstream channel profile updates, modulation order adjustments, and FEC threshold reviews could be performed using uniform procedures applicable across all devices rather than vendor-specific maintenance routines. This would be expected to reduce the probability of misconfiguration during maintenance windows and simplify the process of change management.</p><p>From a service quality perspective, the behavioral consistency of a unified chipset population improves throughput stability and reduces error rates. Where heterogeneous chipset populations would respond to identical plant conditions with varying adaptive modulation thresholds, differing levels of FEC aggressiveness, and inconsistent upstream ranging behavior, a unified population responds in a well-defined and consistent manner that enables precise plant optimization [<xref ref-type="bibr" rid="ref_3">3</xref>]. Operators using unified chipsets would be expected to see fewer service events attributable to chipset-specific behaviors, with corresponding benefits to customer satisfaction indicators, though this expectation follows from the behavioral-consistency mechanism described above rather than from reported operator data.</p><p>The impact of unified chipset deployment on customer experience is ultimately a function of the improved service quality enabled by operational standardization. Faster troubleshooting would be expected to reduce the duration of service-affecting events. More accurate plant optimization would be expected to improve average throughput. Reduced complexity of firmware management would be expected to decrease the frequency of maintenance-window-induced outages. Although individually incremental, these improvements would be expected to accumulate into a materially favorable broadband experience, an increasingly important competitive differentiator as operators face growing pressure from fiber and fixed wireless access alternatives.</p><p>The long-term strategic value is also mirrored in reduced capital and operational expenditure trajectories. Training costs are concentrated on a single platform; test and validation infrastructure are rationalized, while the operational procedures are simplified. At the scale of a nationwide deployment encompassing millions of customer premises devices, these efficiency gains represent significant savings that could be reinvested in network capacity and service quality.</p>
+    </sec>
+    <sec sec-type="">
+      <title>6. Strategic implications</title>
+      <p>The rollout of unified DOCSIS chipsets at scale carries lessons whose ramifications extend well beyond the immediate technical context. The most fundamental is that the locus of standardization determines the nature of the benefit. Standardizing at the hardware substrate level rather than at the protocol or management layer alone would be expected to yield operational efficiencies that are qualitatively different from, and potentially more durable than, those achievable through software-layer normalization alone—an inference drawn from the architectural distinction between specification-level conformance and implementation-level behavior discussed throughout this article, rather than from a direct empirical comparison of the two standardization approaches. Protocol conformance testing ensures interoperability at the specification boundary whereas chipset unification ensures behavioral consistency at the implementation level. Both are necessary but only the latter addresses the root cause of implementation-level operational variability rather than its surface manifestations.</p><p>This analysis differed from prior DOCSIS deployment and interoperability literature in its unit of analysis. Existing studies of DOCSIS 3.1 deployment have generally addressed protocol-level specification capability and physical-layer performance including bonding architecture, potential of gigabit-scale throughput, and OFDM/OFDMA channel design [<xref ref-type="bibr" rid="ref_2">2</xref>], [<xref ref-type="bibr" rid="ref_3">3</xref>], [<xref ref-type="bibr" rid="ref_6">6</xref>], [<xref ref-type="bibr" rid="ref_20">20</xref>]. They have documented interoperability outcomes at the level of certification compliance between individual CMTS and CPE implementations [<xref ref-type="bibr" rid="ref_1">1</xref>]. These contributions established achievable specification conformance across vendors though did not examine the behavioral variability that persisted within conformant implementations. The present analysis instead treated chipset-level behavioral consistency itself as the operational variable of interest. It examined the implementation-discretion areas that the specification permits but does not constrain, ranging from response timing, burst profile aggressiveness, and FEC decoder behavior; these were propagated into training burden, risk of firmware lifecycle, and monitoring accuracy at fleet scale. This shifted the locus of analysis from protocol compliance to procurement-level behavioral standardization, a dimension that earlier deployment and interoperability studies have not directly addressed.</p><p>A second lesson concerns the organizational requirements of chipset standardization. The transition to a unified chipset platform is not solely a technical procurement decision but a coordinated action across engineering, operations, procurement, and vendor management functions. Operators who treat this transition as purely technical, without corresponding investment in operational alignment and change management, frequently encounter resistance from teams whose workflows and expertise are adapted to the heterogeneous environment being replaced [<xref ref-type="bibr" rid="ref_2">2</xref>]. Successful deployments are characterized by early and sustained engagement of NOC and field engineering stakeholders in the validation and training process; they ensure that operational procedures reflect the practical realities of field deployment rather than laboratory conditions. The organizational dimension of chipset standardization is not a secondary concern but a prerequisite for realizing the technical benefits the platform delivers.</p><p>A third lesson is that the value of chipset standardization is not static; it compounds with each transition of subsequent technologies. Every protocol generation upgrade, every firmware-mediated capability extension, and every Artificial Intelligence/Machine Learning (AI/ML) system trained on the network’s telemetry stream returns greater value from a standardized chipset base than from a heterogeneous one. The ongoing migration to high-split upstream architectures illustrates this dynamic directly, since it introduces upstream engineering demands distinct from those of the DOCSIS 3.1 baseline and therefore rewards a chipset platform already configured for coordinated, firmware-mediated transitions [<xref ref-type="bibr" rid="ref_21">21</xref>]. Operators who invest in chipset standardization early could accumulate compounding operational and strategic advantages that increase over time, relative to operators who defer the transition.</p>
+    </sec>
+    <sec sec-type="conclusions">
+      <title>7. Conclusions</title>
+      <p>Looking ahead, the unified chipset architecture provides the technical foundation required for the next generation of DOCSIS capability. The DOCSIS 4.0 specification extends downstream spectrum to 1.8 GHz under the ESD architecture and introduces FDX upstream architectures, both of which impose new requirements on chipset signal processing and channel management capabilities. This transition is driven jointly by the need for additional spectrum, improved bits-per-hertz efficiency, and a credible path to symmetrical multi-gigabit service. A unified chipset platform designed with adequate processing headroom and interface flexibility enables operators to absorb these protocol generation transitions through firmware updates rather than disruptive hardware replacement campaigns, a pathway that industry capital-expenditure comparisons between DOCSIS 4.0 upgrades and full-fiber overbuilds suggest could help preserve capital and maintain operational continuity across the transition.</p><p>The integration of AI/ML capabilities into network operations represents a further dimension of the unified chipset’s forward value. The high-fidelity and consistently formatted telemetry stream generated by a homogeneous chipset population is a substantially superior input for AI/ML-based predictive maintenance and anomaly detection systems than the heterogeneous telemetry produced by multi-vendor populations. Models trained on a unified chipset population would be expected to achieve higher accuracy and lower false positive rates, since the training data would more directly reflect genuine plant conditions rather than a superposition of plant signals and chipset-specific behavioral signatures<span style="color: rgb(0, 0, 0); font-family: Times New Roman, sans-serif; font-size: 16px">—though this expectation follows from the data-homogeneity principles established in the AI/ML network literature rather than from direct empirical comparison of unified versus heterogeneous chipset populations, and remains to be validated with operational data. As AI/ML-assisted operations become increasingly central to NOC practice, the advantage derived from the data quality of a unified chipset population will become a progressively significant competitive differentiator.</p><p>The high-split upstream architecture reallocates spectrum from the traditional 5–42 MHz upstream band to configurations extending up to 204 MHz, introducing additional chipset requirements in upstream signal processing, diplexer integration, and node segmentation management. Unified chipsets designed natively for high-split specifications would be expected to provide stronger performance in these configurations and to present a consistent upstream capability profile across the device population, hence simplifying the planning of node segmentation and enabling uniform application of high-split optimization parameters. Operators who have standardized unified chipsets may therefore be better positioned to execute high-split migrations at the pace demanded by competitive market dynamics, though this claim, like the others advanced in this section, awaits confirmation through field-measured migration timelines.</p><p>The qualitative engineering analysis presented here would benefit from complementary quantitative validation using operational network data as unified chipset deployments mature. Two directions appear particularly tractable. First, controlled comparison of documented MTTR and NOC escalation rates before and after chipset standardization within a single operator’s network would allow the troubleshooting-efficiency claims proposed in Section 5 to be tested against field-measured outcomes rather than engineering-practice inference. Second, longitudinal tracking of firmware update cadence and post-update incident rates across matched unified and heterogeneous device populations would provide direct evidence for the benefits of firmware lifecycle as described in Section 3. Operators positioned to share de-identified operational telemetry from active unified chipset deployments would make a substantive contribution to closing this evidentiary gap.</p><p>In aggregate, the case for unified DOCSIS chipset development rested on four mutually reinforcing pillars: the immediate operational efficiency gains from behavioral consistency across the device population; the organizational leverage from concentrated expertise and simplified procedures; the capital efficiency of firmware-mediated protocol generation transitions; and the advantage of telemetric uniformity found in AI/ML data quality. Each pillar independently justified the standardization investment; together, they established unified chipset deployment as a strategic infrastructure commitment rather than a tactical procurement decision. Operators who invest in this standardization today are not merely resolving the operational complexity of the current network. Instead, they are establishing the technical and organizational foundations required to manage the broadband infrastructure of the next decade.</p>
+    </sec>
+  </body>
+  <back>
+    <ack>
+      <title>Acknowledgments</title>
+      
+    </ack>
+    <app-group>
+      <app>
+        <title>Appendix</title>
+        
+      </app>
+    </app-group>
+    <notes>
+      <title>Author Contributions</title>
+      
+    </notes>
+    <notes>
+      <title>Funding</title>
+      
+    </notes>
+    <notes>
+      <title>Informed Consent Statement</title>
+      
+    </notes>
+    <notes>
+      <title>Data Availability Statement</title>
+      <p>This article did not report new empirical data; all analysis was based on publicly available DOCSIS specifications and cited literature.</p>
+    </notes>
+    <notes notes-type="COI-statement">
+      <title>Conflicts of Interest</title>
+      <p>The author declares no conflicts of interest.</p>
+    </notes>
+    <ref-list>
+      <title>References</title>
+      <ref id="ref_1">
+        <label>1.</label>
+        <element-citation publication-type="report">
+          <article-title>Data-over-cable service interface specifications DOCSIS 3.1 physical layer specification</article-title>
+          <source>, https://www.cablelabs.com/specifications/CM-SP-PHYv3.1</source>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_2">
+        <label>2.</label>
+        <element-citation publication-type="journal">
+          <issue>3</issue>
+          <volume>53</volume>
+          <page-range>108-113</page-range>
+          <source>IEEE Commun. Mag.</source>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hamzeh</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Toy</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Fu</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Martin</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <article-title>DOCSIS 3.1: Scaling broadband cable to gigabit speeds</article-title>
+          <year>2015</year>
+          <pub-id pub-id-type="doi">10.1109/MCOM.2015.7060490</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="ref_3">
+        <label>3.</label>
+        <element-citation publication-type="journal">
+          <year>2015</year>
+          <volume>53</volume>
+          <page-range>106-107</page-range>
+          <article-title>Next generation cable networks with DOCSIS 3.1 technology</article-title>
+          <pub-id pub-id-type="doi">10.1109/MCOM.2015.7060489</pub-id>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Toy</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Martin</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Schmitt</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Blake</surname>
+              <given-names>V.</given-names>
+            </name>
+          </person-group>
+          <source>IEEE Commun. Mag.</source>
+          <issue>3</issue>
+        </element-citation>
+      </ref>
+      <ref id="ref_4">
+        <label>4.</label>
+        <element-citation publication-type="report">
+          <article-title>Data-over-cable service interface specifications DOCSIS 4.0 physical layer specification</article-title>
+          <source>, https://www.cablelabs.com/specifications/CM-SP-PHYv4.0</source>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_5">
+        <label>5.</label>
+        <element-citation publication-type="report">
+          <article-title>Data-over-cable service interface specifications DOCSIS 3.1 MAC and upper layer protocols interface specification</article-title>
+          <source>, https://www.cablelabs.com/specifications/CM-SP-MULPIv3.1</source>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_6">
+        <label>6.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>OFDM and OFDMA for DOCSIS 3.1 cable systems</article-title>
+          <source>, undefined</source>
+          <page-range>1-4</page-range>
+          <publisher-name>Las Vegas, NV, USA</publisher-name>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Excentis</surname>
+            </name>
+          </person-group>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_7">
+        <label>7.</label>
+        <element-citation publication-type="journal">
+          <source>Arch. Comput. Methods Eng.</source>
+          <page-range>2225-2251</page-range>
+          <year>2021</year>
+          <volume>28</volume>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Roberts</surname>
+              <given-names>M. K.</given-names>
+            </name>
+            <name>
+              <surname>Anguraj</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1007/s11831-020-09466-6</pub-id>
+          <issue>4</issue>
+          <article-title>A comparative review of recent advances in decoding algorithms for Low-Density Parity-Check (LDPC) codes and their applications</article-title>
+        </element-citation>
+      </ref>
+      <ref id="ref_8">
+        <label>8.</label>
+        <element-citation publication-type="journal">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Subhi</surname>
+              <given-names>M. I.</given-names>
+            </name>
+            <name>
+              <surname>Al-Doori</surname>
+              <given-names>Q.</given-names>
+            </name>
+            <name>
+              <surname>Alani</surname>
+              <given-names>O.</given-names>
+            </name>
+          </person-group>
+          <volume>28</volume>
+          <issue>5</issue>
+          <pub-id pub-id-type="doi">10.18280/isi.280501</pub-id>
+          <source>Ing. Syst. Inf.</source>
+          <year>2023</year>
+          <page-range>1113-1125</page-range>
+          <article-title>Enhancing data communication performance: A comprehensive review and evaluation of LDPC decoder architectures</article-title>
+        </element-citation>
+      </ref>
+      <ref id="ref_9">
+        <label>9.</label>
+        <element-citation publication-type="report">
+          <article-title>How cable is pushing the limits of DOCSIS 4.0</article-title>
+          <source>, https://www.lightreading.com/cable-technology/how-cable-is-pushing-the-limits-of-docsis-4-0</source>
+          <year>2025</year>
+          <publisher-name>Light Reading</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_10">
+        <label>10.</label>
+        <element-citation publication-type="journal">
+          <issue>2</issue>
+          <page-range>1098-1122</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hailes</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Xu</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Maunder</surname>
+              <given-names>R. G.</given-names>
+            </name>
+            <name>
+              <surname>Al-Hashimi</surname>
+              <given-names>B. M.</given-names>
+            </name>
+            <name>
+              <surname>Hanzo</surname>
+              <given-names>L.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/COMST.2015.2510381</pub-id>
+          <source>IEEE Commun. Surv. Tutor.</source>
+          <article-title>A survey of FPGA-based LDPC decoders</article-title>
+          <year>2016</year>
+          <volume>18</volume>
+        </element-citation>
+      </ref>
+      <ref id="ref_11">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <article-title>Performance comparison of R-PHY and R-MACPHY modular cable access network architectures</article-title>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Alharbi</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Thyagaturu</surname>
+              <given-names>A. S.</given-names>
+            </name>
+            <name>
+              <surname>Reisslein</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>ElBakoury</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Zheng</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <source>IEEE Trans. Broadcast.</source>
+          <year>2018</year>
+          <page-range>128-145</page-range>
+          <volume>64</volume>
+          <pub-id pub-id-type="doi">10.1109/TBC.2017.2711145</pub-id>
+          <issue>1</issue>
+        </element-citation>
+      </ref>
+      <ref id="ref_12">
+        <label>12.</label>
+        <element-citation publication-type="report">
+          <article-title>Distributed access architecture</article-title>
+          <source>, https://www.cablelabs.com/technologies/distributed-access-architecture</source>
+          <publisher-name>CableLabs Technologies</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_13">
+        <label>13.</label>
+        <element-citation publication-type="report">
+          <article-title>Advantage remote PHY white paper</article-title>
+          <source>, https://www.cisco.com/c/en/us/solutions/service-provider/industry/cable/advantage-remote-phy.html</source>
+          <publisher-name>Cisco Systems</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_14">
+        <label>14.</label>
+        <element-citation publication-type="journal">
+          <volume>26</volume>
+          <article-title>Human factors in network reliability engineering</article-title>
+          <year>2018</year>
+          <source>J. Netw. Syst. Manag.</source>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mushi</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Dutta</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1007/s10922-017-9440-1</pub-id>
+          <page-range>686-722</page-range>
+        </element-citation>
+      </ref>
+      <ref id="ref_15">
+        <label>15.</label>
+        <element-citation publication-type="journal">
+          <article-title>Secure firmware over-the-air updates for IoT: Survey, challenges, and discussions</article-title>
+          <person-group person-group-type="author">
+            <name>
+              <surname>El Jaouhari</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Bouvet</surname>
+              <given-names>E.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.iot.2022.100508</pub-id>
+          <page-range>100508</page-range>
+          <year>2022</year>
+          <volume>18</volume>
+          <source>Internet Things</source>
+        </element-citation>
+      </ref>
+      <ref id="ref_16">
+        <label>16.</label>
+        <element-citation publication-type="journal">
+          <issue>1</issue>
+          <page-range>553-595</page-range>
+          <article-title>Enabling AI in future wireless networks: A data life cycle perspective</article-title>
+          <year>2021</year>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Nguyen</surname>
+              <given-names>D. C.</given-names>
+            </name>
+            <name>
+              <surname>Cheng</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Ding</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>López-Pérez</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Pathirana</surname>
+              <given-names>P. N.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Seneviratne</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Poor</surname>
+              <given-names>H. V.</given-names>
+            </name>
+          </person-group>
+          <source>IEEE Commun. Surv. Tutor.</source>
+          <pub-id pub-id-type="doi">10.1109/COMST.2020.3024783</pub-id>
+          <volume>23</volume>
+        </element-citation>
+      </ref>
+      <ref id="ref_17">
+        <label>17.</label>
+        <element-citation publication-type="journal">
+          <volume>58</volume>
+          <article-title>Artificial intelligence advances in anomaly detection for telecom networks</article-title>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Edozie</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Shuaibu</surname>
+              <given-names>A. N.</given-names>
+            </name>
+            <name>
+              <surname>Sadiq</surname>
+              <given-names>B. O.</given-names>
+            </name>
+            <name>
+              <surname>John</surname>
+              <given-names>U. K.</given-names>
+            </name>
+          </person-group>
+          <source>Artif. Intell. Rev.</source>
+          <year>2025</year>
+          <page-range>100</page-range>
+          <pub-id pub-id-type="doi">10.1007/s10462-025-11108-x</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="ref_18">
+        <label>18.</label>
+        <element-citation publication-type="report">
+          <article-title>Proactive network maintenance (PNM)</article-title>
+          <source>, https://www.cablelabs.com/technologies/proactive-network-maintenance</source>
+          <publisher-name>CableLabs Technologies</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_19">
+        <label>19.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>CableMon: Improving the reliability of cable broadband networks via proactive network maintenance</article-title>
+          <year>2020</year>
+          <source>, undefined</source>
+          <page-range>619-632</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hu</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Zhou</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Yang</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Malone</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Williams</surname>
+              <given-names>J. W.</given-names>
+            </name>
+          </person-group>
+          <publisher-name>Santa Clara, CA, USA</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_20">
+        <label>20.</label>
+        <element-citation publication-type="journal">
+          <article-title>An analytical model for the performance of the DOCSIS CATV network</article-title>
+          <year>2002</year>
+          <page-range>278-284</page-range>
+          <issue>3</issue>
+          <pub-id pub-id-type="doi">10.1093/comjnl/45.3.278</pub-id>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zhenglin</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Chongyang</surname>
+              <given-names>X.</given-names>
+            </name>
+          </person-group>
+          <volume>45</volume>
+          <source>Comput. J.</source>
+        </element-citation>
+      </ref>
+      <ref id="ref_21">
+        <label>21.</label>
+        <element-citation publication-type="report">
+          <article-title>Upstream challenges with DOCSIS 3.1</article-title>
+          <source>, https://emea.technetix.com/wp-content/uploads/sites/2/2023/02/Upstream-Challenges-with-DOCSIS3-1_WP_EN.pdf</source>
+          <year>2017</year>
+          <publisher-name>Technetix</publisher-name>
+        </element-citation>
+      </ref>
+    </ref-list>
+  </back>
+</article>
