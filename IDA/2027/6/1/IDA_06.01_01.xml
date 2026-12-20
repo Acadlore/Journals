@@ -1,0 +1,3121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN" "JATS-journalpublishing1-3.dtd">
+<article xml:lang="en" dtd-version="1.3" article-type="research-article" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+  <front>
+    <journal-meta>
+      <journal-id journal-id-type="publisher-id">IDA</journal-id>
+      <journal-id journal-id-type="doi">10.56578</journal-id>
+      <journal-title-group>
+        <journal-title>Information Dynamics and Applications</journal-title>
+        <abbrev-journal-title abbrev-type="issn">Inf. Dyn. Appl.</abbrev-journal-title>
+        <abbrev-journal-title abbrev-type="publisher">IDA</abbrev-journal-title>
+      </journal-title-group>
+      <issn publication-format="electronic">2958-1494</issn>
+      <issn publication-format="print">2958-1486</issn>
+      <publisher>
+        <publisher-name>Acadlore</publisher-name>
+      </publisher>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="publisher-id">AR-c_j6DrLVl_pXw2NxMWKKSt9pY1eOJpQZ</article-id>
+      <article-id pub-id-type="doi">10.56578/ida060101</article-id>
+      <article-categories>
+        <subj-group>
+          <subject>Articles</subject>
+        </subj-group>
+      </article-categories>
+      <title-group>
+        <article-title>Information Value of Delayed Peer Reports for Intraday Electricity Demand Forecast Updates</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author" rid="aff_1">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0009-0008-5033-6430</contrib-id>
+          <name>
+            <surname>Ji</surname>
+            <given-names>Zhengbiao</given-names>
+          </name>
+          <email>jizhengbiao@ycit.edu.cn</email>
+        </contrib>
+        <aff id="aff_1">Yancheng Institute of Technology, 224051 Yancheng, China</aff>
+      </contrib-group>
+      <pub-date publication-format="electronic" date-type="pub">
+        <day>14</day>
+        <month>12</month>
+        <year>2026</year>
+      </pub-date>
+      <volume>6</volume>
+      <issue>1</issue>
+      <fpage>1</fpage>
+      <lpage>17</lpage>
+      <page-range>1-17</page-range>
+      <history>
+        <date date-type="received">
+          <day>14</day>
+          <month>10</month>
+          <year>2026</year>
+        </date>
+        <date date-type="accepted">
+          <day>09</day>
+          <month>12</month>
+          <year>2026</year>
+        </date>
+      </history>
+      <permissions>
+        <copyright-statement>©2027 by the author(s)</copyright-statement>
+        <copyright-year>2027</copyright-year>
+        <license license-type="open-access" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+          <license-p> Published by Acadlore Publishing Services Limited, Hong Kong. This article is available for free download and can be reused and cited, provided that the original published version is credited, under the CC BY 4.0 license.</license-p>
+        </license>
+      </permissions>
+      <abstract><p>Electricity systems that share weather and market conditions often miss their demand forecasts on the same days, so a neighbour’s forecast error can look like useful input for an intraday update. Whether it still helps after a reporting delay depends on what the receiving forecaster already knows when the report arrives. This study develops and tests a receiver-side protocol for valuing a delayed information feed in short-term demand forecasting. Afternoon updates for eight balancing authorities in the eastern United States were replayed under a three-hour reporting delay, with models trained on earlier months and compared on 15,956 matched cases. The protocol combined contemporaneous residual correlations, nested ridge and least-squares corrections, a decomposition of squared-error gains into alignment and magnitude terms, rolling penalty selection and Clark–West tests. A local correction reduced mean absolute error (MAE) by 27.4% relative to the day-ahead forecast. Adding fourteen delayed peer errors to a regional weather model raised mean absolute error by 5.39 MW per forecast at a fixed penalty and by 3.57 MW when penalties were selected from earlier forecasts. Allowing separate shrinkage or omission of the peer block reduced the increase to 0.36 MW (95% interval $-$0.10 to 0.88 MW), 93% below the fixed-penalty value. The nested least-squares test detected alignment between peer revisions and remaining errors ($p$ = 0.031), yet full revisions increased squared error because their magnitude cost exceeded that alignment. The two most correlated pairs gave opposite answers about sharing. The results indicate that error correlation and report age are weak guides to the value of a data feed, and that the forecast being replaced and the size of the response to new data matter more. The protocol gives system operators and data service providers a practical test for deciding whether a regional feed should be bought, down-weighted or left out.</p></abstract>
+      <kwd-group>
+        <kwd>Age of information</kwd>
+        <kwd>Information value</kwd>
+        <kwd>Delayed reporting</kwd>
+        <kwd>Electricity demand forecasting</kwd>
+        <kwd>Forecast encompassing</kwd>
+        <kwd>Ridge regularisation</kwd>
+        <kwd>Intraday forecasting</kwd>
+      </kwd-group>
+      <counts>
+        <count count-type="contributors" count="1"/>
+        <fig-count count="7"/>
+        <table-count count="10"/>
+        <ref-count count="34"/>
+      </counts>
+    </article-meta>
+  </front>
+  <body>
+    <sec sec-type="intro">
+      <title>1. Introduction</title>
+      <p>A map of electricity demand forecast errors can show which systems tend to underpredict on the same evenings. Such dependence matters for resource adequacy and interregional exchange [<xref ref-type="bibr" rid="ref_1">1</xref>], and spatial studies of load forecast errors [<xref ref-type="bibr" rid="ref_2">2</xref>] and probabilistic analyses of their distribution [<xref ref-type="bibr" rid="ref_3">3</xref>] use it to describe joint exposure. A forecaster who must decide which regional reports to buy or process faces a different question. The strongest association on the map may link two errors that become observable only after the forecast has been issued.</p><p>For an afternoon forecast of evening load, the latest usable report from another system usually describes a morning hour. Whatever persistence that report carries competes with newer or overlapping evidence already held locally. A weather discrepancy seen at several airports, for instance, may explain part of what looks like a useful cross-area error. The quantity that matters in practice is the reduction in loss that a given forecasting procedure achieves by admitting the additional report at the time of the update.</p><p>The age of information literature measures freshness as the time elapsed since the most recent update available to a receiver was generated [<xref ref-type="bibr" rid="ref_4">4</xref>]. Work on the value of status updates allows messages of similar age to carry different values [<xref ref-type="bibr" rid="ref_5">5</xref>]. In electricity forecasting this distinction can be measured directly. Two recipients can observe reports of the same age and obtain different changes in accuracy, because their starting forecasts, local observations and estimation histories differ. In this study the timestamp of the operating hour stands in for the time of the underlying measurement. The public archives do not record the full sequence of message arrivals, so the reporting age is imposed in a replay.</p><p>A second difficulty remains even when a morning report does contain predictive information. The strength of the response has to be estimated from data, and large corrections can more than offset the gain from moving in the right direction. Shrinking every coefficient in a model can also make extra variables look useful simply by weakening the forecast against which they are judged. A sound assessment therefore needs both the difference in loss and the absolute accuracy of the two forecasts being compared.</p><p>Multiregion forecasting studies usually judge shared information by the accuracy of a joint model. Much less is known about the incremental value of a peer feed once a strong local correction is in place and the feed is subject to a realistic reporting clock. The gap matters for information services that combine forecasts, measurements and revisions from several organisations, because the cost of acquiring, cleaning and maintaining a feed is paid whether or not the receiver can use it.</p><p>This study addresses that gap with a receiver-side evaluation protocol applied to eight US balancing authorities. The work makes three contributions. First, it follows the same delayed reports through three linked comparisons: contemporaneous residual correlation, directed accuracy gains under a common reporting clock, and updates in which the receiver may shrink or reject the peer contribution on the basis of past performance. Second, it applies a squared-error decomposition from forecast combination to matched forecast paths. Although the identity itself is standard, this application separates the predictive content of a report from the loss incurred by implementing a full revision, and it explains why a positive Clark–West statistic can coexist with a less accurate forecast. Third, it shows how much of the accuracy penalty can be removed by estimation rules chosen only from earlier forecasts. A peer-specific shrinkage-or-omission rule reduced the penalty from 5.39 MW to 0.36 MW per forecast, and a sequential weight recovered nearly all of the loss caused by the full update. Together these steps form a practical test that an operator or data provider can run before paying for a regional feed.</p><p>Section 2 reviews intraday correction, weather information and forecast comparison. Section 3 describes the data, the information clock and the models. Section 4 reports the results, Section 5 discusses their implications and limits, and Section 6 concludes.</p>
+    </sec>
+    <sec sec-type="">
+      <title>2. Related work</title>
+      
+        <sec>
+          
+            <title>2.1. Updating a forecast within the day</title>
+          
+          <p>Intraday corrections exploit the fact that part of the uncertainty facing the day-ahead forecaster has resolved by the time of the update. Online refinement has been demonstrated for campus demand [<xref ref-type="bibr" rid="ref_6">6</xref>], residual-based adjustment for distribution feeders [<xref ref-type="bibr" rid="ref_7">7</xref>] and residual transfer learning for sparsely observed distribution networks [<xref ref-type="bibr" rid="ref_8">8</xref>]. Multi-tiered schemes add real-time error correction at several levels [<xref ref-type="bibr" rid="ref_9">9</xref>]. In all of these settings the distinction between correcting an existing forecast and predicting demand from scratch is important. A published forecast may already contain information that an outside analyst cannot see, so a peer series has to add something beyond that forecast and the area’s own recent deviations.</p><p>Multiregion models learn relationships among demand series through spatial graphs [<xref ref-type="bibr" rid="ref_10">10</xref>], graph-based transformer architectures [<xref ref-type="bibr" rid="ref_11">11</xref>] and lag-based feature selection [<xref ref-type="bibr" rid="ref_12">12</xref>]. These approaches motivate tests of what to share across locations. Residual models also draw on daily and weekly regularity [<xref ref-type="bibr" rid="ref_13">13</xref>] and on demand responses to extreme temperatures [<xref ref-type="bibr" rid="ref_14">14</xref>]. For these reasons a peer report from last week can still carry useful structure, and comparing it with a report from this morning gives a specific test of recency while holding the number and identity of the input series fixed.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.2. Weather as shared information</title>
+          
+          <p>Probabilistic load forecasting treats uncertainty in the demand distribution explicitly [<xref ref-type="bibr" rid="ref_15">15</xref>]. The choice of weather stations [<xref ref-type="bibr" rid="ref_16">16</xref>] determines which conditions a load model can represent, the sensitivity of demand to temperature varies over the day [<xref ref-type="bibr" rid="ref_17">17</xref>], and humidity may add information beyond temperature [<xref ref-type="bibr" rid="ref_18">18</xref>]. Errors in these inputs pass into demand forecasts [<xref ref-type="bibr" rid="ref_19">19</xref>]. Post-processing of weather ensembles [<xref ref-type="bibr" rid="ref_20">20</xref>] and climatic uncertainty in longer-term predictions [<xref ref-type="bibr" rid="ref_21">21</xref>] address other parts of the same problem.</p><p>Weather plays two roles in the present analysis. The forecast comparison uses discrepancies between predicted and measured weather only up to the operational cut-off. A separate retrospective comparison uses observations for the target hour to examine how much measured co-movement remains. Keeping the two apart prevents realised evening weather from entering an afternoon prediction.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.3. Estimating the value of another report</title>
+          
+          <p>A practical test has to deal with errors in the measurements themselves [<xref ref-type="bibr" rid="ref_22">22</xref>], fix the forecast origin and keep the training window separate from the evaluation window [<xref ref-type="bibr" rid="ref_23">23</xref>]. Paired loss differentials provide a basis for comparing forecasts [<xref ref-type="bibr" rid="ref_24">24</xref>], and serial dependence calls for care when those differences are resampled [<xref ref-type="bibr" rid="ref_25">25</xref>]. The analysis below uses a common calendar for all areas and keeps whole days together.</p><p>The cost of estimating additional coefficients complicates comparisons of nested forecasts [<xref ref-type="bibr" rid="ref_26">26</xref>]. When two forecasts are combined, the weight must also be estimated [<xref ref-type="bibr" rid="ref_27">27</xref>]. Forecast encompassing [<xref ref-type="bibr" rid="ref_28">28</xref>] asks whether some fraction of a competing prediction can improve a baseline. This study applies that reasoning to updates computed from delayed reports, while keeping the adjustment for estimation noise separate from the loss actually incurred by issuing a forecast.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>3. Data and methodology</title>
+      
+        <sec>
+          
+            <title>3.1. Hourly panel</title>
+          
+          <p>The panel combines six half-year EIA-930 balance files from the US Energy Information Administration (EIA) [<xref ref-type="bibr" rid="ref_29">29</xref>]. The last file was still accumulating observations at extraction. The study window starts on 1 January 2024 and ends with the update on 29 November 2026, whose final target falls on 30 November in Coordinated Universal Time (UTC). Ending on this date keeps all evening targets within the weather extract. Observations were joined on the UTC hour-ending field, and uniqueness was checked by balancing authority and hour.</p><p><xref ref-type="table" rid="table_1">Table 1</xref> lists the eight authorities and the two airport proxies assigned to each. They include large multi-state systems and smaller service areas in the eastern United States. The station pairs sample different parts of each area’s weather; the Philadelphia and Chicago stations, for example, represent widely separated parts of PJM Interconnection, LLC (PJM). Station means give each available location equal weight and are therefore coarse measures of regional conditions, especially in geographically extensive systems. Each area contributed 2,094 possible targets, and the retention rate in <xref ref-type="table" rid="table_1">Table 1</xref> uses that number as its denominator.</p>
+          
+            <table-wrap id="table_1">
+              <label>Table 1</label>
+              <caption>
+                <title>Balancing authorities, weather stations and sample coverage</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Area</p></th><th colspan="1" rowspan="1"><p>Stations</p></th><th colspan="1" rowspan="1"><p>Scale (MW)</p></th><th colspan="1" rowspan="1"><p>Own Eligible</p></th><th colspan="1" rowspan="1"><p>Matched</p></th><th colspan="1" rowspan="1"><p>Retained (%)</p></th></tr><tr><td colspan="1" rowspan="1"><p>ISNE</p></td><td colspan="1" rowspan="1"><p>BOS/BDL</p></td><td colspan="1" rowspan="1"><p>12,793</p></td><td colspan="1" rowspan="1"><p>2,089</p></td><td colspan="1" rowspan="1"><p>1,999</p></td><td colspan="1" rowspan="1"><p>95.5</p></td></tr><tr><td colspan="1" rowspan="1"><p>NYIS</p></td><td colspan="1" rowspan="1"><p>JFK/BUF</p></td><td colspan="1" rowspan="1"><p>16,756</p></td><td colspan="1" rowspan="1"><p>2,061</p></td><td colspan="1" rowspan="1"><p>1,987</p></td><td colspan="1" rowspan="1"><p>94.9</p></td></tr><tr><td colspan="1" rowspan="1"><p>PJM</p></td><td colspan="1" rowspan="1"><p>PHL/ORD</p></td><td colspan="1" rowspan="1"><p>91,433</p></td><td colspan="1" rowspan="1"><p>2,076</p></td><td colspan="1" rowspan="1"><p>1,992</p></td><td colspan="1" rowspan="1"><p>95.1</p></td></tr><tr><td colspan="1" rowspan="1"><p>CPLE</p></td><td colspan="1" rowspan="1"><p>RDU/ILM</p></td><td colspan="1" rowspan="1"><p>7,079</p></td><td colspan="1" rowspan="1"><p>2,019</p></td><td colspan="1" rowspan="1"><p>1,995</p></td><td colspan="1" rowspan="1"><p>95.3</p></td></tr><tr><td colspan="1" rowspan="1"><p>DUK</p></td><td colspan="1" rowspan="1"><p>CLT/GSP</p></td><td colspan="1" rowspan="1"><p>12,374</p></td><td colspan="1" rowspan="1"><p>2,076</p></td><td colspan="1" rowspan="1"><p>1,992</p></td><td colspan="1" rowspan="1"><p>95.1</p></td></tr><tr><td colspan="1" rowspan="1"><p>TVA</p></td><td colspan="1" rowspan="1"><p>BNA/MEM</p></td><td colspan="1" rowspan="1"><p>18,985</p></td><td colspan="1" rowspan="1"><p>2,090</p></td><td colspan="1" rowspan="1"><p>1,997</p></td><td colspan="1" rowspan="1"><p>95.4</p></td></tr><tr><td colspan="1" rowspan="1"><p>SOCO</p></td><td colspan="1" rowspan="1"><p>ATL/BHM</p></td><td colspan="1" rowspan="1"><p>26,824</p></td><td colspan="1" rowspan="1"><p>2,089</p></td><td colspan="1" rowspan="1"><p>1,999</p></td><td colspan="1" rowspan="1"><p>95.5</p></td></tr><tr><td colspan="1" rowspan="1"><p>FPL</p></td><td colspan="1" rowspan="1"><p>MIA/DJT</p></td><td colspan="1" rowspan="1"><p>16,660</p></td><td colspan="1" rowspan="1"><p>2,082</p></td><td colspan="1" rowspan="1"><p>1,995</p></td><td colspan="1" rowspan="1"><p>95.3</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>Routine airport observations came from the Iowa Environmental Mesonet (IEM) [<xref ref-type="bibr" rid="ref_30">30</xref>]. For each UTC hour, the closest routine report at or before the hour within a 15-min window was used; the median offset was 7 min. The National Weather Service changed the West Palm Beach identifier from KPBI to KDJT with effect from 9 July 2026 [<xref ref-type="bibr" rid="ref_31">31</xref>]. The IEM station record lists DJT together with its former identifier PBI, and the DJT query returned observations on both sides of the change, so a single series was used and the station was counted once. The most frequent coordinate and elevation pair before 2025 at each station was used to query the Open-Meteo Previous Runs archive [<xref ref-type="bibr" rid="ref_32">32</xref>] for temperature and dew point from the Global Forecast System (GFS) of the US National Oceanic and Atmospheric Administration at a nominal lead of one day.</p><p>Each GFS series contained 25,116 finite values among 25,560 requested hours, and the missing hours fell in January 2024. Observed and forecast temperatures and dew points outside $-$65 to 55 °C were treated as missing. Values were averaged across the two stations separately for each variable and hour, leaving a gap when neither station supplied a value. The GFS fields provide a common forecast proxy across systems; the operators themselves may have used different weather services, forecast runs or spatial weights.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.2. Demand measurements and response</title>
+          
+          <p>For area $i<inline-formula>
+  <mml:math id="mwm8ka605q">
+    <mml:mo>,</mml:mo>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>S_{i}<inline-formula>
+  <mml:math id="mznowol38f">
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>U</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>C</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>W</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mo>−</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mn>2024</mml:mn>
+  </mml:math>
+</inline-formula>Y_{it}<inline-formula>
+  <mml:math id="makx99qv8g">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mo>−</mml:mo>
+  </mml:math>
+</inline-formula>F_{it}<inline-formula>
+  <mml:math id="m5152p1j05">
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+  </mml:math>
+</inline-formula>t$, both in MW, the response is the signed error in percentage points (pp) of the reference load:</p>
+          
+            <disp-formula>
+              <label>(1)</label>
+              <mml:math id="m990670euz">
+                <mml:msub>
+                  <mml:mi>e</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>i</mml:mi>
+                    <mml:mi>t</mml:mi>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:mfrac>
+                  <mml:mrow>
+                    <mml:mn>100</mml:mn>
+                    <mml:mrow>
+                      <mml:mo>(</mml:mo>
+                      <mml:mo>−</mml:mo>
+                      <mml:mo>)</mml:mo>
+                      <mml:msub>
+                        <mml:mi>Y</mml:mi>
+                        <mml:mrow>
+                          <mml:mi>i</mml:mi>
+                          <mml:mi>t</mml:mi>
+                        </mml:mrow>
+                      </mml:msub>
+                      <mml:msub>
+                        <mml:mi>F</mml:mi>
+                        <mml:mrow>
+                          <mml:mi>i</mml:mi>
+                          <mml:mi>t</mml:mi>
+                        </mml:mrow>
+                      </mml:msub>
+                    </mml:mrow>
+                  </mml:mrow>
+                  <mml:msub>
+                    <mml:mi>S</mml:mi>
+                    <mml:mi>i</mml:mi>
+                  </mml:msub>
+                </mml:mfrac>
+              </mml:math>
+            </disp-formula>
+          
+          <p>Positive errors indicate underprediction. A fitted correction in these units converts to a demand forecast by adding <inline-formula>
+  <mml:math id="m26vdkohd3">
+    <mml:msub>
+      <mml:mi>S</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> times the correction divided by 100 to <inline-formula>
+  <mml:math id="mlgp28mv4l">
+    <mml:msub>
+      <mml:mi>F</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>t</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula>. Because the denominator does not depend on target-hour demand, a low realised load does not mechanically inflate the loss. The pooled score gives each retained combination of area, date and horizon one observation. For the MW comparison, each absolute error in pp was multiplied by its own area scale divided by 100 before pooling; a single overall scaling factor would give a different result because forecast errors and load levels vary together across areas.</p><p>Raw inputs required screening. The Duke Energy Progress East (CPLE) series, for example, contained 480 nonpositive forecast entries on the assembled hourly grid, and the Tennessee Valley Authority (TVA) series reported a demand of 9,971,121 MW at 15:00 UTC on 18 December 2024, against 16,915 MW in the adjusted field. Each forecast and demand reading was retained only within 0.25 to 3 times its area scale. This broad filter leaves large deviations within the range intact. The original demand column was used for the main results, and the analysis was repeated with the EIA adjusted demand. No future reading was carried backwards to fill a missing input.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.3. Information clock</title>
+          
+          <p>According to the EIA, day-ahead forecasts for the current reporting day are typically available by 11:00 Eastern time and demand about one hour after the operating hour ends [<xref ref-type="bibr" rid="ref_29">29</xref>]. An actual message may arrive later or be revised. An additional margin was therefore imposed: the daily update was placed at 14:00 Eastern, and in the main specification demand and station reports were used only through 11:00. All authorities shared this clock, including those in a different local time zone. The target hours ended at 16:00, 19:00 and 22:00 Eastern.</p><p><xref ref-type="fig" rid="fig_1">Figure 1</xref> shows the resulting schedule. Squares and circles mark the demand errors and airport observations admitted at 09:00 and 11:00, diamonds mark GFS valid times, and stars mark the three targets; the previous day’s own error at the target hour lies outside the displayed window. Even the shortest prediction involves a substantial gap. At 16:00, five hours separate the latest permitted demand observation from the target, and the gaps are eight and eleven hours for the other targets. GFS fields for the three future hours were limited to the nominal day-old forecasts, which were treated as available by 14:00. Daily origins were reconstructed in the America/New_York time zone, producing three 23-hour and three 25-hour intervals across the study window.</p>
+          
+            <fig id="fig_1">
+              <label>Figure 1</label>
+              <caption>
+                <title>Information available at the 14:00 daily update</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_exXMKiYLePMKb2SR.png"/>
+            </fig>
+          
+          <p>The archive preserves revisions but not a complete history of what a user first received. Although the clock restricts the dates of eligible observations, the values on those dates may include later corrections. This qualification applies to all replay results.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.4. Nested models and matched windows</title>
+          
+          <p> <xref ref-type="table" rid="table_2">Table 2</xref> sets out the sequence of information sets. Own contains sine and cosine terms for the first two annual harmonics with a period of 365.25 days, six weekday indicators and a US federal holiday indicator. It also contains the scaled forecast at the target and at 11:00, own errors at 11:00 and 09:00, and the error at the same target hour on the preceding calendar day. A separate persistence benchmark simply adds the latest available own error to the day-ahead forecast.</p>
+          
+            <table-wrap id="table_2">
+              <label>Table 2</label>
+              <caption>
+                <title>Information sets of the nested correction models</title>
+              </caption>
+              <table><tr><th >Model</th><th >Inputs Added to the Preceding Model</th><th >Columns</th></tr><tr><td >Own</td><td >Calendar terms, current and target forecast levels, two recent own errors and the previous day’s error at the target hour</td><td >16</td></tr><tr><td >Local</td><td >Local forecast weather, observations, weather errors and temperature interactions</td><td >27</td></tr><tr><td >Weather</td><td >Ten weather terms for each of the other seven areas</td><td >97</td></tr><tr><td >Remote</td><td >Two delayed demand errors for each other area</td><td >111</td></tr><tr><td >Post</td><td >Separate branch from Weather with six realised weather terms per area at the target hour</td><td >145</td></tr></table>
+            </table-wrap>
+          
+          <p>Local adds the GFS temperature and dew point for the target, together with the positive part of forecast temperature above 18 °C. Its 11:00 terms are measured temperature and dew point, their deviations from GFS, and the temperature deviation multiplied separately by degrees above and below 18 °C. Two further terms describe the temperature and dew point deviations at 09:00. The 18 °C hinge lets a weather surprise have different associations with load in warm and cool conditions.</p><p>Weather adds the same terms for each other area, except the target temperature hinge. Remote then adds the 11:00 and 09:00 demand errors from each other area. Here remote refers to a different balancing authority, irrespective of geographical distance or electrical interconnection. The primary comparison uses Weather as the reference, so that both sides have access to the same regional weather fields. Comparisons with Own and Local show how much this choice of conditioning set matters.</p><p>A separate ridge regression was estimated for each area and horizon. Within a training set of $n<inline-formula>
+  <mml:math id="m2lkcvdflw">
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>\boldsymbol{x}<inline-formula>
+  <mml:math id="msy9e5ot9s">
+    <mml:mo>,</mml:mo>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>b<inline-formula>
+  <mml:math id="mrzybkmvwg">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+  </mml:math>
+</inline-formula>\boldsymbol{\beta}<inline-formula>
+  <mml:math id="mfgtcsk98k">
+    <mml:mo>,</mml:mo>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>j$ was:</p>
+          
+            <disp-formula>
+              <label>(2)</label>
+              <mml:math id="my6vao066d">
+                <mml:mi>L</mml:mi>
+                <mml:mi>λ</mml:mi>
+                <mml:mrow>
+                  <mml:mo>(</mml:mo>
+                  <mml:mo>,</mml:mo>
+                  <mml:mo>)</mml:mo>
+                  <mml:mi>b</mml:mi>
+                  <mml:mi>β</mml:mi>
+                </mml:mrow>
+                <mml:mo>=</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mfrac>
+                  <mml:mn>1</mml:mn>
+                  <mml:mi>n</mml:mi>
+                </mml:mfrac>
+                <mml:munder>
+                  <mml:mo>∑</mml:mo>
+                  <mml:mrow>
+                    <mml:mi>j</mml:mi>
+                  </mml:mrow>
+                </mml:munder>
+                <mml:msup>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>−</mml:mo>
+                    <mml:mo>−</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:msub>
+                      <mml:mi>e</mml:mi>
+                      <mml:mi>j</mml:mi>
+                    </mml:msub>
+                    <mml:mi>b</mml:mi>
+                    <mml:mi>β</mml:mi>
+                    <mml:msubsup>
+                      <mml:mrow>
+                        <mml:mi>x</mml:mi>
+                      </mml:mrow>
+                      <mml:mrow>
+                        <mml:mi>⊤</mml:mi>
+                      </mml:mrow>
+                      <mml:mi>j</mml:mi>
+                    </mml:msubsup>
+                  </mml:mrow>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:msup>
+                  <mml:mrow>
+                    <mml:mo>‖</mml:mo>
+                    <mml:mo>‖</mml:mo>
+                    <mml:mi>β</mml:mi>
+                  </mml:mrow>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+              </mml:math>
+            </disp-formula>
+          
+          <p>The penalty <inline-formula>
+  <mml:math id="mf3wq1eq5d">
+    <mml:mi>λ</mml:mi>
+  </mml:math>
+</inline-formula> was fixed at 0.10 for the original matched comparison, and Sections 3.8 and 4.7 examine how far the conclusions depend on that choice. Feature means and standard deviations were re-estimated in every training window, and a feature with negligible training variation was centred and given unit scale. Each model began with the eligible days of 2024. At the start of each of 23 evaluation months, the training window expanded to include all eligible dates through the preceding month; even the last 22:00 target of that month had passed the reporting delay by the next 14:00 origin. This produced 552 fits per main specification across areas, horizons and months.</p><p>A case entered the common sample only when the outcome and all Remote inputs were present, so Own, Local, Weather and Remote learned and scored on exactly the same rows. The principal design choices were recorded after inspection of data quality and before any model was fitted. The study was not preregistered, and pair selection, the extra shrinkage checks and the sequential combination are exploratory analyses.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.5. Simultaneous dependence and directed comparisons</title>
+          
+          <p>A separate model, Post, was fitted to measure how much simultaneous association remained after realised weather was introduced. Starting from Weather, Post adds the six observation and discrepancy terms used at 11:00, now evaluated at the target hour in each area. Post was estimated on earlier months with complete inputs. Because its current inputs include future observations, it was confined to the retrospective comparison. For each horizon, dates on which all eight Post residuals were available were retained and Pearson correlations between areas were calculated on those dates. Each pair’s summary gives equal weight to the three horizon-specific correlations, and the raw correlations use the same dates.</p><p>For the matching prediction exercise, only one peer’s two delayed errors were added to Weather and the model was refitted on the main matched sample. A pair of areas gives two predictions of interest, because the recipient changes when the direction is reversed. Both reductions in mean absolute error (MAE) were calculated, and their average was plotted against the pair’s simultaneous residual correlation. Because the 28 pairs share authorities and dates, the rank association is reported as a descriptive summary, and the pooled comparison of Remote against Weather serves as the primary test.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.6. Contribution of a revision</title>
+          
+          <p>For each evaluation case, let $w<inline-formula>
+  <mml:math id="mw5qleap5d">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>u<inline-formula>
+  <mml:math id="mmfac8x1pl">
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>W</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>R</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>r<inline-formula>
+  <mml:math id="mxbzad2f3f">
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>W</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>\delta<inline-formula>
+  <mml:math id="mpm8ht877u">
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+  </mml:math>
+</inline-formula>w<inline-formula>
+  <mml:math id="mqo5yoj87m">
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+  </mml:math>
+</inline-formula>u$. The case-level gain in absolute accuracy is:</p>
+          
+            <disp-formula>
+              <label>(3)</label>
+              <mml:math id="my1k7msasm">
+                <mml:msub>
+                  <mml:mi>g</mml:mi>
+                  <mml:mn>1</mml:mn>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mrow>
+                  <mml:mo>|</mml:mo>
+                </mml:mrow>
+                <mml:mrow>
+                  <mml:mo>|</mml:mo>
+                </mml:mrow>
+                <mml:mrow>
+                  <mml:mo>|</mml:mo>
+                </mml:mrow>
+                <mml:mrow>
+                  <mml:mo>|</mml:mo>
+                </mml:mrow>
+                <mml:mi>r</mml:mi>
+                <mml:mi>r</mml:mi>
+                <mml:mi>δ</mml:mi>
+                <mml:mi>r</mml:mi>
+                <mml:mi>e</mml:mi>
+                <mml:mi>w</mml:mi>
+                <mml:mi>δ</mml:mi>
+                <mml:mi>u</mml:mi>
+                <mml:mi>w</mml:mi>
+                <mml:mstyle scriptlevel="0">
+                  <mml:mspace width="1em"/>
+                </mml:mstyle>
+                <mml:mstyle scriptlevel="0">
+                  <mml:mspace width="1em"/>
+                </mml:mstyle>
+              </mml:math>
+            </disp-formula>
+          
+          <p>A positive value favours Remote. The mean of these paired gains is reported in pp and, for the primary comparison, as a ratio to the MAE of the reference model. Under squared loss, applying a fraction $a$ of the change gives the identity:</p>
+          
+            <disp-formula>
+              <label>(4)</label>
+              <mml:math id="mbxo5heo07">
+                <mml:msub>
+                  <mml:mi>g</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msub>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mi>a</mml:mi>
+                <mml:mi>r</mml:mi>
+                <mml:mi>a</mml:mi>
+                <mml:mi>δ</mml:mi>
+                <mml:mi>a</mml:mi>
+                <mml:mi>r</mml:mi>
+                <mml:mi>δ</mml:mi>
+                <mml:msup>
+                  <mml:mi>r</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:msup>
+                  <mml:mo>)</mml:mo>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:msup>
+                  <mml:mi>a</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:msup>
+                  <mml:mi>δ</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:mn>2</mml:mn>
+              </mml:math>
+            </disp-formula>
+          
+          <p>As in forecast combination analysis [<xref ref-type="bibr" rid="ref_28">28</xref>], the first term measures alignment with the remaining error and depends on the size of both quantities as well as their signs. The second term charges for the squared magnitude of the revision regardless of direction. A full revision improves mean squared error (MSE) only when mean alignment exceeds mean cost. An individual revision improves absolute error exactly when it points towards the observation and moves less than twice the remaining distance. Between them, the two views distinguish a poor choice of direction from an excessive move in a useful direction.</p><p>For a fixed set of prediction paths, the average of Eq. (4) is quadratic in $a<inline-formula>
+  <mml:math id="m95x0fhjpe">
+    <mml:mo>,</mml:mo>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+  </mml:math>
+</inline-formula>r\delta<inline-formula>
+  <mml:math id="mwyax1wk3x">
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+  </mml:math>
+</inline-formula>\delta^{2}<inline-formula>
+  <mml:math id="muzohwxq5w">
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mi>A</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+  </mml:math>
+</inline-formula>m<inline-formula>
+  <mml:math id="mimpxjt42y">
+    <mml:mo>,</mml:mo>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>H_{m}$. One weight is shared across authorities and horizons to limit estimation noise:</p>
+          
+            <disp-formula>
+              <label>(5)</label>
+              <mml:math id="mmavixw00f">
+                <mml:msub>
+                  <mml:mi>a</mml:mi>
+                  <mml:mi>m</mml:mi>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:mo>min</mml:mo>
+                <mml:mrow>
+                  <mml:mo>(</mml:mo>
+                  <mml:mo>,</mml:mo>
+                  <mml:mo>max</mml:mo>
+                  <mml:mo>)</mml:mo>
+                  <mml:mn>1</mml:mn>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>,</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:mn>0</mml:mn>
+                    <mml:mfrac>
+                      <mml:mrow>
+                        <mml:munder>
+                          <mml:mo>∑</mml:mo>
+                          <mml:mrow>
+                            <mml:msub>
+                              <mml:mi>H</mml:mi>
+                              <mml:mi>m</mml:mi>
+                            </mml:msub>
+                          </mml:mrow>
+                        </mml:munder>
+                        <mml:mi>r</mml:mi>
+                        <mml:mi>δ</mml:mi>
+                      </mml:mrow>
+                      <mml:mrow>
+                        <mml:munder>
+                          <mml:mo>∑</mml:mo>
+                          <mml:mrow>
+                            <mml:msub>
+                              <mml:mi>H</mml:mi>
+                              <mml:mi>m</mml:mi>
+                            </mml:msub>
+                          </mml:mrow>
+                        </mml:munder>
+                        <mml:msup>
+                          <mml:mi>δ</mml:mi>
+                          <mml:mn>2</mml:mn>
+                        </mml:msup>
+                      </mml:mrow>
+                    </mml:mfrac>
+                  </mml:mrow>
+                </mml:mrow>
+              </mml:math>
+            </disp-formula>
+          
+          <p>The weight starts at zero when the history is empty and stays at zero if its denominator vanishes. Adaptive issues the correction $w<inline-formula>
+  <mml:math id="mu3iwdnm6t">
+    <mml:mo>+</mml:mo>
+  </mml:math>
+</inline-formula>a_{m}\delta$. Its criterion is squared loss, so any improvement in absolute accuracy under this rule is an empirical matter. Pooling the weight checks the overall scale of the remote adjustment while leaving both underlying forecasting models unchanged.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.7. Uncertainty and alternative specifications</title>
+          
+          <p>Calendar days were resampled jointly across areas, horizons and models. In each of 4,000 replicates, starting dates were drawn uniformly with replacement and circular blocks of seven consecutive days were concatenated, with the last block truncated to the original calendar length. Days without eligible observations stayed on the calendar with zero counts. Each replicate divided the sum of paired gains by its own number of cases, and the reported intervals span the 2.5th and 97.5th percentiles. Unlike the random block lengths of the stationary bootstrap [<xref ref-type="bibr" rid="ref_25">25</xref>], the block length here is fixed. The intervals describe variation along the fitted prediction paths, conditional on the selected authorities and specifications, and omit uncertainty from re-estimating the models on resampled training data.</p><p>Recency was tested by replacing the remote errors with values from the same Eastern hours seven calendar days earlier. Both versions were required in training and evaluation, and the weather reference was refitted on that restricted sample. The fourteen remote features were also replaced by two cross-area means or by a single peer’s two errors. In the latter case, each recipient and horizon used the peer with the highest signed contemporaneous error correlation in 2024, and this selection was held fixed thereafter.</p><p>The reporting delay, demand field, station count and strength of regularisation were also varied. The two- and five-hour delays move the recent weather and demand observations together, keeping two hours between them. An initial check chose the penalty separately for each model, area and horizon by cumulative absolute loss in earlier evaluation months over the grid 0.01, 0.10 and 1, starting at 0.10. A second check penalised only the peer block more heavily. For a nonlinear comparison, histogram-based gradient boosting [<xref ref-type="bibr" rid="ref_33">33</xref>] was fitted with squared loss, 55 iterations, a learning rate of 0.06, up to seven leaves, at least 20 observations per leaf, L2 regularisation of 10 and no early stopping.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.8. Penalty selection from earlier forecasts</title>
+          
+          <p>After the sensitivity of the original comparison to shrinkage had been inspected, the 0.10 comparison was retained and a rolling validation exercise was added. For each authority and horizon, forecasts were generated for successive months beginning in July 2024, with the July fit using January to June. For the six validation months of 2024, the mean positive forecast for January to June was used to scale and screen demand and forecast inputs, and the full 2024 scale took over in January 2025; both screens admitted identical records in the initial validation period. Each later fit included the months completed before its origin, which gave a six-month validation history before January 2025, the first scored month. Validation cases from a completed month could enter later training sets, but no prediction was used to choose the penalty for its own month.</p><p>The model-specific rule chose one penalty for all slopes of each model, separately for Local, Weather and Remote, from the candidates 0.001, 0.003, 0.01, 0.03, 0.10, 0.30, 1, 3 and 10. Absolute errors in MW were accumulated through the preceding month for each candidate, which kept units comparable across the change of scale. The candidate with the lowest cumulative loss was chosen, ties being broken in ascending grid order. All candidates faced the same eligible cases, so every prior validation case carried equal weight in the tuning loss.</p><p>The peer-specific rule kept the penalty selected for Weather on the 97 common predictors. It then compared multipliers of 1, 3, 10, 30 and 100 on the penalty for the fourteen additional predictors, with omission of the whole block as a final option. For each possible base penalty, the validation history held the losses of all six alternatives fitted under that base penalty, and the minimiser was taken from the history that matched the current Weather choice, ties being broken in the listed order. Omission reproduces Weather exactly. A companion rule kept the common penalty at 0.10 throughout. These extensions reuse the evaluation period and are exploratory, even though each monthly choice is chronological.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.9. Paired tests of predictive accuracy</title>
+          
+          <p>Mean differences in absolute and squared losses were tested with two-sided Diebold–Mariano comparisons [<xref ref-type="bibr" rid="ref_24">24</xref>]. For nested predictions the Clark–West adjustment [<xref ref-type="bibr" rid="ref_26">26</xref>] was also applied. The benchmark for this test was a separate pair of ordinary least-squares (OLS) regressions with the same intercept, predictors, training windows and eligibility rule as Weather and Remote. A minimum-norm solution on standardised columns was used whenever the training design lacked full rank.</p><p>For a case with baseline residual $r<inline-formula>
+  <mml:math id="m1ego0ihb2">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+  </mml:math>
+</inline-formula>\delta$, the Clark–West differential adds the squared revision back to the unadjusted squared-loss gain. In the notation of Eq. (4), it is:</p>
+          
+            <disp-formula>
+              <label>(6)</label>
+              <mml:math id="m1xl7hg56h">
+                <mml:msub>
+                  <mml:mi>d</mml:mi>
+                  <mml:mrow>
+                    <mml:mrow>
+                      <mml:mi data-mjx-auto-op="false">CW</mml:mi>
+                    </mml:mrow>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>g</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mn>1</mml:mn>
+                <mml:mn>2</mml:mn>
+                <mml:msup>
+                  <mml:mi>δ</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:mi>r</mml:mi>
+                <mml:mi>δ</mml:mi>
+              </mml:math>
+            </disp-formula>
+          
+          <p>The alternative is a positive mean adjusted differential, tested in the upper tail. The adjustment compensates for the estimated extra term under a nested null. For fixed or selected ridge penalties the usual OLS argument need not hold, so the corresponding standardised cross-products are reported for comparison, and the nested OLS result takes priority when the adjusted test is interpreted. Even for OLS, the reference distribution is approximate in this pooled setting with monthly refits.</p><p>The variance estimator preserved the unit of scoring while allowing forecasts issued on the same day to depend on one another in any way. For a differential $d<inline-formula>
+  <mml:math id="mzkvo3cigh">
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+  </mml:math>
+</inline-formula>\bar{d}<inline-formula>
+  <mml:math id="mlf9s9sbuz">
+    <mml:mo>,</mml:mo>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>d$ $-$ <inline-formula>
+  <mml:math id="m77q343wb7">
+    <mml:mrow>
+      <mml:mover>
+        <mml:mi>d</mml:mi>
+        <mml:mo>¯</mml:mo>
+      </mml:mover>
+    </mml:mrow>
+  </mml:math>
+</inline-formula> were summed over the available cases on each date to give a daily total <inline-formula>
+  <mml:math id="mfafe4qkag">
+    <mml:msub>
+      <mml:mi>U</mml:mi>
+      <mml:mrow>
+        <mml:mi>t</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula>, with a total of zero on days without cases. With $N<inline-formula>
+  <mml:math id="mp7h3gswv8">
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>T<inline-formula>
+  <mml:math id="mvvt2mpil7">
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>L$ lags, the variance of the mean used Bartlett weights [<xref ref-type="bibr" rid="ref_34">34</xref>]:</p>
+          
+            <disp-formula>
+              <label>(7)</label>
+              <mml:math id="msza5iptqj">
+                <mml:mi>V</mml:mi>
+                <mml:mo>=</mml:mo>
+                <mml:mfrac>
+                  <mml:mn>1</mml:mn>
+                  <mml:msup>
+                    <mml:mi>N</mml:mi>
+                    <mml:mn>2</mml:mn>
+                  </mml:msup>
+                </mml:mfrac>
+                <mml:mrow>
+                  <mml:mo>[</mml:mo>
+                  <mml:mo>+</mml:mo>
+                  <mml:mo>]</mml:mo>
+                  <mml:munderover>
+                    <mml:mo>∑</mml:mo>
+                    <mml:mrow>
+                      <mml:mi>t</mml:mi>
+                      <mml:mo>=</mml:mo>
+                      <mml:mn>1</mml:mn>
+                    </mml:mrow>
+                    <mml:mrow>
+                      <mml:mi>T</mml:mi>
+                    </mml:mrow>
+                  </mml:munderover>
+                  <mml:munderover>
+                    <mml:mo>∑</mml:mo>
+                    <mml:mrow>
+                      <mml:mi>k</mml:mi>
+                      <mml:mo>=</mml:mo>
+                      <mml:mn>1</mml:mn>
+                    </mml:mrow>
+                    <mml:mrow>
+                      <mml:mi>L</mml:mi>
+                    </mml:mrow>
+                  </mml:munderover>
+                  <mml:munderover>
+                    <mml:mo>∑</mml:mo>
+                    <mml:mrow>
+                      <mml:mi>t</mml:mi>
+                      <mml:mi>k</mml:mi>
+                      <mml:mo>=</mml:mo>
+                      <mml:mo>+</mml:mo>
+                      <mml:mn>1</mml:mn>
+                    </mml:mrow>
+                    <mml:mrow>
+                      <mml:mi>T</mml:mi>
+                    </mml:mrow>
+                  </mml:munderover>
+                  <mml:msubsup>
+                    <mml:mi>U</mml:mi>
+                    <mml:mi>t</mml:mi>
+                    <mml:mn>2</mml:mn>
+                  </mml:msubsup>
+                  <mml:mn>2</mml:mn>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>−</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:mn>1</mml:mn>
+                    <mml:mfrac>
+                      <mml:mi>k</mml:mi>
+                      <mml:mrow>
+                        <mml:mi>L</mml:mi>
+                        <mml:mo>+</mml:mo>
+                        <mml:mn>1</mml:mn>
+                      </mml:mrow>
+                    </mml:mfrac>
+                  </mml:mrow>
+                  <mml:msub>
+                    <mml:mi>U</mml:mi>
+                    <mml:mi>t</mml:mi>
+                  </mml:msub>
+                  <mml:msub>
+                    <mml:mi>U</mml:mi>
+                    <mml:mrow>
+                      <mml:mi>t</mml:mi>
+                      <mml:mi>k</mml:mi>
+                      <mml:mo>−</mml:mo>
+                    </mml:mrow>
+                  </mml:msub>
+                </mml:mrow>
+              </mml:math>
+            </disp-formula>
+          
+          <p>The mean was divided by its estimated standard error and referred to standard normal tails. Setting $L<inline-formula>
+  <mml:math id="m1vfzt839f">
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mn>6</mml:mn>
+    <mml:mn>13</mml:mn>
+    <mml:mn>27</mml:mn>
+    <mml:mo>−</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>p$ values and block intervals are pointwise and conditional on the observed forecast paths, and the set of exploratory specifications does not amount to a series of independent replications.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.10. Computational record</title>
+          
+          <p>The panel of public data was frozen before the models were compared. A second implementation reconstructed the calendar and matched inputs, solved the original ridge regressions by singular-value decomposition and used block elimination for the peer-specific penalties. It reproduced the 31,912 original ridge predictions to within 6 × 10<inline-formula>
+  <mml:math id="mznx5zrc3n">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mrow>
+        <mml:mo>−</mml:mo>
+        <mml:mn>13</mml:mn>
+      </mml:mrow>
+    </mml:msup>
+  </mml:math>
+</inline-formula> pp and matched 366,988 further prediction entries to within 3 × 10<inline-formula>
+  <mml:math id="mqfre2qcey">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mrow>
+        <mml:mo>−</mml:mo>
+        <mml:mn>12</mml:mn>
+      </mml:mrow>
+    </mml:msup>
+  </mml:math>
+</inline-formula> pp. It also confirmed the sequential weights, the primary block interval, the covariance estimates and the MW contrasts. Both implementations used the same source panel.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="results">
+      <title>4. Results</title>
+      <p>Sections 4.1 to 4.6 report the comparisons at the original fixed penalty of 0.10, which describe the behaviour of the full peer feed and the mechanism behind it. Sections 4.7 and 4.8 then let the penalty be chosen from earlier forecasts and apply formal tests; these two sections give the final assessment of the feed.</p>
+      
+        <sec>
+          
+            <title>4.1. Coverage of the update service</title>
+          
+          <p>The 698 evaluation dates offered 16,752 possible targets, of which 16,582 had sufficient local demand information and an outcome. Requiring the full set of inputs retained 15,956 cases on 667 dates, and all 24 cases were present on 649 dates. The remaining losses were concentrated in time: on 31 dates the common sample contained no prediction at any horizon, including a continuous gap from 22 January to 11 February 2026.</p><p>This gap shows how a shared feed changes the availability of the whole service. During part of the interval CPLE had invalid morning forecasts, so an error could be unavailable even though the corresponding demand was reported. Requiring that error as an input also affected the eligibility of the other authorities. The matched comparison therefore measures performance where the service could operate under this rule, and Section 4.5 returns to the missing dates with a common local fallback and a version that accepts partial peer information.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.2. Simultaneous relationships after weather adjustment</title>
+          
+          <p>The retrospective comparison used 656 complete dates at 16:00, 657 at 19:00 and 653 at 22:00. Averaged over pairs and target hours, the raw error correlation was 0.070, compared with 0.067 after the information available to Weather and 0.073 after the realised weather terms in Post. These small averages hide large differences among pairs (<xref ref-type="fig" rid="fig_2">Figure 2</xref>). Panel (a) shows the raw errors and panel (b) the residuals after Post, each entry averaging the three target-hour coefficients on complete dates.</p>
+          
+            <fig id="fig_2">
+              <label>Figure 2</label>
+              <caption>
+                <title>Pairwise correlations of demand forecast errors: (a) raw errors; (b) residuals after target-hour weather adjustment</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_Mlmepg7HXtbxwVMj.png"/>
+            </fig>
+          
+          <p>CPLE and Duke Energy Carolinas (DUK) had the strongest residual association, with a mean correlation that fell from 0.378 in the raw errors to 0.325 after the retrospective adjustment. For New York Independent System Operator (NYIS) and PJM it rose from 0.189 to 0.310. A residual correlation can rise when an adjustment removes variation specific to each area while leaving shared variation in place. Since correlation also depends on the marginal residual variances, a change in the coefficient cannot be read as the share of co-movement attributable to weather.</p><p>These two pairs allow a comparison at similar levels of residual correlation (<xref ref-type="fig" rid="fig_3">Figure 3</xref>). In the figure, hollow circles give the mean of the two directed MAE gains relative to Weather, vertical bars span the two directed gains, and diamonds mark the three highest correlations. Adding the other area’s morning errors reduced MAE for both members of the CPLE–DUK pair, by 0.0097 pp for CPLE and 0.0071 pp for DUK. For NYIS and PJM both gains were slightly negative, averaging $-$0.0017 pp. For ISO New England (ISNE) and NYIS, the direction of exchange changed the sign of the gain, a difference that a network built from an undirected correlation matrix would miss.</p>
+          
+            <fig id="fig_3">
+              <label>Figure 3</label>
+              <caption>
+                <title>Residual correlation and accuracy gain from one delayed peer</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_5YZzDTGk-YYjRiEO.png"/>
+            </fig>
+          
+          <p>Nine of the 56 directed comparisons yielded a positive pooled gain. Across the 28 pairs, the Spearman correlation between residual synchrony and the mean gain over both directions was 0.246, and the two most correlated pairs differed in whether both recipients gained.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.3. Full peer feed at the original penalty</title>
+          
+          <p><xref ref-type="table" rid="table_3">Table 3</xref> shows where the largest improvements occurred. Adding the latest local error at full strength performed slightly worse than leaving the original forecast unchanged. A fitted local correction using calendar terms, forecast levels and recent errors reduced MAE by 27.4% against the original forecast, and adding local weather lowered it further to 2.230 pp, the lowest MAE in the main sequence.</p>
+          
+            <table-wrap id="table_3">
+              <label>Table 3</label>
+              <caption>
+                <title>Mean absolute error along the information sequence</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Comparison</p></th><th colspan="1" rowspan="1"><p>Cases</p></th><th colspan="1" rowspan="1"><p>Base</p></th><th colspan="1" rowspan="1"><p>New</p></th><th colspan="1" rowspan="1"><p>Gain</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th></tr><tr><td colspan="1" rowspan="1"><p>Original to latest error</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>3.141</p></td><td colspan="1" rowspan="1"><p>3.219</p></td><td colspan="1" rowspan="1"><p>$-$0.078</p></td><td colspan="1" rowspan="1"><p>[$-$0.167, 0.018]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Original to Own</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>3.141</p></td><td colspan="1" rowspan="1"><p>2.280</p></td><td colspan="1" rowspan="1"><p>0.861</p></td><td colspan="1" rowspan="1"><p>[0.799, 0.924]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Own to Local</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.280</p></td><td colspan="1" rowspan="1"><p>2.230</p></td><td colspan="1" rowspan="1"><p>0.050</p></td><td colspan="1" rowspan="1"><p>[0.034, 0.064]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Local to Weather</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.230</p></td><td colspan="1" rowspan="1"><p>2.315</p></td><td colspan="1" rowspan="1"><p>$-$0.084</p></td><td colspan="1" rowspan="1"><p>[$-$0.118, $-$0.056]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Weather to Remote</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.315</p></td><td colspan="1" rowspan="1"><p>2.338</p></td><td colspan="1" rowspan="1"><p>$-$0.024</p></td><td colspan="1" rowspan="1"><p>[$-$0.038, $-$0.011]</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>Extending weather coverage to the other seven areas raised MAE by 0.084 pp. Weather therefore serves as a control for the regional information set, while Local provides the more demanding accuracy benchmark. Against Weather, the additional error reports raised MAE from 2.315 to 2.338 pp. The paired gain was $-$0.0238 pp, with a seven-day block interval of $-$0.0378 to $-$0.0108 pp, which corresponds to a relative deterioration of 1.03% under the fixed penalty of 0.10. This difference is modest compared with the gains from local data.</p><p>The sign was negative for each of the eight recipients, with point estimates from $-$0.0354 pp for TVA to $-$0.0093 pp for Southern Company Services, Inc. – Trans (SOCO), although several individual intervals spanned zero. <xref ref-type="table" rid="table_4">Table 4</xref> shows that the deterioration was largest at the shortest horizon. The 2026 estimate was smaller in magnitude than the 2025 estimate, and its interval extended slightly above zero. Restricting both years to the months from January to November gave a pooled gain of $-$0.0214 pp.</p>
+          
+            <table-wrap id="table_4">
+              <label>Table 4</label>
+              <caption>
+                <title>Remote versus Weather by period and target hour</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Subset</p></th><th colspan="1" rowspan="1"><p>Cases</p></th><th colspan="1" rowspan="1"><p>Weather</p></th><th colspan="1" rowspan="1"><p>Remote</p></th><th colspan="1" rowspan="1"><p>Gain</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th></tr><tr><td colspan="1" rowspan="1"><p>2025</p></td><td colspan="1" rowspan="1"><p>8,618</p></td><td colspan="1" rowspan="1"><p>2.299</p></td><td colspan="1" rowspan="1"><p>2.331</p></td><td colspan="1" rowspan="1"><p>$-$0.0321</p></td><td colspan="1" rowspan="1"><p>[$-$0.0545, $-$0.0099]</p></td></tr><tr><td colspan="1" rowspan="1"><p>2026 through 29 Nov</p></td><td colspan="1" rowspan="1"><p>7,338</p></td><td colspan="1" rowspan="1"><p>2.333</p></td><td colspan="1" rowspan="1"><p>2.347</p></td><td colspan="1" rowspan="1"><p>$-$0.0140</p></td><td colspan="1" rowspan="1"><p>[$-$0.0271, 0.0003]</p></td></tr><tr><td colspan="1" rowspan="1"><p>16:00 Eastern</p></td><td colspan="1" rowspan="1"><p>5,320</p></td><td colspan="1" rowspan="1"><p>2.378</p></td><td colspan="1" rowspan="1"><p>2.407</p></td><td colspan="1" rowspan="1"><p>$-$0.0291</p></td><td colspan="1" rowspan="1"><p>[$-$0.0471, $-$0.0110]</p></td></tr><tr><td colspan="1" rowspan="1"><p>19:00 Eastern</p></td><td colspan="1" rowspan="1"><p>5,320</p></td><td colspan="1" rowspan="1"><p>2.530</p></td><td colspan="1" rowspan="1"><p>2.554</p></td><td colspan="1" rowspan="1"><p>$-$0.0239</p></td><td colspan="1" rowspan="1"><p>[$-$0.0422, $-$0.0068]</p></td></tr><tr><td colspan="1" rowspan="1"><p>22:00 Eastern</p></td><td colspan="1" rowspan="1"><p>5,316</p></td><td colspan="1" rowspan="1"><p>2.035</p></td><td colspan="1" rowspan="1"><p>2.053</p></td><td colspan="1" rowspan="1"><p>$-$0.0184</p></td><td colspan="1" rowspan="1"><p>[$-$0.0322, $-$0.0044]</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p> <xref ref-type="fig" rid="fig_4">Figure 4</xref> gives the monthly pattern, with positive stems favouring Remote and the dotted line separating the two years. The full update improved average absolute accuracy in four of the 23 months. The gain in August 2025 was followed by the largest monthly deterioration in September, while in 2026 the largest improvement came in September. Within this short record the same calendar month could favour different models, which weakens the case for a seasonal rule.</p>
+          
+            <fig id="fig_4">
+              <label>Figure 4</label>
+              <caption>
+                <title>Monthly accuracy gain of Remote relative to Weather</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_54So7E6zxkZTRdCf.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.4. Direction and magnitude of the fixed-penalty revision</title>
+          
+          <p>The average alignment term was positive in both years (<xref ref-type="table" rid="table_5">Table 5</xref>). On the pooled sample it contributed 0.153 pp<inline-formula>
+  <mml:math id="m3jasjozbn">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> against a mean cost of 0.323 pp<inline-formula>
+  <mml:math id="mueu8uukw1">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula>, so the MSE gain was $-$0.170 pp<inline-formula>
+  <mml:math id="manskpkw1f">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula>, with a block interval entirely below zero. From 2025 to 2026 the magnitude cost fell by more than half while alignment changed less, and this accounts arithmetically for much of the smaller squared-loss penalty in the second year.</p>
+          
+            <table-wrap id="table_5">
+              <label>Table 5</label>
+              <caption>
+                <title>Squared-error decomposition of the remote revision</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Period</p></th><th colspan="1" rowspan="1"><p>Alignment</p></th><th colspan="1" rowspan="1"><p>Cost</p></th><th colspan="1" rowspan="1"><p>MSE Gain</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th><th colspan="1" rowspan="1"><p>Peak Weight</p></th></tr><tr><td colspan="1" rowspan="1"><p>Pooled</p></td><td colspan="1" rowspan="1"><p>0.153</p></td><td colspan="1" rowspan="1"><p>0.323</p></td><td colspan="1" rowspan="1"><p>$-$0.170</p></td><td colspan="1" rowspan="1"><p>[$-$0.304, $-$0.043]</p></td><td colspan="1" rowspan="1"><p>0.237</p></td></tr><tr><td colspan="1" rowspan="1"><p>2025</p></td><td colspan="1" rowspan="1"><p>0.164</p></td><td colspan="1" rowspan="1"><p>0.432</p></td><td colspan="1" rowspan="1"><p>$-$0.268</p></td><td colspan="1" rowspan="1"><p>[$-$0.493, $-$0.054]</p></td><td colspan="1" rowspan="1"><p>0.190</p></td></tr><tr><td colspan="1" rowspan="1"><p>2026</p></td><td colspan="1" rowspan="1"><p>0.140</p></td><td colspan="1" rowspan="1"><p>0.195</p></td><td colspan="1" rowspan="1"><p>$-$0.056</p></td><td colspan="1" rowspan="1"><p>[$-$0.191, 0.078]</p></td><td colspan="1" rowspan="1"><p>0.358</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>The absolute-error breakdown clarifies what the positive cross-product means. Of the 15,956 revisions, 8,100 moved towards the observation, but 442 of these overshot it far enough to increase absolute error; the other 7,856 moved away from the observation. Movement in the correct direction therefore occurred in 50.8% of cases, and only 48.0% of all revisions improved absolute accuracy. A positive aggregate cross-product is thus compatible with frequent directional mistakes.</p><p>The largest changes were the most revealing. In a retrospective ranking by absolute revision size, the top tenth of cases moved in the right direction 52.8% of the time but reduced absolute error only 45.6% of the time, with an average gain of $-$0.126 pp. Weighted by frequency, these 1,596 cases accounted for about 53% of the total MAE deterioration. Because the grouping uses the completed evaluation distribution, it serves only as a diagnostic of concentration.</p><p>In <xref ref-type="fig" rid="fig_5">Figure 5</xref>, a weight of zero retains Weather and a weight of one applies Remote in full, and the markers show the retrospective maxima. The pooled curve peaks at a weight of 0.237 and crosses zero again at 0.473, so the full revision lay well beyond the break-even weight under squared loss. The location of the peak moved from 0.190 in 2025 to 0.358 in 2026. Even the retrospective pooled maximum is only about 0.018 pp<inline-formula>
+  <mml:math id="mhtv5m9c8x">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula>, which leaves little margin for estimating a useful weight in advance.</p>
+          
+            <fig id="fig_5">
+              <label>Figure 5</label>
+              <caption>
+                <title>Squared-error gain against the fraction of the remote revision applied</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_sdDpPntfNZBndQlp.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.5. Recency, dimensionality and incomplete feeds</title>
+          
+          <p>The deterioration persisted when all peer errors were added to Own or Local at the same fixed penalty of 0.10 (<xref ref-type="table" rid="table_6">Table 6</xref>). Compressing the reports to two means or selecting a single peer moved the estimated gain closer to zero. The 2024 correlation rule produced little aggregate improvement, even though individual pairs had looked promising in the retrospective comparison.</p>
+          
+            <table-wrap id="table_6">
+              <label>Table 6</label>
+              <caption>
+                <title>Information controls and restricted peer updates</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Comparison</p></th><th colspan="1" rowspan="1"><p>Cases</p></th><th colspan="1" rowspan="1"><p>Base</p></th><th colspan="1" rowspan="1"><p>New</p></th><th colspan="1" rowspan="1"><p>Gain</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th></tr><tr><td colspan="1" rowspan="1"><p>Own to Own + peers</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.280</p></td><td colspan="1" rowspan="1"><p>2.307</p></td><td colspan="1" rowspan="1"><p>$-$0.0269</p></td><td colspan="1" rowspan="1"><p>[$-$0.0426, $-$0.0124]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Local to Local + peers</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.230</p></td><td colspan="1" rowspan="1"><p>2.257</p></td><td colspan="1" rowspan="1"><p>$-$0.0265</p></td><td colspan="1" rowspan="1"><p>[$-$0.0417, $-$0.0121]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Weather to two means</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.315</p></td><td colspan="1" rowspan="1"><p>2.317</p></td><td colspan="1" rowspan="1"><p>$-$0.0019</p></td><td colspan="1" rowspan="1"><p>[$-$0.0062, 0.0023]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Weather to one peer</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.315</p></td><td colspan="1" rowspan="1"><p>2.316</p></td><td colspan="1" rowspan="1"><p>$-$0.0014</p></td><td colspan="1" rowspan="1"><p>[$-$0.0052, 0.0024]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Local to one peer</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.230</p></td><td colspan="1" rowspan="1"><p>2.231</p></td><td colspan="1" rowspan="1"><p>$-$0.0003</p></td><td colspan="1" rowspan="1"><p>[$-$0.0041, 0.0036]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Weather to week-old</p></td><td colspan="1" rowspan="1"><p>15,596</p></td><td colspan="1" rowspan="1"><p>2.329</p></td><td colspan="1" rowspan="1"><p>2.356</p></td><td colspan="1" rowspan="1"><p>$-$0.0269</p></td><td colspan="1" rowspan="1"><p>[$-$0.0413, $-$0.0133]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Weather to recent</p></td><td colspan="1" rowspan="1"><p>15,596</p></td><td colspan="1" rowspan="1"><p>2.329</p></td><td colspan="1" rowspan="1"><p>2.354</p></td><td colspan="1" rowspan="1"><p>$-$0.0258</p></td><td colspan="1" rowspan="1"><p>[$-$0.0398, $-$0.0124]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Week-old to recent</p></td><td colspan="1" rowspan="1"><p>15,596</p></td><td colspan="1" rowspan="1"><p>2.356</p></td><td colspan="1" rowspan="1"><p>2.354</p></td><td colspan="1" rowspan="1"><p>0.0011</p></td><td colspan="1" rowspan="1"><p>[$-$0.0191, 0.0211]</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>On the 15,596 common cases of the week-old comparison, the recent reports improved MAE by 0.0011 pp relative to the older reports, with an interval from $-$0.0191 to 0.0211 pp, and both additions performed worse than their matched Weather reference. Errors from last week can retain weekly structure, so this comparison does not emulate random noise. It asks whether the more recent observations justified a preference over the same number of observations from the same sources at a longer lag.</p><p>The first three rows of <xref ref-type="table" rid="table_7">Table 7</xref> compare delays on their shared evaluation cases. Moving the cut-off closer to the origin did not guarantee a more useful peer feed. Each delay also changed the recipient’s own information and the historical rows available for training, so the differences between rows describe three feasible input schedules under the replay assumptions; they do not isolate the effect of a shorter transmission time.</p>
+          
+            <table-wrap id="table_7">
+              <label>Table 7</label>
+              <caption>
+                <title>Sensitivity of the Remote versus Weather comparison</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Specification</p></th><th colspan="1" rowspan="1"><p>Cases</p></th><th colspan="1" rowspan="1"><p>Weather</p></th><th colspan="1" rowspan="1"><p>Remote</p></th><th colspan="1" rowspan="1"><p>Gain</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th></tr><tr><td colspan="1" rowspan="1"><p>2 h delay</p></td><td colspan="1" rowspan="1"><p>15,884</p></td><td colspan="1" rowspan="1"><p>2.305</p></td><td colspan="1" rowspan="1"><p>2.333</p></td><td colspan="1" rowspan="1"><p>$-$0.0280</p></td><td colspan="1" rowspan="1"><p>[$-$0.0470, $-$0.0122]</p></td></tr><tr><td colspan="1" rowspan="1"><p>3 h delay</p></td><td colspan="1" rowspan="1"><p>15,884</p></td><td colspan="1" rowspan="1"><p>2.314</p></td><td colspan="1" rowspan="1"><p>2.337</p></td><td colspan="1" rowspan="1"><p>$-$0.0234</p></td><td colspan="1" rowspan="1"><p>[$-$0.0374, $-$0.0103]</p></td></tr><tr><td colspan="1" rowspan="1"><p>5 h delay</p></td><td colspan="1" rowspan="1"><p>15,884</p></td><td colspan="1" rowspan="1"><p>2.451</p></td><td colspan="1" rowspan="1"><p>2.470</p></td><td colspan="1" rowspan="1"><p>$-$0.0190</p></td><td colspan="1" rowspan="1"><p>[$-$0.0317, $-$0.0070]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Adjusted demand</p></td><td colspan="1" rowspan="1"><p>16,012</p></td><td colspan="1" rowspan="1"><p>2.315</p></td><td colspan="1" rowspan="1"><p>2.340</p></td><td colspan="1" rowspan="1"><p>$-$0.0255</p></td><td colspan="1" rowspan="1"><p>[$-$0.0411, $-$0.0116]</p></td></tr><tr><td colspan="1" rowspan="1"><p>One station per area</p></td><td colspan="1" rowspan="1"><p>15,524</p></td><td colspan="1" rowspan="1"><p>2.344</p></td><td colspan="1" rowspan="1"><p>2.365</p></td><td colspan="1" rowspan="1"><p>$-$0.0214</p></td><td colspan="1" rowspan="1"><p>[$-$0.0363, $-$0.0075]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Common fallback</p></td><td colspan="1" rowspan="1"><p>16,582</p></td><td colspan="1" rowspan="1"><p>2.325</p></td><td colspan="1" rowspan="1"><p>2.347</p></td><td colspan="1" rowspan="1"><p>$-$0.0229</p></td><td colspan="1" rowspan="1"><p>[$-$0.0362, $-$0.0103]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Ridge penalty 0.01</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.361</p></td><td colspan="1" rowspan="1"><p>2.401</p></td><td colspan="1" rowspan="1"><p>$-$0.0406</p></td><td colspan="1" rowspan="1"><p>[$-$0.0565, $-$0.0255]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Ridge penalty 1</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.371</p></td><td colspan="1" rowspan="1"><p>2.373</p></td><td colspan="1" rowspan="1"><p>$-$0.0015</p></td><td colspan="1" rowspan="1"><p>[$-$0.0090, 0.0056]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Boosted trees</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.305</p></td><td colspan="1" rowspan="1"><p>2.311</p></td><td colspan="1" rowspan="1"><p>$-$0.0061</p></td><td colspan="1" rowspan="1"><p>[$-$0.0124, 0.0003]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Three-penalty rule</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.327</p></td><td colspan="1" rowspan="1"><p>2.349</p></td><td colspan="1" rowspan="1"><p>$-$0.0216</p></td><td colspan="1" rowspan="1"><p>[$-$0.0337, $-$0.0100]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Peer penalty 1</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.315</p></td><td colspan="1" rowspan="1"><p>2.319</p></td><td colspan="1" rowspan="1"><p>$-$0.0042</p></td><td colspan="1" rowspan="1"><p>[$-$0.0105, 0.0015]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Peer penalty 10</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>2.315</p></td><td colspan="1" rowspan="1"><p>2.315</p></td><td colspan="1" rowspan="1"><p>0.0000</p></td><td colspan="1" rowspan="1"><p>[$-$0.0012, 0.0011]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Missing peers filled</p></td><td colspan="1" rowspan="1"><p>16,582</p></td><td colspan="1" rowspan="1"><p>2.326</p></td><td colspan="1" rowspan="1"><p>2.354</p></td><td colspan="1" rowspan="1"><p>$-$0.0287</p></td><td colspan="1" rowspan="1"><p>[$-$0.0456, $-$0.0132]</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>In the fallback comparison, both policies used the same Own model, trained on all locally eligible historical cases, whenever the common inputs were unavailable. In a separate comparison, the reference used all Weather-eligible cases and the expanded model replaced missing peer inputs with their training means. Both policies could be evaluated on 16,582 cases under each comparison, and neither reversed the main result. Excluding January and February 2026 altogether gave a gain of $-$0.0231 pp, and with block lengths of 3, 14 and 28 days the upper end of the main interval stayed below $-$0.009 pp.</p><p>With a common penalty of 1, the estimated cost in MAE almost disappeared, although Weather itself became less accurate. Raising only the peer penalty to 10 left the reference unchanged and reduced the difference to less than 0.0001 pp. The initial three-penalty rule kept a negative gain, and boosted trees narrowed the gap to 0.0061 pp with an interval that included zero. Because these isolated settings give different estimates, Section 4.7 examines the whole penalty path.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.6. Recovery of the useful component by a sequential weight</title>
+          
+          <p>Adaptive began with the weather reference alone. From the second month onwards, the estimated weight ranged from 0.157 to 0.336 (<xref ref-type="fig" rid="fig_6">Figure 6</xref>a). The largest weight followed the first month, when the evaluation history was shortest, and the decline in early 2026 contrasts with the higher retrospective optimum for that year. A rule based on all completed months necessarily reacts slowly to changes in the relative magnitudes of the two forecasts. <xref ref-type="fig" rid="fig_6">Figure 6</xref>b compares the resulting forecast and the full revision with Weather month by month.</p>
+          
+            <fig id="fig_6">
+              <label>Figure 6</label>
+              <caption>
+                <title>Sequential attenuation of the remote revision: (a) weight estimated from completed months; (b) monthly gain relative to Weather</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_tOFCBMReYgFr-57K.png"/>
+            </fig>
+          
+          <p>Compared with the full Remote forecast, Adaptive reduced MAE by 0.0235 pp (<xref ref-type="table" rid="table_8">Table 8</xref>), recovering nearly all of the 0.0238 pp loss incurred by the full update. Against Weather, its pooled MAE gain was $-$0.0003 pp and its MSE gain 0.0043 pp<inline-formula>
+  <mml:math id="mymixmuu9w">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula>, with an interval from $-$0.021 to 0.028 pp<inline-formula>
+  <mml:math id="mp5w57q9op">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> for the latter, so the data give little evidence of accuracy beyond the reference. The same rule applied to the Local and Local-plus-peers predictions gave an MAE gain of 0.0005 pp over Local, again with an interval spanning zero.</p>
+          
+            <table-wrap id="table_8">
+              <label>Table 8</label>
+              <caption>
+                <title>Sequential attenuation of the remote revision</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Baseline</p></th><th colspan="1" rowspan="1"><p>Period</p></th><th colspan="1" rowspan="1"><p>Cases</p></th><th colspan="1" rowspan="1"><p>MAE Gain</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th><th colspan="1" rowspan="1"><p>MSE Gain</p></th></tr><tr><td colspan="1" rowspan="1"><p>Weather</p></td><td colspan="1" rowspan="1"><p>Pooled</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>$-$0.0003</p></td><td colspan="1" rowspan="1"><p>[$-$0.0031, 0.0025]</p></td><td colspan="1" rowspan="1"><p>0.0043</p></td></tr><tr><td colspan="1" rowspan="1"><p>Weather</p></td><td colspan="1" rowspan="1"><p>2025</p></td><td colspan="1" rowspan="1"><p>8,618</p></td><td colspan="1" rowspan="1"><p>$-$0.0015</p></td><td colspan="1" rowspan="1"><p>[$-$0.0061, 0.0029]</p></td><td colspan="1" rowspan="1"><p>$-$0.0081</p></td></tr><tr><td colspan="1" rowspan="1"><p>Weather</p></td><td colspan="1" rowspan="1"><p>2026</p></td><td colspan="1" rowspan="1"><p>7,338</p></td><td colspan="1" rowspan="1"><p>0.0013</p></td><td colspan="1" rowspan="1"><p>[$-$0.0014, 0.0041]</p></td><td colspan="1" rowspan="1"><p>0.0189</p></td></tr><tr><td colspan="1" rowspan="1"><p>Remote</p></td><td colspan="1" rowspan="1"><p>Pooled</p></td><td colspan="1" rowspan="1"><p>15,956</p></td><td colspan="1" rowspan="1"><p>0.0235</p></td><td colspan="1" rowspan="1"><p>[0.0127, 0.0352]</p></td><td colspan="1" rowspan="1"><p>0.1746</p></td></tr><tr><td colspan="1" rowspan="1"><p>Remote</p></td><td colspan="1" rowspan="1"><p>2025</p></td><td colspan="1" rowspan="1"><p>8,618</p></td><td colspan="1" rowspan="1"><p>0.0306</p></td><td colspan="1" rowspan="1"><p>[0.0116, 0.0495]</p></td><td colspan="1" rowspan="1"><p>0.2597</p></td></tr><tr><td colspan="1" rowspan="1"><p>Remote</p></td><td colspan="1" rowspan="1"><p>2026</p></td><td colspan="1" rowspan="1"><p>7,338</p></td><td colspan="1" rowspan="1"><p>0.0153</p></td><td colspan="1" rowspan="1"><p>[0.0038, 0.0257]</p></td><td colspan="1" rowspan="1"><p>0.0746</p></td></tr></tbody></table>
+            </table-wrap>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.7. Accuracy under fixed and rolling penalties</title>
+          
+          <p>The sign of the gain changed as the penalty rose (<xref ref-type="fig" rid="fig_7">Figure 7</xref>). Panel (a) gives the MAE of each fitted model, panel (b) the paired gain from adding the peer block with pointwise 95% intervals from seven-day blocks, and the shaded band marks the original penalty. At the smallest penalty, 0.001, adding the reports cost 0.0443 pp. The difference narrowed as the penalty rose and eventually reversed; at 10 the gain was 0.0039 pp, with a pointwise interval of 0.0012 to 0.0066 pp. The two MAEs at that setting, however, were 2.586 and 2.582 pp, both well above the 2.315 pp attained by Weather at 0.10, which was the lowest Weather error on the whole grid. Choosing the penalty with the largest relative gain from sharing data would thus have delivered a poor forecast.</p>
+          
+            <fig id="fig_7">
+              <label>Figure 7</label>
+              <caption>
+                <title>Accuracy across the fixed ridge penalty grid: (a) mean absolute error; (b) paired gain from the peer block</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_RrzGnolqMHvcNiKs.png"/>
+            </fig>
+          
+          <p>The model-specific rule used 6 to 28 completed validation months. Across 552 monthly choices, it assigned a penalty of 1 to Weather on 246 occasions and to Remote on 287. Under this rule the MAE difference was $-$0.0121 pp in gain units (<xref ref-type="table" rid="table_9">Table 9</xref>), about half the loss at 0.10, with gains of $-$0.0136 pp in 2025 and $-$0.0103 pp in 2026. Applying the same selection procedure to Local gave an MAE of 2.245 pp, an advantage of 0.081 pp over tuned Weather even when both models were tuned separately.</p>
+          
+            <table-wrap id="table_9">
+              <label>Table 9</label>
+              <caption>
+                <title>Peer updates under alternative coefficient estimation rules</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Rule</p></th><th colspan="1" rowspan="1"><p>Weather</p></th><th colspan="1" rowspan="1"><p>With Peers</p></th><th colspan="1" rowspan="1"><p>Gain (pp)</p></th><th colspan="1" rowspan="1"><p>95% Interval (pp)</p></th><th colspan="1" rowspan="1"><p>Gain (MW)</p></th></tr><tr><td colspan="1" rowspan="1"><p>OLS</p></td><td colspan="1" rowspan="1"><p>2.428</p></td><td colspan="1" rowspan="1"><p>2.474</p></td><td colspan="1" rowspan="1"><p>$-$0.0462</p></td><td colspan="1" rowspan="1"><p>[$-$0.0631, $-$0.0297]</p></td><td colspan="1" rowspan="1"><p>$-$11.65</p></td></tr><tr><td colspan="1" rowspan="1"><p>Fixed, 0.10</p></td><td colspan="1" rowspan="1"><p>2.315</p></td><td colspan="1" rowspan="1"><p>2.338</p></td><td colspan="1" rowspan="1"><p>$-$0.0238</p></td><td colspan="1" rowspan="1"><p>[$-$0.0378, $-$0.0108]</p></td><td colspan="1" rowspan="1"><p>$-$5.39</p></td></tr><tr><td colspan="1" rowspan="1"><p>Fixed, 1</p></td><td colspan="1" rowspan="1"><p>2.371</p></td><td colspan="1" rowspan="1"><p>2.373</p></td><td colspan="1" rowspan="1"><p>$-$0.0015</p></td><td colspan="1" rowspan="1"><p>[$-$0.0090, 0.0056]</p></td><td colspan="1" rowspan="1"><p>$-$0.25</p></td></tr><tr><td colspan="1" rowspan="1"><p>Fixed, 10</p></td><td colspan="1" rowspan="1"><p>2.586</p></td><td colspan="1" rowspan="1"><p>2.582</p></td><td colspan="1" rowspan="1"><p>0.0039</p></td><td colspan="1" rowspan="1"><p>[0.0012, 0.0066]</p></td><td colspan="1" rowspan="1"><p>1.43</p></td></tr><tr><td colspan="1" rowspan="1"><p>Model-specific</p></td><td colspan="1" rowspan="1"><p>2.326</p></td><td colspan="1" rowspan="1"><p>2.338</p></td><td colspan="1" rowspan="1"><p>$-$0.0121</p></td><td colspan="1" rowspan="1"><p>[$-$0.0219, $-$0.0027]</p></td><td colspan="1" rowspan="1"><p>$-$3.57</p></td></tr><tr><td colspan="1" rowspan="1"><p>Peer-specific</p></td><td colspan="1" rowspan="1"><p>2.326</p></td><td colspan="1" rowspan="1"><p>2.328</p></td><td colspan="1" rowspan="1"><p>$-$0.0017</p></td><td colspan="1" rowspan="1"><p>[$-$0.0045, 0.0006]</p></td><td colspan="1" rowspan="1"><p>$-$0.36</p></td></tr><tr><td colspan="1" rowspan="1"><p>Peer only, base 0.10</p></td><td colspan="1" rowspan="1"><p>2.315</p></td><td colspan="1" rowspan="1"><p>2.316</p></td><td colspan="1" rowspan="1"><p>$-$0.0011</p></td><td colspan="1" rowspan="1"><p>[$-$0.0059, 0.0035]</p></td><td colspan="1" rowspan="1"><p>$-$0.30</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>The peer-specific rule excluded all peer reports in 395 of 552 decisions, and in another 118 the selected peer penalty exceeded the common penalty. These counts refer to monthly decisions for individual authority–horizon combinations, each of which governs many predictions. With this flexibility the gain relative to tuned Weather was $-$0.0017 pp, with a block interval from $-$0.0045 to 0.0006 pp. Keeping the base penalty at 0.10 and tuning only the peer contribution gave a similarly small difference.</p><p>The MW comparison weights each case by its own load scale before averaging. At the fixed penalty of 0.10, adding peer reports raised MAE by 5.39 MW per forecast (95% interval 1.91 to 8.82 MW), with increases ranging from 2.01 MW for ISNE to 17.45 MW for PJM. The model-specific increase was 3.57 MW (1.01 to 6.18 MW), and the peer-specific rule brought it down to 0.36 MW ($-$0.10 to 0.88 MW), 93% below the fixed-penalty value. A monetary estimate would also require the imbalance direction, settlement rules and the operating response to each forecast.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.8. Predictive content and realised loss</title>
+          
+          <p>In the nested OLS comparison, the adjusted mean was 0.3505 pp<inline-formula>
+  <mml:math id="mjgn1pgh1g">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula>, with an upper-tail $p<inline-formula>
+  <mml:math id="mknmlwybiy">
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>M</mml:mi>
+    <mml:mi>S</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mn>0.031</mml:mn>
+    <mml:mn>10</mml:mn>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>-$0.309 pp<inline-formula>
+  <mml:math id="mnlvqn8tyg">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula>, and the squared size of the revision averaged 0.659 pp<inline-formula>
+  <mml:math id="m1kwl10vd7">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula>. The adjustment changed the sign of the comparison because it removed a term larger than the measured alignment.</p>
+          
+            <table-wrap id="table_10">
+              <label>Table 10</label>
+              <caption>
+                <title>Paired loss tests and Clark–West adjustment</title>
+              </caption>
+              <table><tr><th >Rule</th><th >MAE <mml:math id="mg6prjosry">
+  <mml:mi>z</mml:mi>
+</mml:math></th><th ><mml:math id="m9phfwddad">
+  <mml:mi>p</mml:mi>
+</mml:math></th><th >MSE <mml:math id="mhw5m8kx1o">
+  <mml:mi>z</mml:mi>
+</mml:math></th><th ><mml:math id="mgabrpi5uk">
+  <mml:mi>p</mml:mi>
+</mml:math></th><th >Adjusted</th><th >CW <mml:math id="mwnb9kev05">
+  <mml:mi>z</mml:mi>
+</mml:math></th><th ><mml:math id="mjzjhla24q">
+  <mml:mi>p</mml:mi>
+</mml:math></th></tr><tr><td >OLS</td><td >$-$5.421</td><td >$&lt;$0.001</td><td >$-$2.957</td><td >0.003</td><td >0.3505</td><td >1.873</td><td >0.031</td></tr><tr><td >Fixed, 0.10</td><td >$-$3.432</td><td >$&lt;$0.001</td><td >$-$2.496</td><td >0.013</td><td >0.1529</td><td >2.506</td><td >0.006</td></tr><tr><td >Fixed, 1</td><td >$-$0.407</td><td >0.684</td><td >0.432</td><td >0.665</td><td >0.0975</td><td >2.727</td><td >0.003</td></tr><tr><td >Fixed, 10</td><td >2.896</td><td >0.004</td><td >3.161</td><td >0.002</td><td >0.0542</td><td >3.684</td><td >$&lt;$0.001</td></tr><tr><td >Model-specific</td><td >$-$2.468</td><td >0.014</td><td >$-$2.074</td><td >0.038</td><td >0.0847</td><td >1.884</td><td >0.030</td></tr><tr><td >Peer-specific</td><td >$-$1.254</td><td >0.210</td><td >$-$1.264</td><td >0.206</td><td >$-$0.0046</td><td >$-$0.399</td><td >0.655</td></tr><tr><td >Peer only, base 0.10</td><td >$-$0.453</td><td >0.651</td><td >0.286</td><td >0.775</td><td >0.0491</td><td >1.479</td><td >0.070</td></tr></table>
+            </table-wrap>
+          
+          <p>One of the 552 OLS fits lacked one independent column in both designs. Omitting January 2025, the month containing this fit, left full column rank throughout; the adjusted differential then fell to 0.142 pp<inline-formula>
+  <mml:math id="m2prosxefi">
+    <mml:msup>
+      <mml:mi/>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula>, although its standard error also fell and the one-sided $p<inline-formula>
+  <mml:math id="m3ufw9oe5a">
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>O</mml:mi>
+    <mml:mi>L</mml:mi>
+    <mml:mi>S</mml:mi>
+    <mml:mn>0.022</mml:mn>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>−</mml:mo>
+  </mml:math>
+</inline-formula>p<inline-formula>
+  <mml:math id="ml18oggh6n">
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mn>0.031</mml:mn>
+    <mml:mn>0.038</mml:mn>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+  </mml:math>
+</inline-formula>p$ value of 0.014 for the model-specific rule and 0.210 when separate peer penalties and omission were allowed, and under the latter rule the adjusted mean was close to zero. A receiver that often discards the whole block issues many identical forecasts, leaving little room for either a large alignment term or a large magnitude cost. The interval is compatible with small changes in either direction; no equivalence margin was set.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="discussion">
+      <title>5. Discussion</title>
+      
+        <sec>
+          
+            <title>5.1. Different value of the same report for different receivers</title>
+          
+          <p>The two strongest pairs in the retrospective analysis, CPLE–DUK and NYIS–PJM, kept similar residual correlations after adjustment for realised weather, yet only CPLE–DUK showed a positive point estimate in both directions of the afternoon update. ISNE–NYIS is a telling contrast: reversing the direction of exchange changed the sign of the gain while the correlation and nominal age stayed the same. A ranking of candidate suppliers by contemporaneous correlation would give both members of a pair the same recommendation.</p><p>In age-of-information terms [<xref ref-type="bibr" rid="ref_4">4</xref>], a report from the hour ending at 11:00 has a nominal age of three hours at the 14:00 origin. For the three target hours it must carry information across gaps of five, eight and eleven hours, which are different prediction tasks even though the message enters the system at one age. Status-update models allow a message to have a value that depends on its content and delivery time [<xref ref-type="bibr" rid="ref_5">5</xref>]. The replay measures the consequence for a receiver directly, by scoring its existing prediction and its revision against the same outcome, and shows that the result depends on what the receiver already knows, on the target and on the loss function. This receiver-specific view is the main extension that the study adds to a purely age-based description of information freshness.</p><p>The weekly substitution helps to bound this interpretation. The newer and the week-old observations came from the same sources, and the estimates gave little reason to prefer one set in aggregate. Weekly demand patterns may keep an older observation useful, while the day-ahead forecast and local errors may already absorb much of the persistent information in a recent measurement. The replay estimates the incremental accuracy of these particular inputs; a general decay curve for information value would require varying the age of the incoming stream while fixing the receiver's other inputs and training cases.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.2. Favourable adjusted tests and worse forecasts</title>
+          
+          <p>Forecast encompassing [<xref ref-type="bibr" rid="ref_28">28</xref>] offers a useful reading of the squared-loss curve. Its slope at a weight of zero measures the scope for a small move towards the competing prediction, and its height at one measures what happens under complete adoption. The Clark–West adjustment [<xref ref-type="bibr" rid="ref_26">26</xref>] retains the slope term, so a positive slope can coexist with a negative height at one whenever the squared revision is large enough. The relationship is algebraic. What the data add is the size of the discrepancy and evidence on how far a weight estimated from previous months can close it.</p><p>The penalty experiment gives two reasons for caution. First, the apparent value of the additional regressors depends on how well the common regressors are estimated. With a large common penalty, the other areas’ errors can partly substitute for information suppressed in the base model, which is consistent with the relative improvement at 10 and the much poorer absolute forecasts there. Second, fitting more regional predictors can be costly even before electricity reports enter the model: Local remained more accurate than Weather under rolling selection, and the 70 additional weather terms may be noisy, redundant or hard to estimate with the available history. These data cannot separate those explanations conclusively.</p><p>The option of not using a message is central to the interpretation of a negative gain. With optimal decisions and costless information, a receiver could always fall back on its original policy. In the replay, estimating coefficients and choosing among candidate rules each add uncertainty [<xref ref-type="bibr" rid="ref_27">27</xref>]. The near-zero differences under the peer-specific and sequential rules show that a receiver can contain most of the damage from excessive corrections with rules fitted only to past forecasts. Whether another forecasting procedure could use the reports profitably remains open.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.3. Practical use for operators and data services</title>
+          
+          <p>The protocol translates directly into a procurement test for a proposed feed. A paired trial would record three predictions at each decision time: one from the best local procedure available before the trial, one with the proposed regional controls and one with the additional reports. Logging missed updates alongside these predictions separates unreliable delivery from low conditional accuracy, a distinction that mattered here when one missing input removed three weeks of updates for every authority. Once outcomes arrive, the cumulative cross-product and squared revision show whether a smaller response deserves testing in a later period, and a shrinkage-or-omission rule of the kind evaluated here limits the cost of a feed that turns out to add little. Decisions on procurement or reserve scheduling would still need a prespecified operating loss and the price of the feed.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.4. Limits and next tests</title>
+          
+          <p>Only eight US balancing authorities, one daily origin and three horizons enter the replay. The expanding history gives later estimates more observations, and the second year ends in November, so differences between years can reflect changes in the demand process, in the training sample or in both. Joint resampling of dates preserves much of the dependence among the predictions but provides no independent evidence about other networks. Pairwise comparisons share recipients and dates, and testing individual links in a later year would require fixing their selection in advance.</p><p>Two airport stations cannot capture the full weather exposure of a large territory. Wind, cloud cover, local demand composition and the operators’ own weather inputs may all contribute to residual co-movement. The target-hour adjustment measures association conditional on the selected proxies and cannot establish that a disturbance passed between systems. More generally, each difference between predictions includes changes in the coefficients on shared variables when a model is refitted.</p><p>The most useful extension would retain the actual arrival time and every release of each message. Repeating the comparison with the original morning reports while keeping outcomes fixed would isolate input revisions, and scoring the same forecasts against preliminary and final demand would then isolate target revisions. A second daily origin would show whether the same sources are informative at another point in the operating day. These steps are needed before the simulated clock can be read as a measure of the value of faster delivery.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="conclusions">
+      <title>6. Conclusions</title>
+      <p>This study proposed and tested a receiver-side protocol for valuing a delayed information feed in intraday electricity demand forecasting. Applied to eight US balancing authorities and 15,956 matched forecasts, it showed that most of the accuracy gain over the published day-ahead forecast came from a local correction, which reduced mean absolute error by 27.4%. Contemporaneous error correlation gave limited guidance about the accuracy gained from a delayed peer report: the two most correlated pairs gave different answers about sharing, and the direction of exchange mattered.</p><p>The decomposition of squared-error gains into alignment and magnitude terms explained why the nested least-squares test found predictive content while full revisions increased loss. Estimation rules chosen only from earlier forecasts improved the outcome substantially. Selecting a common penalty for each model halved the fixed-penalty loss, and allowing separate shrinkage or omission of the peer variables cut the increase from 5.39 MW to 0.36 MW per forecast, with an interval spanning zero. A sequential weight likewise recovered nearly all of the loss caused by the full update.</p><p>For these eight systems, the value of sharing reports depends as much on the forecast being replaced and on the size of the response to new data as on the age and correlation of the reports. The protocol gives operators and data service providers a transparent way to decide whether a regional feed should be bought, down-weighted or left out, and to cap the cost of a feed that adds little. The main limitations are the small number of systems, the single daily origin and the use of revised archives, and a prospective trial with first-release messages is the natural next test.</p>
+    </sec>
+  </body>
+  <back>
+    <ack>
+      <title>Acknowledgments</title>
+      
+    </ack>
+    <app-group>
+      <app>
+        <title>Appendix</title>
+        
+      </app>
+    </app-group>
+    <notes>
+      <title>Author Contributions</title>
+      
+    </notes>
+    <notes>
+      <title>Funding</title>
+      
+    </notes>
+    <notes>
+      <title>Informed Consent Statement</title>
+      
+    </notes>
+    <notes>
+      <title>Data Availability Statement</title>
+      <p>The original data are publicly available from the EIA [<xref ref-type="bibr" rid="ref_29">29</xref>], the Iowa Environmental Mesonet [<xref ref-type="bibr" rid="ref_30">30</xref>], and Open-Meteo [<xref ref-type="bibr" rid="ref_32">32</xref>]. The processed data and analysis code are available from the corresponding author upon reasonable request.</p>
+    </notes>
+    <notes notes-type="COI-statement">
+      <title>Conflicts of Interest</title>
+      <p>The author declares no conflicts of interest.</p>
+    </notes>
+    <ref-list>
+      <title>References</title>
+      <ref id="ref_1">
+        <label>1.</label>
+        <element-citation publication-type="journal">
+          <article-title>Interregional transmission and resource adequacy: An empirical analysis of peak demand coincidence and power flows in the United States, 2016–2024</article-title>
+          <issue>4</issue>
+          <page-range>045003</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Cheyette</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Kemp</surname>
+              <given-names>J. M.</given-names>
+            </name>
+            <name>
+              <surname>Gorman</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Millstein</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Jeong</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1088/2516-1083/aea1d3</pub-id>
+          <source>Prog. Energy</source>
+          <volume>8</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_2">
+        <label>2.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Evaluating the spatial correlations of multi-area load forecasting errors</article-title>
+          <page-range>1-6</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Cheng</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Kang</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Zhu</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Luo</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Que</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/PMAPS.2016.7764153</pub-id>
+          <publisher-name>Beijing, China</publisher-name>
+          <source>, https://doi.org/10.1109/PMAPS.2016.7764153</source>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_3">
+        <label>3.</label>
+        <element-citation publication-type="journal">
+          <article-title>Probabilistic analysis of electricity load forecasting errors</article-title>
+          <page-range>112807</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Caro</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Juan</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.epsr.2026.112807</pub-id>
+          <source>Electr. Power Syst. Res.</source>
+          <volume>255</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_4">
+        <label>4.</label>
+        <element-citation publication-type="journal">
+          <article-title>Age of information: An introduction and survey</article-title>
+          <issue>5</issue>
+          <page-range>1183-1210</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Yates</surname>
+              <given-names>R. D.</given-names>
+            </name>
+            <name>
+              <surname>Sun</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Brown</surname>
+              <given-names>D. R.</given-names>
+            </name>
+            <name>
+              <surname>Kaul</surname>
+              <given-names>S. K.</given-names>
+            </name>
+            <name>
+              <surname>Modiano</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Ulukus</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/JSAC.2021.3065072</pub-id>
+          <source>IEEE J. Sel. Areas Commun.</source>
+          <volume>39</volume>
+          <year>2021</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_5">
+        <label>5.</label>
+        <element-citation publication-type="journal">
+          <article-title>On the value of information in status update systems</article-title>
+          <issue>4</issue>
+          <page-range>449</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zou</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Subramaniam</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3390/e24040449</pub-id>
+          <source>Entropy</source>
+          <volume>24</volume>
+          <year>2022</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_6">
+        <label>6.</label>
+        <element-citation publication-type="journal">
+          <article-title>Online refinement of day-ahead forecasting using intraday data for campus-level load</article-title>
+          <page-range>1189-1200</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ji</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Yang</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Geng</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Jiang</surname>
+              <given-names>Q.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1049/gtd2.12359</pub-id>
+          <source>IET Gener. Transm. Distrib.</source>
+          <volume>16</volume>
+          <year>2022</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_7">
+        <label>7.</label>
+        <element-citation publication-type="journal">
+          <article-title>Non-Gaussian residual based short term load forecast adjustment for distribution feeders</article-title>
+          <page-range>10731-10741</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Stephen</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Telford</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Galloway</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/ACCESS.2020.2965320</pub-id>
+          <source>IEEE Access</source>
+          <volume>8</volume>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_8">
+        <label>8.</label>
+        <element-citation publication-type="journal">
+          <article-title>Intraday residual transfer learning in minimally observed power distribution networks dynamic state estimation</article-title>
+          <page-range>e13</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lu</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Stephen</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Brown</surname>
+              <given-names>B.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1017/dce.2024.10</pub-id>
+          <source>Data-Centric Eng.</source>
+          <volume>5</volume>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_9">
+        <label>9.</label>
+        <element-citation publication-type="journal">
+          <article-title>Adaptive multi-tiered intraday load forecasting strategy with real-time error correction</article-title>
+          <issue>4</issue>
+          <page-range>953</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Selakov</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Janković</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Bošković</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Turudić</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Pajić</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Vukmirović</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3390/en19040953</pub-id>
+          <source>Energies</source>
+          <volume>19</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_10">
+        <label>10.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Spatio-temporal short term load forecasting using graph neural networks</article-title>
+          <page-range>320-323</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mansoor</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Shabbir</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Ali</surname>
+              <given-names>M. Y.</given-names>
+            </name>
+            <name>
+              <surname>Rauf</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Khalid</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Arshad</surname>
+              <given-names>N.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/ICRERA59003.2023.10269401</pub-id>
+          <publisher-name>Oshawa, ON, Canada</publisher-name>
+          <source>, https://doi.org/10.1109/ICRERA59003.2023.10269401</source>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_11">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <article-title>M-GBT: Multi-region short-term electricity load forecasting framework based on graph Bayesian transformer network</article-title>
+          <issue>2</issue>
+          <page-range>3199-3212</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zhou</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Dong</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Ji</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Yuan</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Lai</surname>
+              <given-names>C. S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TCE.2026.3685394</pub-id>
+          <source>IEEE Trans. Consum. Electron.</source>
+          <volume>72</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_12">
+        <label>12.</label>
+        <element-citation publication-type="journal">
+          <article-title>A dual-confirmation multivariate feature selection framework using partial lag correlation matrix function for multi-region electricity load forecasting</article-title>
+          <issue>1</issue>
+          <page-range>75</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ardilla</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Saikhu</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Sutikno</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1186/s42162-026-00689-8</pub-id>
+          <source>Energy Inform.</source>
+          <volume>9</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_13">
+        <label>13.</label>
+        <element-citation publication-type="journal">
+          <article-title>Next-day electricity load forecasting with daily–weekly residual structure: A comparative study</article-title>
+          <issue>22</issue>
+          <page-range>5213</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Li</surname>
+              <given-names>X.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3390/electronics15225213</pub-id>
+          <source>Electronics</source>
+          <volume>15</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_14">
+        <label>14.</label>
+        <element-citation publication-type="journal">
+          <article-title>Short-term load forecasting under extreme temperatures based on Transformer–TCN and BiGRU residual correction</article-title>
+          <issue>23</issue>
+          <page-range>3817</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Liu</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Liu</surname>
+              <given-names>Q.</given-names>
+            </name>
+            <name>
+              <surname>Huang</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Zhao</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Xu</surname>
+              <given-names>X.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3390/pr14233817</pub-id>
+          <source>Processes</source>
+          <volume>14</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_15">
+        <label>15.</label>
+        <element-citation publication-type="journal">
+          <article-title>Probabilistic electric load forecasting: A tutorial review</article-title>
+          <issue>3</issue>
+          <page-range>914-938</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hong</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Fan</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.ijforecast.2015.11.011</pub-id>
+          <source>Int. J. Forecast.</source>
+          <volume>32</volume>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_16">
+        <label>16.</label>
+        <element-citation publication-type="journal">
+          <article-title>Weather station selection for electric load forecasting</article-title>
+          <issue>2</issue>
+          <page-range>286-295</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hong</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>White</surname>
+              <given-names>L.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.ijforecast.2014.07.001</pub-id>
+          <source>Int. J. Forecast.</source>
+          <volume>31</volume>
+          <year>2015</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_17">
+        <label>17.</label>
+        <element-citation publication-type="journal">
+          <article-title>Time of day effects of temperature and daylight on short term electricity load</article-title>
+          <page-range>169-183</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Moral-Carcedo</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Pérez-García</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.energy.2019.02.158</pub-id>
+          <source>Energy</source>
+          <volume>174</volume>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_18">
+        <label>18.</label>
+        <element-citation publication-type="journal">
+          <article-title>Relative humidity for load forecasting models</article-title>
+          <issue>1</issue>
+          <page-range>191-198</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Xie</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Chen</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Hong</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Laing</surname>
+              <given-names>T. D.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TSG.2016.2547964</pub-id>
+          <source>IEEE Trans. Smart Grid</source>
+          <volume>9</volume>
+          <year>2018</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_19">
+        <label>19.</label>
+        <element-citation publication-type="journal">
+          <article-title>On the influence of weather forecast errors in short-term load forecasting models</article-title>
+          <issue>3</issue>
+          <page-range>1751-1758</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Fay</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Ringwood</surname>
+              <given-names>J. V.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TPWRS.2009.2038704</pub-id>
+          <source>IEEE Trans. Power Syst.</source>
+          <volume>25</volume>
+          <year>2010</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_20">
+        <label>20.</label>
+        <element-citation publication-type="journal">
+          <article-title>Probabilistic load forecasting using post-processed weather ensemble predictions</article-title>
+          <page-range>1008-1020</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ludwig</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Arora</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Taylor</surname>
+              <given-names>J. W.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/01605682.2022.2115411</pub-id>
+          <source>J. Oper. Res. Soc.</source>
+          <volume>74</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_21">
+        <label>21.</label>
+        <element-citation publication-type="journal">
+          <article-title>Feature-engineered long-term hourly load forecasting with climatic uncertainty integration</article-title>
+          <page-range>113375</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Paulos</surname>
+              <given-names>J. P.</given-names>
+            </name>
+            <name>
+              <surname>Azevedo</surname>
+              <given-names>F.</given-names>
+            </name>
+            <name>
+              <surname>Fidalgo</surname>
+              <given-names>J. N.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.epsr.2026.113375</pub-id>
+          <source>Electr. Power Syst. Res.</source>
+          <volume>260</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_22">
+        <label>22.</label>
+        <element-citation publication-type="journal">
+          <article-title>Developing reliable hourly electricity demand data through screening and imputation</article-title>
+          <page-range>155</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ruggles</surname>
+              <given-names>T. H.</given-names>
+            </name>
+            <name>
+              <surname>Farnham</surname>
+              <given-names>D. J.</given-names>
+            </name>
+            <name>
+              <surname>Tong</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Caldeira</surname>
+              <given-names>K.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1038/s41597-020-0483-x</pub-id>
+          <source>Sci. Data</source>
+          <volume>7</volume>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_23">
+        <label>23.</label>
+        <element-citation publication-type="journal">
+          <article-title>Forecast evaluation for data scientists: Common pitfalls and best practices</article-title>
+          <issue>2</issue>
+          <page-range>788-832</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hewamalage</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Ackermann</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Bergmeir</surname>
+              <given-names>C.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1007/s10618-022-00894-5</pub-id>
+          <source>Data Min. Knowl. Discov.</source>
+          <volume>37</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_24">
+        <label>24.</label>
+        <element-citation publication-type="journal">
+          <article-title>Comparing predictive accuracy</article-title>
+          <issue>3</issue>
+          <page-range>253-263</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Diebold</surname>
+              <given-names>F. X.</given-names>
+            </name>
+            <name>
+              <surname>Mariano</surname>
+              <given-names>R. S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/07350015.1995.10524599</pub-id>
+          <source>J. Bus. Econ. Stat.</source>
+          <volume>13</volume>
+          <year>1995</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_25">
+        <label>25.</label>
+        <element-citation publication-type="journal">
+          <article-title>The stationary bootstrap</article-title>
+          <issue>428</issue>
+          <page-range>1303-1313</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Politis</surname>
+              <given-names>D. N.</given-names>
+            </name>
+            <name>
+              <surname>Romano</surname>
+              <given-names>J. P.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/01621459.1994.10476870</pub-id>
+          <source>J. Am. Stat. Assoc.</source>
+          <volume>89</volume>
+          <year>1994</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_26">
+        <label>26.</label>
+        <element-citation publication-type="journal">
+          <article-title>Approximately normal tests for equal predictive accuracy in nested models</article-title>
+          <issue>1</issue>
+          <page-range>291-311</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Clark</surname>
+              <given-names>T. E.</given-names>
+            </name>
+            <name>
+              <surname>West</surname>
+              <given-names>K. D.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.jeconom.2006.05.023</pub-id>
+          <source>J. Econom.</source>
+          <volume>138</volume>
+          <year>2007</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_27">
+        <label>27.</label>
+        <element-citation publication-type="journal">
+          <article-title>A simple explanation of the forecast combination puzzle</article-title>
+          <issue>3</issue>
+          <page-range>331-355</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Smith</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Wallis</surname>
+              <given-names>K. F.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1111/j.1468-0084.2008.00541.x</pub-id>
+          <source>Oxf. Bull. Econ. Stat.</source>
+          <volume>71</volume>
+          <year>2009</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_28">
+        <label>28.</label>
+        <element-citation publication-type="journal">
+          <article-title>Tests for forecast encompassing</article-title>
+          <issue>2</issue>
+          <page-range>254-259</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Harvey</surname>
+              <given-names>D. I.</given-names>
+            </name>
+            <name>
+              <surname>Leybourne</surname>
+              <given-names>S. J.</given-names>
+            </name>
+            <name>
+              <surname>Newbold</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/07350015.1998.10524759</pub-id>
+          <source>J. Bus. Econ. Stat.</source>
+          <volume>16</volume>
+          <year>1998</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_29">
+        <label>29.</label>
+        <element-citation publication-type="webpage">
+          <article-title>Hourly electric grid monitor: About the data</article-title>
+          <source>, https://www.eia.gov/electricity/930-content/about.html</source>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_30">
+        <label>30.</label>
+        <element-citation publication-type="webpage">
+          <article-title>ASOS-AWOS-METAR data download</article-title>
+          <source>, https://mesonet.agron.iastate.edu/request/download.phtml</source>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_31">
+        <label>31.</label>
+        <element-citation publication-type="webpage">
+          <article-title>Changes to NWS products for the international airport in West Palm Beach, FL</article-title>
+          <source>, https://mesonet.agron.iastate.edu/wx/afos/p.php?e=202607082219&amp;pil=PNSMFL</source>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_32">
+        <label>32.</label>
+        <element-citation publication-type="webpage">
+          <article-title>Previous runs API</article-title>
+          <source>, https://open-meteo.com/en/docs/previous-runs-api</source>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_33">
+        <label>33.</label>
+        <element-citation publication-type="journal">
+          <article-title>Greedy function approximation: A gradient boosting machine</article-title>
+          <issue>5</issue>
+          <page-range>1189-1232</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Friedman</surname>
+              <given-names>J. H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1214/aos/1013203451</pub-id>
+          <source>Ann. Stat.</source>
+          <volume>29</volume>
+          <year>2001</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_34">
+        <label>34.</label>
+        <element-citation publication-type="journal">
+          <article-title>A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix</article-title>
+          <issue>3</issue>
+          <page-range>703-708</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Newey</surname>
+              <given-names>W. K.</given-names>
+            </name>
+            <name>
+              <surname>West</surname>
+              <given-names>K. D.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.2307/1913610</pub-id>
+          <source>Econometrica</source>
+          <volume>55</volume>
+          <year>1987</year>
+        </element-citation>
+      </ref>
+    </ref-list>
+  </back>
+</article>
