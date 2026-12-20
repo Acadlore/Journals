@@ -1,0 +1,3175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN" "JATS-journalpublishing1-3.dtd">
+<article xml:lang="en" dtd-version="1.3" article-type="research-article" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+  <front>
+    <journal-meta>
+      <journal-id journal-id-type="publisher-id">IDA</journal-id>
+      <journal-id journal-id-type="doi">10.56578</journal-id>
+      <journal-title-group>
+        <journal-title>Information Dynamics and Applications</journal-title>
+        <abbrev-journal-title abbrev-type="issn">Inf. Dyn. Appl.</abbrev-journal-title>
+        <abbrev-journal-title abbrev-type="publisher">IDA</abbrev-journal-title>
+      </journal-title-group>
+      <issn publication-format="electronic">2958-1494</issn>
+      <issn publication-format="print">2958-1486</issn>
+      <publisher>
+        <publisher-name>Acadlore</publisher-name>
+      </publisher>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="publisher-id">AR-upKSCnmnDt43YwCAg8qiCyJcxfn6DEJ2</article-id>
+      <article-id pub-id-type="doi">10.56578/ida050305</article-id>
+      <article-categories>
+        <subj-group>
+          <subject>Articles</subject>
+        </subj-group>
+      </article-categories>
+      <title-group>
+        <article-title>Allocating a Fixed Message Budget Between Receiver Feedback and Object Reports in Cooperative Perception</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author" rid="aff_1">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0009-0005-8608-4325</contrib-id>
+          <name>
+            <surname>Zhang</surname>
+            <given-names>Ziqi</given-names>
+          </name>
+          <email/>
+        </contrib>
+        <contrib contrib-type="author" rid="aff_1,2">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0009-0007-3444-9884</contrib-id>
+          <name>
+            <surname>Deng</surname>
+            <given-names>Nan</given-names>
+          </name>
+          <email>dengnan@hbun.edu.cn</email>
+        </contrib>
+        <aff id="aff_1">School of Mathematics and Computer Science, Hebei Minzu Normal University, 067000 Chengde, China</aff>
+        <aff id="aff_2">The Technology Innovation Center of Cultural Tourism Big Data of Hebei Province, 067000 Chengde, China</aff>
+      </contrib-group>
+      <pub-date publication-format="electronic" date-type="pub">
+        <day>29</day>
+        <month>09</month>
+        <year>2026</year>
+      </pub-date>
+      <volume>5</volume>
+      <issue>3</issue>
+      <fpage>209</fpage>
+      <lpage>222</lpage>
+      <page-range>209-222</page-range>
+      <history>
+        <date date-type="received">
+          <day>31</day>
+          <month>07</month>
+          <year>2026</year>
+        </date>
+        <date date-type="accepted">
+          <day>25</day>
+          <month>09</month>
+          <year>2026</year>
+        </date>
+      </history>
+      <permissions>
+        <copyright-statement>©2026 by the author(s)</copyright-statement>
+        <copyright-year>2026</copyright-year>
+        <license license-type="open-access" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+          <license-p> Published by Acadlore Publishing Services Limited, Hong Kong. This article is available for free download and can be reused and cited, provided that the original published version is credited, under the CC BY 4.0 license.</license-p>
+        </license>
+      </permissions>
+      <abstract><p>In cooperative perception, a vehicle can spend part of its message budget asking neighbours to give lower priority to vehicles it already tracks. The same bytes could carry another object record. We compared these allocations in 541 exchanges drawn from 14 CooperScene recordings, using directional cellular vehicle-to-everything (C-V2X) measurements to determine which requests and replies could pass. With 272 application bytes per exchange, a 128-bit Bloom filter describing the receiver’s earlier object list raised mean coverage of locally missing vehicle identities from 27.9% to 38.5%. The request nearly halved the number of distinct reports that duplicated the recipient’s own observations. Compressing the list cost 0.3 percentage points of coverage, compared with 2.7 points lost as the list aged. A request carrying just the receiver’s earlier coordinates did better still, reaching 41.8% with a trained ranking. An examination of 59,708 membership decisions revealed why distance was so informative. Within the union of sampled annotations, a 50 m radius reproduced every vehicle list and a 25 m radius reproduced every roadside list. When we removed a persistent angular sector from the receiver’s observations, the membership summary overtook the trained position rule by 1.3 points for a 90° sector and 1.5 points for a 180° sector. The choice of request format therefore hinges on how closely range predicts local list membership and how long departures from that pattern persist.</p></abstract>
+      <kwd-group>
+        <kwd>Cooperative perception</kwd>
+        <kwd>Receiver feedback</kwd>
+        <kwd>Object selection</kwd>
+        <kwd>Bloom filter</kwd>
+        <kwd>Value of information</kwd>
+        <kwd>Information freshness</kwd>
+        <kwd>Vehicle-to-everything communication</kwd>
+      </kwd-group>
+      <counts>
+        <count count-type="contributors" count="2"/>
+        <fig-count count="5"/>
+        <table-count count="8"/>
+        <ref-count count="28"/>
+      </counts>
+    </article-meta>
+  </front>
+  <body>
+    <sec sec-type="intro">
+      <title>1. Introduction</title>
+      <p>In a replay of 541 exchanges among vehicles and roadside units, sending fewer records recovered about 377 more missing vehicle identities. The recipients had spent the space for one object record on a short account of what they could already see. They did better still when they sent just their coordinates. That finding raises a difficulty for anyone testing cooperative perception on recorded scenes. If distance alone tells a neighbour which vehicles the recipient can see, a comparison of message formats may largely measure the geometry of the annotations.</p><p>This regularity bears directly on the design of cooperative perception messages. Work on message generation and congestion control [<xref ref-type="bibr" rid="ref_1">1</xref>], [<xref ref-type="bibr" rid="ref_2">2</xref>] has examined when stations transmit and, more recently, how many objects they include under load [<xref ref-type="bibr" rid="ref_3">3</xref>]. Once a station has secured space for a reply, it still needs to decide which records deserve that space. A sender may have an excellent view of a vehicle that the recipient can already track. A less familiar object at the edge of the sender’s range may be the only one that extends the recipient’s view.</p><p>We approached the allocation problem by setting aside 32 bytes in an exchange involving two responding vehicles and a roadside unit. One responder could use those bytes for an additional object. Alternatively, the receiving vehicle could broadcast a request to all three responders. Any gain from this request must survive the loss of one forward record, the delay between compiling the request and using the replies, and the possibility that only some responders hear it. Moreover, three replies about the same missing vehicle fill just one gap in the recipient’s list.</p><p>We used the common track identifiers in CooperScene [<xref ref-type="bibr" rid="ref_4">4</xref>] to follow individual vehicles across agents and the directional cellular vehicle-to-everything (C-V2X) measurements to distinguish missed requests from missed replies. We used a Bloom filter [<xref ref-type="bibr" rid="ref_5">5</xref>], [<xref ref-type="bibr" rid="ref_6">6</xref>] to encode the receiver’s earlier list. Each responder could then move likely duplicates down its ranking without having to reconstruct the list. We counted the distinct vehicle identities that the replies added at a specified deadline.</p><p>In the original comparison, all 14 recordings favoured the filter over an additional forward record. During development we found that providing the responder with the recipient’s location changed the comparison substantially. We therefore repeated the allocation with coordinates in the request, examined the geometry of the released lists and deliberately introduced gaps that a distance rule could not locate. These later experiments explore why a particular message worked on this benchmark and where its advantage might end.</p>
+    </sec>
+    <sec sec-type="">
+      <title>2. Selecting objects for a shared channel</title>
+      
+        <sec>
+          
+            <title>2.1. Redundancy across senders and over time</title>
+          
+          <p>Congestion control regulates access to the channel [<xref ref-type="bibr" rid="ref_7">7</xref>]. Redundancy filters act on the objects awaiting transmission [<xref ref-type="bibr" rid="ref_8">8</xref>], [<xref ref-type="bibr" rid="ref_9">9</xref>]. Deleting one record saves the same number of application bytes whether the recipient already has a copy, a second sender is about to supply one, or the record is the sole observation of a vehicle beyond the recipient’s view. Only in the last case does deletion necessarily cost an identity, provided that the object is still present when the message is used.</p><p>Distance filters [<xref ref-type="bibr" rid="ref_10">10</xref>], [<xref ref-type="bibr" rid="ref_11">11</xref>] appeal partly because a sender can apply them before it knows much about the recipient. Range from the observing sensor can indicate the quality of a measurement, whereas range from a recipient may indicate whether that recipient has a measurement at all. Lyu et al. [<xref ref-type="bibr" rid="ref_12">12</xref>] weigh relevance against accuracy and carry the same value of information into congestion control [<xref ref-type="bibr" rid="ref_13">13</xref>]. Here the narrower aim is to extend the set of vehicles represented at one recipient. A second observation of a known vehicle may improve its estimated position, but it cannot extend that set.</p><p>A list also has a useful lifetime. Age of information [<xref ref-type="bibr" rid="ref_14">14</xref>] gives the time since the freshest available update was generated. At a fixed age, a list entry can remain correct while the recorded position drifts several metres. Conversely, the position of a stationary car may be accurate long after another vehicle has obscured it. In the latter case, telling a neighbour to give that car low priority may deprive the recipient of the very report it needs. We score identity recovery and position recovery separately to distinguish these effects.</p><p>Studies of interruption-aware fusion [<xref ref-type="bibr" rid="ref_15">15</xref>] and adaptive responses to communication loss [<xref ref-type="bibr" rid="ref_16">16</xref>] address failures during cooperation, and lossy vehicle-to-vehicle (V2V) links have also been built into the training of feature fusion [<xref ref-type="bibr" rid="ref_17">17</xref>]. In a two-way exchange, however, losing a request has a different consequence from losing a reply. A neighbour that hears nothing can still send objects in its usual order, whereas a reply lost on the way back eliminates every selected record. A single availability flag for the pair of agents would collapse these two outcomes.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.2. What an object request can convey</title>
+          
+          <p>Where2comm selects spatial regions through confidence maps [<xref ref-type="bibr" rid="ref_18">18</xref>], What2comm separates feature content [<xref ref-type="bibr" rid="ref_19">19</xref>], and Confidence-V2X exploits confidence for sparse communication [<xref ref-type="bibr" rid="ref_20">20</xref>]. Our exchange begins downstream of feature processing, with a list of objects at each station. The receiver sends no new object centres in a membership request. Its influence on coverage comes entirely from persuading other stations to change the order in which they transmit their own records.</p><p>The distinction becomes important when choosing data for evaluation. DAIR-V2X [<xref ref-type="bibr" rid="ref_21">21</xref>], V2V4Real [<xref ref-type="bibr" rid="ref_22">22</xref>] and RCooper [<xref ref-type="bibr" rid="ref_23">23</xref>] span vehicle–infrastructure, vehicle–vehicle and roadside configurations. Sensor placement and the set of possible partners vary widely across collections [<xref ref-type="bibr" rid="ref_24">24</xref>]. CooperScene combines observations from moving vehicles and a roadside unit with measurements for both directions of each link. Its annotation process includes cross-agent box fusion, track refinement and manual review [<xref ref-type="bibr" rid="ref_4">4</xref>].</p><p>The resulting common identifiers give an unusually clean account of repeated reports. On the road, a responder would have to associate its own tracks with those of another vehicle [<xref ref-type="bibr" rid="ref_25">25</xref>]. An incorrect association could suppress a useful observation [<xref ref-type="bibr" rid="ref_26">26</xref>]. We examine the consequences of missing associations and also encode occupied cells, which allows the sender to query a request without a common track number.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>3. Replay of vehicle and roadside exchanges</title>
+      
+        <sec>
+          
+            <title>3.1. From recordings to exchanges</title>
+          
+          <p>We drew windows from all 14 CooperScene recordings released by the University of California, Riverside [<xref ref-type="bibr" rid="ref_4">4</xref>]. Each recording follows three vehicles and one roadside unit. We kept the published split, with ten scenes for training, scenes 13 and 14 for validation and scenes 2 and 8 for testing. The archive manifest records each member’s path, uncompressed length and cyclic redundancy check. The accompanying script retrieves the required files without storing the complete point clouds or image archives. Both are available from the corresponding author.</p><p>All four agents have metadata at 9,974 common indices. Twelve directed links per index yield 119,688 potential readings. The 1,164 missing readings all belong to scene 1. A further 33,359 of the 118,524 observed readings record zero bytes. We retained the zeros as intervals in which no bytes arrived and excluded exchanges with missing readings from the paired comparison.</p><p>The common annotation period is shorter. Vehicle lists exist for all four agents at 6,164 indices (<xref ref-type="table" rid="table_1">Table 1</xref>). We ordered these indices within each scene and sampled the centre of each of 13 equal strata. Given $N<inline-formula>
+  <mml:math id="mj5u3f22mi">
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>j<inline-formula>
+  <mml:math id="mvi6fxevyq">
+    <mml:mo>(</mml:mo>
+  </mml:math>
+</inline-formula>j<inline-formula>
+  <mml:math id="micvj7d1uz">
+    <mml:mo>=</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mn>0</mml:mn>
+  </mml:math>
+</inline-formula>\ldots<inline-formula>
+  <mml:math id="mirpgvr43b">
+    <mml:mo>,</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mn>12</mml:mn>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+  </mml:math>
+</inline-formula>\lfloor (j + 0.5)N/13 \rfloor<inline-formula>
+  <mml:math id="m2yegcf03s">
+    <mml:mo>.</mml:mo>
+    <mml:mi>W</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>-$3, 0, 3 and 6 relative to the selected index $t$. The resulting 182 windows do not overlap within scenes. A long recording contributes as many windows as a short one, although observations within a recording may remain correlated.</p>
+          
+            <table-wrap id="table_1">
+              <label>Table 1</label>
+              <caption>
+                <title>Recorded indices and eligible exchanges by split</title>
+              </caption>
+              <table><tr><th >Split</th><th >Scenes</th><th >Metadata Indices</th><th >Labelled Indices</th><th >Windows</th><th >Eligible Exchanges</th><th >Targets</th></tr><tr><td >Train</td><td >10</td><td >6,752</td><td >4,050</td><td >130</td><td >385</td><td >2,879</td></tr><tr><td >Validation</td><td >2</td><td >1,299</td><td >802</td><td >26</td><td >78</td><td >465</td></tr><tr><td >Test</td><td >2</td><td >1,923</td><td >1,312</td><td >26</td><td >78</td><td >545</td></tr><tr><td >All</td><td >14</td><td >9,974</td><td >6,164</td><td >182</td><td >541</td><td >3,889</td></tr></table>
+            </table-wrap>
+          
+          <p>Each window supplies three possible exchanges. One vehicle requests observations from the other two vehicles and the roadside unit. We rotate the requesting role and score the alternatives separately. The byte allowance covers a single exchange with one intended recipient. Of 546 possible exchanges, five lacked a link reading and 541 qualified for comparison. Among the 3,246 readings retained, 588 were zeros.</p><p>The 2,912 annotation files in these windows contained 32,525 vehicle entries. Whenever two agents listed the same identifier at the same index, their reported centres coincided exactly. We could therefore trace individual reports through the exchange without estimating an association threshold. The same agreement rules out using differences between those centres to estimate the localisation error of independent sensors.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.2. Counting distinct additions at the deadline</title>
+          
+          <p>Write <inline-formula>
+  <mml:math id="mcc3haz0zu">
+    <mml:msub>
+      <mml:mi>A</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>u</mml:mi>
+        <mml:mo>,</mml:mo>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> for the set of vehicle identifiers listed by agent $i<inline-formula>
+  <mml:math id="md6p93xjbq">
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+  </mml:math>
+</inline-formula>u<inline-formula>
+  <mml:math id="mm8tj3ijal">
+    <mml:mo>,</mml:mo>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+  </mml:math>
+</inline-formula>\mathcal{I}<inline-formula>
+  <mml:math id="mb5hwznluk">
+    <mml:mo>.</mml:mo>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+  </mml:math>
+</inline-formula>r<inline-formula>
+  <mml:math id="mo9obkoz3i">
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+  </mml:math>
+</inline-formula>h$ are the vehicles present in at least one list at the deadline and missing from its own list.</p>
+          
+            <disp-formula>
+              <label>(1)</label>
+              <mml:math id="mrdx6z524v">
+                <mml:msub>
+                  <mml:mi>Y</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>r</mml:mi>
+                    <mml:mi>h</mml:mi>
+                    <mml:mo>,</mml:mo>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:msub>
+                  <mml:mi>A</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>r</mml:mi>
+                    <mml:mi>t</mml:mi>
+                    <mml:mi>h</mml:mi>
+                    <mml:mo>,</mml:mo>
+                    <mml:mo>+</mml:mo>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:mrow>
+                  <mml:mo>(</mml:mo>
+                  <mml:mo>)</mml:mo>
+                  <mml:munder>
+                    <mml:mo>⋃</mml:mo>
+                    <mml:mrow>
+                      <mml:mi>i</mml:mi>
+                      <mml:mo>∈</mml:mo>
+                      <mml:mrow>
+                        <mml:mi data-mjx-variant="-tex-calligraphic">I</mml:mi>
+                      </mml:mrow>
+                    </mml:mrow>
+                  </mml:munder>
+                  <mml:msub>
+                    <mml:mi>A</mml:mi>
+                    <mml:mrow>
+                      <mml:mi>i</mml:mi>
+                      <mml:mi>t</mml:mi>
+                      <mml:mi>h</mml:mi>
+                      <mml:mo>,</mml:mo>
+                      <mml:mo>+</mml:mo>
+                    </mml:mrow>
+                  </mml:msub>
+                </mml:mrow>
+                <mml:mi>∖</mml:mi>
+              </mml:math>
+            </disp-formula>
+          
+          <p>We score the replies three index steps after selection and score the same replies again at six steps. An object that has left every list by the deadline earns no credit. A vehicle may still count if a different agent supplies its deadline annotation. Vehicles missed by all four agents lie outside the observable population.</p><p>Denote by <inline-formula>
+  <mml:math id="mjx2pchwry">
+    <mml:msub>
+      <mml:mrow>
+        <mml:mi data-mjx-variant="-tex-calligraphic">R</mml:mi>
+      </mml:mrow>
+      <mml:mi>r</mml:mi>
+    </mml:msub>
+  </mml:math>
+</inline-formula> the three responders serving $r<inline-formula>
+  <mml:math id="mdsi3sd68c">
+    <mml:mo>.</mml:mo>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>M_i<inline-formula>
+  <mml:math id="muei742m1a">
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+  </mml:math>
+</inline-formula>i$ after the forward link check. Taking the union of the replies gives the following count of recovered targets.</p>
+          
+            <disp-formula>
+              <label>(2)</label>
+              <mml:math id="mxioob8sya">
+                <mml:msub>
+                  <mml:mi>G</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>r</mml:mi>
+                    <mml:mi>h</mml:mi>
+                    <mml:mo>,</mml:mo>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:mrow>
+                  <mml:mo>|</mml:mo>
+                  <mml:mo>∩</mml:mo>
+                  <mml:mo>|</mml:mo>
+                  <mml:msub>
+                    <mml:mi>Y</mml:mi>
+                    <mml:mrow>
+                      <mml:mi>r</mml:mi>
+                      <mml:mi>h</mml:mi>
+                      <mml:mo>,</mml:mo>
+                    </mml:mrow>
+                  </mml:msub>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:munder>
+                      <mml:mo>⋃</mml:mo>
+                      <mml:mrow>
+                        <mml:mi>i</mml:mi>
+                        <mml:mo>∈</mml:mo>
+                        <mml:msub>
+                          <mml:mrow>
+                            <mml:mi data-mjx-variant="-tex-calligraphic">R</mml:mi>
+                          </mml:mrow>
+                          <mml:mi>r</mml:mi>
+                        </mml:msub>
+                      </mml:mrow>
+                    </mml:munder>
+                    <mml:msub>
+                      <mml:mi>M</mml:mi>
+                      <mml:mi>i</mml:mi>
+                    </mml:msub>
+                  </mml:mrow>
+                </mml:mrow>
+              </mml:math>
+            </disp-formula>
+          
+          <p>A second copy of a recovered identity adds nothing to this count. Within scene $s<inline-formula>
+  <mml:math id="mrlgh5ke0y">
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>\mathcal{E}_s<inline-formula>
+  <mml:math id="m3no8pi9fu">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>e$ identifies an exchange with its assigned receiver and scoring horizon.</p>
+          
+            <disp-formula>
+              <label>(3)</label>
+              <mml:math id="m3tmkiz7zq">
+                <mml:msub>
+                  <mml:mi>C</mml:mi>
+                  <mml:mi>s</mml:mi>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:mfrac>
+                  <mml:mrow>
+                    <mml:munder>
+                      <mml:mo>∑</mml:mo>
+                      <mml:mrow>
+                        <mml:mi>e</mml:mi>
+                        <mml:mo>∈</mml:mo>
+                        <mml:msub>
+                          <mml:mrow>
+                            <mml:mi data-mjx-variant="-tex-calligraphic">E</mml:mi>
+                          </mml:mrow>
+                          <mml:mi>s</mml:mi>
+                        </mml:msub>
+                      </mml:mrow>
+                    </mml:munder>
+                    <mml:msub>
+                      <mml:mi>G</mml:mi>
+                      <mml:mi>e</mml:mi>
+                    </mml:msub>
+                  </mml:mrow>
+                  <mml:mrow>
+                    <mml:munder>
+                      <mml:mo>∑</mml:mo>
+                      <mml:mrow>
+                        <mml:mi>e</mml:mi>
+                        <mml:mo>∈</mml:mo>
+                        <mml:msub>
+                          <mml:mrow>
+                            <mml:mi data-mjx-variant="-tex-calligraphic">E</mml:mi>
+                          </mml:mrow>
+                          <mml:mi>s</mml:mi>
+                        </mml:msub>
+                      </mml:mrow>
+                    </mml:munder>
+                    <mml:mrow>
+                      <mml:mo>|</mml:mo>
+                    </mml:mrow>
+                    <mml:msub>
+                      <mml:mi>Y</mml:mi>
+                      <mml:mi>e</mml:mi>
+                    </mml:msub>
+                    <mml:mo>|</mml:mo>
+                  </mml:mrow>
+                </mml:mfrac>
+              </mml:math>
+            </disp-formula>
+          
+          <p>An exchange with no targets contributes zero to the numerator and denominator. Within a scene, exchanges with many missing vehicles consequently carry more weight. Across scenes, we take the arithmetic mean of the 14 coverage ratios. We also pool the counts before division to show what changes when each opportunity has equal weight across the archive. Differences between coverage scores are expressed in percentage points.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.3. Transmission order and service measurements</title>
+          
+          <p>The three principal events in <xref ref-type="fig" rid="fig_1">Figure 1</xref> are list encoding at <inline-formula>
+  <mml:math id="mdzknkc1vy">
+    <mml:mi>t</mml:mi>
+    <mml:mo>−</mml:mo>
+    <mml:mn>3</mml:mn>
+  </mml:math>
+</inline-formula>, selection of reply records at $t<inline-formula>
+  <mml:math id="misrbu41te">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>t+3$. An index step nominally spans 100 ms. The greatest separation between LiDAR timestamps at a common index was 152.6 ms across the metadata archive. An agent may also reuse an earlier frame after a loss [<xref ref-type="bibr" rid="ref_4">4</xref>]. We consequently checked the order of the individual events against their nanosecond timestamps.</p>
+          
+            <fig id="fig_1">
+              <label>Figure 1</label>
+              <caption>
+                <title>Timing of one request and response exchange</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_BA3NSHGTj68lF0gC.png"/>
+            </fig>
+          
+          <p>For a request from vehicle $r<inline-formula>
+  <mml:math id="mfttmue26r">
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+  </mml:math>
+</inline-formula>i<inline-formula>
+  <mml:math id="mefme9f3j6">
+    <mml:mo>,</mml:mo>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>i<inline-formula>
+  <mml:math id="mch2sw32qc">
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+  </mml:math>
+</inline-formula>r<inline-formula>
+  <mml:math id="mcmid923y2">
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>t-1<inline-formula>
+  <mml:math id="m4ylypf8bq">
+    <mml:mo>.</mml:mo>
+    <mml:mi>F</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>r<inline-formula>
+  <mml:math id="mkkdj0d4sn">
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+  </mml:math>
+</inline-formula>i<inline-formula>
+  <mml:math id="m58u5cexvq">
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>t+2$. The request reading must lie between list encoding and record selection, and the reply reading between selection and scoring. The shortest measured separation of a source observation and its service reading was 48.0 ms. Selection preceded the primary deadline by 148.4 to 451.6 ms across the sampled pairs. The traces give no packet times within those intervals.</p><p>We pass an entire bundle if the recorded byte count covers its reserved size. The smallest positive reading in the archive was 1,470 bytes, larger than any bundle in the experiment. Thus a positive reading admitted the full bundle in the replay and a zero reading blocked it. The counts describe recorded traffic and supply a common pattern of service opportunities for the replay. They do not measure spare channel capacity.</p><p>We required all six directional readings even for policies that use only the three replies. To check the timing convention, we shifted both readings one index earlier or one index later, enforcing the same temporal order and scoring the original and shifted schedules on their common eligible exchanges. A further comparison allowed all requests and replies to pass.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.4. Two allocations of the same bytes</title>
+          
+          <p>Each of three responders reserves a 16-byte header and $K$ object records of 32 bytes apiece. The last 32 bytes buy either a seventh record at the primary quota or a broadcast request with a 16-byte header and 16-byte payload. The total application allowance is identical for the two allocations.</p>
+          
+            <disp-formula>
+              <label>(4)</label>
+              <mml:math id="myl2ot9nmb">
+                <mml:mn>3</mml:mn>
+                <mml:mn>16</mml:mn>
+                <mml:mn>32</mml:mn>
+                <mml:mn>32</mml:mn>
+                <mml:mn>80</mml:mn>
+                <mml:mn>96</mml:mn>
+                <mml:mo>(</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mi>K</mml:mi>
+                <mml:mi>K</mml:mi>
+              </mml:math>
+            </disp-formula>
+          
+          <p>With $K<inline-formula>
+  <mml:math id="m2qnoypsy8">
+    <mml:mo>=</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mn>2</mml:mn>
+    <mml:mn>272</mml:mn>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>W</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+  </mml:math>
+</inline-formula>K<inline-formula>
+  <mml:math id="my8zxq3jof">
+    <mml:mo>=</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mn>1</mml:mn>
+    <mml:mn>4</mml:mn>
+    <mml:mn>8.</mml:mn>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>z</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>V</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>W</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+  </mml:math>
+</inline-formula>K$ slots per responder and no request provides the reference for measuring what the last record alone buys.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.5. Ranking candidates and querying the receiver’s list</title>
+          
+          <p>Before hearing a request, a responder assigns each candidate a score estimating the chance that it will be a target three steps later. The responder knows whether it is the roadside unit, how far the candidate lies from its own LiDAR pose, whether it listed the candidate three indices ago and how far the candidate has moved horizontally since then. For a new object the displacement is set to zero and the presence flag distinguishes it from a stationary track. We calculate range using the pose in the annotation file. The separate position stored with the communication measurements enters the geometric analysis in Section 5.</p><p>We fitted a histogram gradient boosting classifier [<xref ref-type="bibr" rid="ref_27">27</xref>] to those four attributes. We fixed the learning rate at 0.075 for 60 rounds, allowed at most eight leaves per tree and required at least 60 observations per leaf. The L2 penalty was two throughout, with no early stopping or parameter search. For each training scene we fitted the classifier on the other nine. One fit on all ten training scenes supplied rankings for validation and testing. The model sees no absolute coordinates, scene labels, timestamps, link outcomes or identifiers. In the absence of feedback it therefore gives a candidate the same score for all recipients.</p><p>Training pairs each annotated candidate with every applicable recipient, including cases where link measurements are missing. Service records are needed only to evaluate delivery. We used identifiers to construct the labels and a fixed digest to break ties. For comparison we sent an extra record under four simpler rankings. Two start at opposite ends of the sender’s range, following the distance filters in Section 2.1. A third places new tracks first and sorts the remainder by decreasing displacement. The fourth uses a random order.</p><p>The request changes this ranking in one pass. For each identifier in its earlier list, the receiver takes three successive 32-bit segments of a SHA-256 digest, reduces each modulo 128 and sets the bits at the resulting positions. The responder checks the same three positions for each candidate. If any bit is clear, the candidate goes into the first group. All others go into the second. The responder preserves the original order within each group and sends the first $K$ records from the concatenated groups. A missed request leaves the original ranking intact.</p><p>A positive query can represent a genuine match or a collision. Both move the candidate back in the queue, but neither removes it. If a sender has only two candidates and two slots, the request cannot change the contents of the reply. Competition for the last slot is what makes a collision costly. A genuine match can also be costly if the receiver loses sight of the vehicle after sending the request.</p><p>We averaged over 32 fixed hash seeds, using a common seed for all responders to a request and sender-specific digests for the random ranking. Shorter filters of 32 and 64 bits leave bytes vacant. A 256-bit filter requires 16 extra bytes and checks the effect of more storage outside the matched budget. To simulate missing track associations, we used a deterministic random draw per identifier to force a specified fraction of queries to return absent. This perturbation breaks potential matches without introducing associations between unrelated tracks.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.6. Accounting for a lost slot and a delayed reply</title>
+          
+          <p>We held the opportunities for forward transmission fixed while changing one part of the exchange at a time. Write $P<inline-formula>
+  <mml:math id="m4lli0avef">
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>B<inline-formula>
+  <mml:math id="mcwrcgjaaw">
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>K<inline-formula>
+  <mml:math id="mis42oy66z">
+    <mml:mi>s</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>I</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>F<inline-formula>
+  <mml:math id="mk1d6pcqej">
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>I</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>L<inline-formula>
+  <mml:math id="mvl92jcdn1">
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>t-3<inline-formula>
+  <mml:math id="m5rj17e7tk">
+    <mml:mo>.</mml:mo>
+    <mml:mi>P</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>y</mml:mi>
+  </mml:math>
+</inline-formula>H<inline-formula>
+  <mml:math id="mmhiicwgy3">
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>S<inline-formula>
+  <mml:math id="m5vsxiuf22">
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>F<inline-formula>
+  <mml:math id="m6sokkbgqc">
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>L<inline-formula>
+  <mml:math id="m7h9d7xcu5">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>H<inline-formula>
+  <mml:math id="m2l2dusvsp">
+    <mml:mo>.</mml:mo>
+    <mml:mi>P</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>y</mml:mi>
+  </mml:math>
+</inline-formula>S$ includes all three potential sources of loss. The differences between successive scores sum to the observed change.</p>
+          
+            <disp-formula>
+              <label>(5)</label>
+              <mml:math id="mhcpvfvmvk">
+                <mml:mi>S</mml:mi>
+                <mml:mi>P</mml:mi>
+                <mml:mi>B</mml:mi>
+                <mml:mi>P</mml:mi>
+                <mml:mi>F</mml:mi>
+                <mml:mi>B</mml:mi>
+                <mml:mi>L</mml:mi>
+                <mml:mi>F</mml:mi>
+                <mml:mi>H</mml:mi>
+                <mml:mi>L</mml:mi>
+                <mml:mi>S</mml:mi>
+                <mml:mi>H</mml:mi>
+                <mml:mo>−</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>)</mml:mo>
+              </mml:math>
+            </disp-formula>
+          
+          <p>The five increments in Eq. (5) account in turn for surrendering the slot, avoiding objects held locally, using an older list, compressing that list and missing some requests. Their sum is fixed by the endpoints. Interactions can redistribute the increments if we change the order of the intervening policies. Even with access to future local membership, $F<inline-formula>
+  <mml:math id="m1dcz86jc4">
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+  </mml:math>
+</inline-formula>K$ slots of every responder that could report it. An edge requires both a listing at selection and forward service. A maximum-cardinality bipartite matching [<xref ref-type="bibr" rid="ref_28">28</xref>] fills as many slots as possible with distinct targets. This calculation gives a central scheduler advance knowledge of the deadline lists and successful links. Its score bounds the six-slot allocation at the primary quota.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.7. Sampling uncertainty and checks on the replay</title>
+          
+          <p>The unit of resampling was a complete recording. We drew 14 scenes with replacement 20,000 times, carrying all policy scores for a scene into the same draw. For each score or paired difference, we took the central 95% of the bootstrap distribution, discarding 2.5% from each tail. These descriptive intervals capture variation among recordings with the classifiers held fixed. Neither additional vehicles in a window nor additional hash seeds increase the number of recordings. We also examined the sign of each scene difference, recalculated the mean after omitting each scene and retained separate results for the two official test recordings.</p><p>Early development used three of the 13 strata from every recording, including the two test scenes. We repeated comparisons after excluding those strata. Two exploratory variants grew out of the development run. In one, a sender already has the recipient’s earlier position at no charge and adds the distances from that point to the candidate and to itself. In the other, the receiver hashes occupied four-metre squares at <inline-formula>
+  <mml:math id="mrlh04nnmb">
+    <mml:mi>t</mml:mi>
+    <mml:mo>−</mml:mo>
+    <mml:mn>3</mml:mn>
+  </mml:math>
+</inline-formula>. A responder checks the candidate’s earlier cell or, for a new track, its current cell. We repeated the cell experiment with independent Gaussian errors of standard deviation 1 m on each horizontal coordinate. Scoring still uses shared identities.</p><p>The position check requires at least one centre delivered for a recovered identifier to lie within 2 m horizontally of its deadline annotation. We either held the reported centre fixed or projected the observed displacement from <inline-formula>
+  <mml:math id="mmq8abc6ba">
+    <mml:mi>t</mml:mi>
+    <mml:mo>−</mml:mo>
+    <mml:mn>3</mml:mn>
+  </mml:math>
+</inline-formula> to $t$ over the nominal number of steps remaining. New tracks retained their reported centre under both rules. The 2 m tolerance defines a diagnostic measure of localisation accuracy and has no safety interpretation.</p><p>A second implementation started from the source lists, service records and saved classifier scores. It reconstructed the rankings and filter responses and recounted distinct hits. To check the matching result by a different route, it enumerated the cuts of the network with three responders. The two implementations share the classifier fits.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.8. Coordinates in the request payload</title>
+          
+          <p>The free-position experiment prompted a comparison in which coordinates, too, had to travel over the reverse link. We kept the header and the 16-byte payload unchanged. One format uses the whole payload for membership. A second allocates eight bytes to the two earlier horizontal coordinates and leaves the balance empty. A third uses the remaining eight bytes for a 64-bit filter. We used the released coordinates, assuming negligible quantisation error.</p><p>A responder receiving coordinates could apply the classifier with the two additional distances or simply start with the object farthest from the reported position. The combined format applied the membership test after ranking by the position model. If delivery failed, each responder used its original local scores. For the restricted comparison we removed the development strata from fitting as well as scoring. This comparison followed examination of the initial results and remained exploratory.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>4. Coverage under a fixed application budget</title>
+      
+        <sec>
+          
+            <title>4.1. Fewer reports and more distinct vehicles</title>
+          
+          <p>With two slots at each responder and one additional record assigned to one of the three, the local ranking recovered 27.9% of the missing identities on average. Spending the last 32 bytes on the request raised coverage to 38.5% (<xref ref-type="table" rid="table_2">Table 2</xref>). The paired difference was 10.6 percentage points, with a 95% scene interval of 7.6 to 13.7. Pooling all 3,889 opportunities gave 26.6% and 36.3%, respectively. The smaller pooled difference reflects the greater weight given to busy exchanges.</p>
+          
+            <table-wrap id="table_2">
+              <label>Table 2</label>
+              <caption>
+                <title>Coverage by ordering rule at the primary allowance</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Ordering Rule</p></th><th colspan="1" rowspan="1"><p>Mean (%)</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th><th colspan="1" rowspan="1"><p>Train</p></th><th colspan="1" rowspan="1"><p>Validation</p></th><th colspan="1" rowspan="1"><p>Test</p></th></tr><tr><td colspan="1" rowspan="1"><p>Random order</p></td><td colspan="1" rowspan="1"><p>29.1</p></td><td colspan="1" rowspan="1"><p>25.5 to 32.5</p></td><td colspan="1" rowspan="1"><p>28.9</p></td><td colspan="1" rowspan="1"><p>33.5</p></td><td colspan="1" rowspan="1"><p>25.7</p></td></tr><tr><td colspan="1" rowspan="1"><p>Nearest to sender</p></td><td colspan="1" rowspan="1"><p>29.2</p></td><td colspan="1" rowspan="1"><p>25.5 to 33.0</p></td><td colspan="1" rowspan="1"><p>29.4</p></td><td colspan="1" rowspan="1"><p>33.2</p></td><td colspan="1" rowspan="1"><p>24.0</p></td></tr><tr><td colspan="1" rowspan="1"><p>Farthest from sender</p></td><td colspan="1" rowspan="1"><p>28.5</p></td><td colspan="1" rowspan="1"><p>23.9 to 33.7</p></td><td colspan="1" rowspan="1"><p>28.3</p></td><td colspan="1" rowspan="1"><p>33.4</p></td><td colspan="1" rowspan="1"><p>24.7</p></td></tr><tr><td colspan="1" rowspan="1"><p>New, then moving</p></td><td colspan="1" rowspan="1"><p>27.2</p></td><td colspan="1" rowspan="1"><p>23.3 to 31.2</p></td><td colspan="1" rowspan="1"><p>27.2</p></td><td colspan="1" rowspan="1"><p>32.6</p></td><td colspan="1" rowspan="1"><p>21.9</p></td></tr><tr><td colspan="1" rowspan="1"><p>Local model, equal slots</p></td><td colspan="1" rowspan="1"><p>24.1</p></td><td colspan="1" rowspan="1"><p>21.2 to 26.9</p></td><td colspan="1" rowspan="1"><p>24.3</p></td><td colspan="1" rowspan="1"><p>25.1</p></td><td colspan="1" rowspan="1"><p>22.0</p></td></tr><tr><td colspan="1" rowspan="1"><p>Local model, extra record</p></td><td colspan="1" rowspan="1"><p>27.9</p></td><td colspan="1" rowspan="1"><p>24.6 to 31.0</p></td><td colspan="1" rowspan="1"><p>28.0</p></td><td colspan="1" rowspan="1"><p>29.5</p></td><td colspan="1" rowspan="1"><p>25.7</p></td></tr><tr><td colspan="1" rowspan="1"><p>Membership summary</p></td><td colspan="1" rowspan="1"><p>38.5</p></td><td colspan="1" rowspan="1"><p>32.6 to 44.1</p></td><td colspan="1" rowspan="1"><p>38.5</p></td><td colspan="1" rowspan="1"><p>45.2</p></td><td colspan="1" rowspan="1"><p>31.7</p></td></tr><tr><td colspan="1" rowspan="1"><p>Matching bound</p></td><td colspan="1" rowspan="1"><p>51.4</p></td><td colspan="1" rowspan="1"><p>43.8 to 58.9</p></td><td colspan="1" rowspan="1"><p>51.0</p></td><td colspan="1" rowspan="1"><p>62.3</p></td><td colspan="1" rowspan="1"><p>42.7</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>The learned ranking on its own was unexceptional. Sending the nearest objects first covered 29.2% of targets, and even random selection reached 29.1%. Both figures exceed the 27.9% obtained by the classifier with the extra slot. Keeping the same classifier for both allocations allowed us to attribute any change in the order of the candidates to the request. The membership score also exceeded the best of the simpler forward rankings by 9.3 points.</p><p>The lines in <xref ref-type="fig" rid="fig_2">Figure 2</xref> run in the same direction in every scene. Their lengths vary from 1.5 points in scene 4 to 20.0 in scene 12. Removing a single recording left a mean gain between 9.9 and 11.3 points. The two test recordings warrant separate attention. Coverage went from 22.3% to 25.3% in scene 2 and from 29.2% to 38.1% in scene 8. Their average gain of 6.0 points was appreciably smaller than the estimate across all three splits.</p>
+          
+            <fig id="fig_2">
+              <label>Figure 2</label>
+              <caption>
+                <title>Coverage under extra-record and membership policies by scene</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_ih65gMgmjaMquhb6.png"/>
+            </fig>
+          
+          <p>The counts in <xref ref-type="table" rid="table_3">Table 3</xref> explain how a smaller set of replies could cover more vehicles. We counted every copy of an identifier after the first as a repeat. Of the distinct identifiers left, some were already on the local list, others had disappeared from all lists, and the remainder were hits. This partition lets us follow a change in the number of records all the way through to a change in coverage.</p>
+          
+            <table-wrap id="table_3">
+              <label>Table 3</label>
+              <caption>
+                <title>Delivered records and distinct target hits by quota</title>
+              </caption>
+              <table><tr><th >Quota</th><th >Rule</th><th >Received</th><th >Repeated</th><th >Local</th><th >Departed</th><th >Hits</th></tr><tr><td >1</td><td >Extra record</td><td >1,781.7</td><td >169.7</td><td >970.0</td><td >12.7</td><td >629.3</td></tr><tr><td >1</td><td >Membership</td><td >1,348.0</td><td >151.4</td><td >376.8</td><td >11.2</td><td >808.6</td></tr><tr><td >2</td><td >Extra record</td><td >3,058.7</td><td >384.7</td><td >1,613.7</td><td >27.0</td><td >1,033.3</td></tr><tr><td >2</td><td >Membership</td><td >2,649.0</td><td >394.9</td><td >812.5</td><td >31.7</td><td >1,409.9</td></tr><tr><td >4</td><td >Extra record</td><td >5,392.0</td><td >937.0</td><td >2,707.7</td><td >50.7</td><td >1,696.7</td></tr><tr><td >4</td><td >Membership</td><td >5,029.0</td><td >971.8</td><td >1,828.1</td><td >65.7</td><td >2,163.5</td></tr><tr><td >8</td><td >Extra record</td><td >9,188.7</td><td >2,206.3</td><td >4,359.7</td><td >78.0</td><td >2,544.7</td></tr><tr><td >8</td><td >Membership</td><td >8,927.0</td><td >2,239.2</td><td >3,714.8</td><td >96.1</td><td >2,876.9</td></tr></table>
+            </table-wrap>
+          
+          <p>At two slots per responder, the request reduced the number of delivered records by about 410 across the 541 exchanges. Yet it removed about 801 distinct reports of vehicles already listed locally. Repetitions across senders increased by about ten and reports of departed vehicles by about five. The balance was roughly 377 additional hits. The fractional counts in the table arise from averaging over assignments of the extra slot or over hash seeds. Nearly all the saving came from avoiding overlap with the recipient’s own list. The responders continued to duplicate one another’s choices.</p><p>The supply of candidate observations was ample. On average across scenes, at least one responder listed 97.1% of targets at selection. Requiring that responder to have forward service brought the figure down to 84.7%. With only six slots, even a scheduler that could see the outcome in advance reached 51.4%. The 12.9 points separating this bound from the membership policy include the price of uncertain future membership as well as that of uncoordinated selection.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.2. The cost of each step in the exchange</title>
+          
+          <p>Ignoring the space occupied by the request would give feedback a gain of 14.3 points over the six-slot control. Of that gain, 3.7 points could have been obtained simply by adding a seventh forward record. <xref ref-type="fig" rid="fig_3">Figure 3</xref> starts with that alternative and follows the successive changes in Eq. (5). <xref ref-type="table" rid="table_4">Table 4</xref> gives the paired intervals for the individual steps.</p>
+          
+            <fig id="fig_3">
+              <label>Figure 3</label>
+              <caption>
+                <title>Decomposition of the coverage change at the primary quota</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img__rGdIHyD2jkFPtWg.png"/>
+            </fig>
+          
+          
+            <table-wrap id="table_4">
+              <label>Table 4</label>
+              <caption>
+                <title>Coverage changes along the feedback path</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Change</p></th><th colspan="1" rowspan="1"><p>Mean</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th><th colspan="1" rowspan="1"><p>Train</p></th><th colspan="1" rowspan="1"><p>Validation</p></th><th colspan="1" rowspan="1"><p>Test</p></th></tr><tr><td colspan="1" rowspan="1"><p>Remove extra record</p></td><td colspan="1" rowspan="1"><p>$-$3.7</p></td><td colspan="1" rowspan="1"><p>$-$4.2 to $-$3.3</p></td><td colspan="1" rowspan="1"><p>$-$3.6</p></td><td colspan="1" rowspan="1"><p>$-$4.3</p></td><td colspan="1" rowspan="1"><p>$-$3.7</p></td></tr><tr><td colspan="1" rowspan="1"><p>Add future local list</p></td><td colspan="1" rowspan="1"><p>19.5</p></td><td colspan="1" rowspan="1"><p>15.2 to 24.0</p></td><td colspan="1" rowspan="1"><p>19.5</p></td><td colspan="1" rowspan="1"><p>26.3</p></td><td colspan="1" rowspan="1"><p>12.5</p></td></tr><tr><td colspan="1" rowspan="1"><p>Substitute earlier list</p></td><td colspan="1" rowspan="1"><p>$-$2.7</p></td><td colspan="1" rowspan="1"><p>$-$3.9 to $-$1.8</p></td><td colspan="1" rowspan="1"><p>$-$2.9</p></td><td colspan="1" rowspan="1"><p>$-$3.0</p></td><td colspan="1" rowspan="1"><p>$-$1.5</p></td></tr><tr><td colspan="1" rowspan="1"><p>Compress earlier list</p></td><td colspan="1" rowspan="1"><p>$-$0.3</p></td><td colspan="1" rowspan="1"><p>$-$0.5 to $-$0.2</p></td><td colspan="1" rowspan="1"><p>$-$0.4</p></td><td colspan="1" rowspan="1"><p>$-$0.4</p></td><td colspan="1" rowspan="1"><p>$-$0.2</p></td></tr><tr><td colspan="1" rowspan="1"><p>Apply reverse service</p></td><td colspan="1" rowspan="1"><p>$-$2.1</p></td><td colspan="1" rowspan="1"><p>$-$2.6 to $-$1.5</p></td><td colspan="1" rowspan="1"><p>$-$2.1</p></td><td colspan="1" rowspan="1"><p>$-$2.8</p></td><td colspan="1" rowspan="1"><p>$-$1.1</p></td></tr><tr><td colspan="1" rowspan="1"><p>Total change</p></td><td colspan="1" rowspan="1"><p>10.6</p></td><td colspan="1" rowspan="1"><p>7.6 to 13.7</p></td><td colspan="1" rowspan="1"><p>10.5</p></td><td colspan="1" rowspan="1"><p>15.8</p></td><td colspan="1" rowspan="1"><p>6.0</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>Starting from 24.1% with six unassisted slots, exact knowledge of the deadline list would have taken coverage to 43.6%. The largest subsequent loss arose before any hashing took place. By the time the recipient used the replies, changes in its own list had cost 2.7 points. Encoding the earlier list in 128 bits cost another 0.3 points, and the recorded failures to reach responders cost 2.1 points.</p>
+          <p>In this calculation every responder consults the filter before reverse service is imposed. We also applied the service constraint to the exact earlier list first. With the exact list available only to responders reached by the request, coverage was 38.8%. Compressing the list brought it to 38.5%, leaving the estimated cost of hashing almost unchanged.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.3. Spending the same bytes on position</title>
+          
+          <p>The highest score among requests of equal size came from a payload with eight bytes left blank. Using the two coordinates in a trained ranking gave 41.8% coverage (<xref ref-type="table" rid="table_5">Table 5</xref>), a gain over the membership filter of 3.3 points across scenes (95% interval 2.3 to 4.6). The gain was positive in all 14 recordings. Even ranking by decreasing distance from the recipient reached 41.0%. Filling the vacant bytes with a 64-bit filter lowered the trained score by 0.9 points. The extra test could demote a useful object already near the head of the position ranking.</p>
+          
+            <table-wrap id="table_5">
+              <label>Table 5</label>
+              <caption>
+                <title>Coverage by content of the reverse message</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Allocation</p></th><th colspan="1" rowspan="1"><p>Mean (%)</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th><th colspan="1" rowspan="1"><p>Test 2</p></th><th colspan="1" rowspan="1"><p>Test 8</p></th><th colspan="1" rowspan="1"><p>Restricted</p></th></tr><tr><td colspan="1" rowspan="1"><p>Local model, extra record</p></td><td colspan="1" rowspan="1"><p>27.9</p></td><td colspan="1" rowspan="1"><p>24.6 to 31.0</p></td><td colspan="1" rowspan="1"><p>22.3</p></td><td colspan="1" rowspan="1"><p>29.2</p></td><td colspan="1" rowspan="1"><p>27.5</p></td></tr><tr><td colspan="1" rowspan="1"><p>Membership field</p></td><td colspan="1" rowspan="1"><p>38.5</p></td><td colspan="1" rowspan="1"><p>32.6 to 44.1</p></td><td colspan="1" rowspan="1"><p>25.3</p></td><td colspan="1" rowspan="1"><p>38.1</p></td><td colspan="1" rowspan="1"><p>38.4</p></td></tr><tr><td colspan="1" rowspan="1"><p>Position, decreasing distance</p></td><td colspan="1" rowspan="1"><p>41.0</p></td><td colspan="1" rowspan="1"><p>35.3 to 46.5</p></td><td colspan="1" rowspan="1"><p>30.3</p></td><td colspan="1" rowspan="1"><p>41.2</p></td><td colspan="1" rowspan="1"><p>41.7</p></td></tr><tr><td colspan="1" rowspan="1"><p>Position, trained ranking</p></td><td colspan="1" rowspan="1"><p>41.8</p></td><td colspan="1" rowspan="1"><p>35.6 to 47.8</p></td><td colspan="1" rowspan="1"><p>29.5</p></td><td colspan="1" rowspan="1"><p>39.8</p></td><td colspan="1" rowspan="1"><p>42.3</p></td></tr><tr><td colspan="1" rowspan="1"><p>Position and 64-bit field</p></td><td colspan="1" rowspan="1"><p>40.9</p></td><td colspan="1" rowspan="1"><p>34.8 to 46.7</p></td><td colspan="1" rowspan="1"><p>28.9</p></td><td colspan="1" rowspan="1"><p>39.1</p></td><td colspan="1" rowspan="1"><p>41.4</p></td></tr><tr><td colspan="1" rowspan="1"><p>Free position, extra record</p></td><td colspan="1" rowspan="1"><p>48.1</p></td><td colspan="1" rowspan="1"><p>41.7 to 54.3</p></td><td colspan="1" rowspan="1"><p>35.1</p></td><td colspan="1" rowspan="1"><p>45.9</p></td><td colspan="1" rowspan="1"><p>48.7</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>Excluding the development strata left 415 exchanges. After refitting on the restricted training set, we obtained 42.3% with the trained position rule and 38.4% with the membership request, a difference of 3.9 points (95% interval 2.7 to 5.2). In each official test scene the simple distance ranking also exceeded the membership score.</p><p>Access to coordinates outside the exchange changed the best use of the last 32 bytes. Senders with free position information could select an extra record and reach 48.1%. Using the slot for a 128-bit summary under the same conditions yielded 43.6%. The difference of $-$4.5 points (95% interval $-$4.9 to $-$4.1) places a limit on the argument for feedback. A service that routinely distributes vehicle positions already supplies much of the information that made the original request useful.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.4. Slot allocation, filter size, and track association</title>
+          
+          <p>With one slot per responder the request gained 5.2 points over the extra record. Its advantage grew to 12.3 points at four slots and fell to 8.4 at eight (<xref ref-type="fig" rid="fig_4">Figure 4</xref>). Giving up one of four possible forward records at the smallest quota is expensive. At the other extreme, a sender with room for eight objects can often include candidates well down its list, so fewer choices depend on their order.</p>
+          
+            <fig id="fig_4">
+              <label>Figure 4</label>
+              <caption>
+                <title>Coverage by forward quota per responder</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_MM2LDrDJpkx69pHw.png"/>
+            </fig>
+          
+          <p>Assignment of the spare slot made a smaller difference. Reserving it for the roadside unit gave 28.6% coverage at the primary quota. Selecting either vehicle with equal probability gave 27.5%. We also priced the request at two and then three additional forward records. These more generous forward allocations reached 31.5% and 35.0%, respectively. They illustrate alternative accounting assumptions without assigning an airtime price to a record.</p><p>Reducing the field from 128 bits to 64 cost 1.2 points, and 32 bits brought coverage down to 33.7% (<xref ref-type="table" rid="table_6">Table 6</xref>). Doubling the field to 256 bits raised coverage to just 38.7%, even with the extra storage granted free of charge. The larger losses came from failed associations. Bypassing half the queries left coverage at 28.5%, close to the 27.9% achieved with an extra record. Bypassing every query reproduced the 24.1% six-slot control. At that point the recipient had surrendered a slot for a request that never changed a reply.</p>
+          
+            <table-wrap id="table_6">
+              <label>Table 6</label>
+              <caption>
+                <title>Sensitivity of membership feedback at two records per responder</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Feedback Variant</p></th><th colspan="1" rowspan="1"><p>Mean (%)</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th><th colspan="1" rowspan="1"><p>Train</p></th><th colspan="1" rowspan="1"><p>Validation</p></th><th colspan="1" rowspan="1"><p>Test</p></th></tr><tr><td colspan="1" rowspan="1"><p>32 bits</p></td><td colspan="1" rowspan="1"><p>33.7</p></td><td colspan="1" rowspan="1"><p>28.9 to 38.2</p></td><td colspan="1" rowspan="1"><p>33.5</p></td><td colspan="1" rowspan="1"><p>39.4</p></td><td colspan="1" rowspan="1"><p>28.7</p></td></tr><tr><td colspan="1" rowspan="1"><p>64 bits</p></td><td colspan="1" rowspan="1"><p>37.3</p></td><td colspan="1" rowspan="1"><p>31.7 to 42.6</p></td><td colspan="1" rowspan="1"><p>37.2</p></td><td colspan="1" rowspan="1"><p>43.8</p></td><td colspan="1" rowspan="1"><p>30.9</p></td></tr><tr><td colspan="1" rowspan="1"><p>128 bits</p></td><td colspan="1" rowspan="1"><p>38.5</p></td><td colspan="1" rowspan="1"><p>32.6 to 44.1</p></td><td colspan="1" rowspan="1"><p>38.5</p></td><td colspan="1" rowspan="1"><p>45.2</p></td><td colspan="1" rowspan="1"><p>31.7</p></td></tr><tr><td colspan="1" rowspan="1"><p>256 bits</p></td><td colspan="1" rowspan="1"><p>38.7</p></td><td colspan="1" rowspan="1"><p>32.8 to 44.5</p></td><td colspan="1" rowspan="1"><p>38.8</p></td><td colspan="1" rowspan="1"><p>45.5</p></td><td colspan="1" rowspan="1"><p>31.8</p></td></tr><tr><td colspan="1" rowspan="1"><p>10% bypass</p></td><td colspan="1" rowspan="1"><p>35.4</p></td><td colspan="1" rowspan="1"><p>30.3 to 40.3</p></td><td colspan="1" rowspan="1"><p>35.3</p></td><td colspan="1" rowspan="1"><p>41.2</p></td><td colspan="1" rowspan="1"><p>29.7</p></td></tr><tr><td colspan="1" rowspan="1"><p>25% bypass</p></td><td colspan="1" rowspan="1"><p>32.0</p></td><td colspan="1" rowspan="1"><p>27.6 to 36.2</p></td><td colspan="1" rowspan="1"><p>31.9</p></td><td colspan="1" rowspan="1"><p>37.0</p></td><td colspan="1" rowspan="1"><p>27.6</p></td></tr><tr><td colspan="1" rowspan="1"><p>50% bypass</p></td><td colspan="1" rowspan="1"><p>28.5</p></td><td colspan="1" rowspan="1"><p>24.8 to 32.0</p></td><td colspan="1" rowspan="1"><p>28.4</p></td><td colspan="1" rowspan="1"><p>32.1</p></td><td colspan="1" rowspan="1"><p>25.1</p></td></tr><tr><td colspan="1" rowspan="1"><p>100% bypass</p></td><td colspan="1" rowspan="1"><p>24.1</p></td><td colspan="1" rowspan="1"><p>21.2 to 26.9</p></td><td colspan="1" rowspan="1"><p>24.3</p></td><td colspan="1" rowspan="1"><p>25.1</p></td><td colspan="1" rowspan="1"><p>22.0</p></td></tr><tr><td colspan="1" rowspan="1"><p>Four-metre cells</p></td><td colspan="1" rowspan="1"><p>38.3</p></td><td colspan="1" rowspan="1"><p>32.5 to 44.1</p></td><td colspan="1" rowspan="1"><p>38.3</p></td><td colspan="1" rowspan="1"><p>45.1</p></td><td colspan="1" rowspan="1"><p>31.7</p></td></tr><tr><td colspan="1" rowspan="1"><p>Cells with perturbation</p></td><td colspan="1" rowspan="1"><p>29.4</p></td><td colspan="1" rowspan="1"><p>25.4 to 33.1</p></td><td colspan="1" rowspan="1"><p>29.2</p></td><td colspan="1" rowspan="1"><p>33.7</p></td><td colspan="1" rowspan="1"><p>25.6</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>With four-metre cells in place of identifiers, coverage fell from 38.3% when both ends used the released coordinates to 29.4% with independent 1 m perturbations. A small displacement can put two estimates on opposite sides of a cell boundary. In this respect the shared centres in CooperScene are unusually favourable to a cell query.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.5. Where a recovered vehicle was at the deadline</title>
+          
+          <p>At three steps, holding the reported position fixed brought the share of targets recovered within 2 m down to 20.4% for the extra record and 29.3% for the membership request. Projecting the observed displacement restored the scores to 27.1% and 37.5%. <xref ref-type="fig" rid="fig_5">Figure 5</xref> pairs each result with the score for the same replies three steps later.</p>
+          
+            <fig id="fig_5">
+              <label>Figure 5</label>
+              <caption>
+                <title>Identity and position recovery at two deadlines</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_8GQE2lWxc7G-k34u.png"/>
+            </fig>
+          
+          <p>At six steps the membership request recovered 37.1% of identities. The score fell to 26.6% when the centre had to remain within 2 m and rose to 35.7% with projection. The corresponding extra-record scores were 27.6%, 18.7% and 26.5%. The replies were unchanged across deadlines, though vehicles could enter and leave the target set. The apparent decline in accuracy therefore includes a change in the population scored.</p><p>For the timing checks in <xref ref-type="table" rid="table_7">Table 7</xref> we kept the primary deadline and changed the readings used to admit requests and replies. Each row compares policies on the exchanges that passed both the original and alternative timing checks.</p>
+          
+            <table-wrap id="table_7">
+              <label>Table 7</label>
+              <caption>
+                <title>Service timing checks on matched samples</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Alternative</p></th><th colspan="1" rowspan="1"><p>Scenes</p></th><th colspan="1" rowspan="1"><p>Exchanges</p></th><th colspan="1" rowspan="1"><p>Reference Gap</p></th><th colspan="1" rowspan="1"><p>Extra (%)</p></th><th colspan="1" rowspan="1"><p>Summary (%)</p></th><th colspan="1" rowspan="1"><p>New Gap</p></th></tr><tr><td colspan="1" rowspan="1"><p>One step earlier</p></td><td colspan="1" rowspan="1"><p>14</p></td><td colspan="1" rowspan="1"><p>489</p></td><td colspan="1" rowspan="1"><p>9.8</p></td><td colspan="1" rowspan="1"><p>28.7</p></td><td colspan="1" rowspan="1"><p>38.8</p></td><td colspan="1" rowspan="1"><p>10.1</p></td></tr><tr><td colspan="1" rowspan="1"><p>One step later</p></td><td colspan="1" rowspan="1"><p>14</p></td><td colspan="1" rowspan="1"><p>541</p></td><td colspan="1" rowspan="1"><p>10.6</p></td><td colspan="1" rowspan="1"><p>28.1</p></td><td colspan="1" rowspan="1"><p>38.8</p></td><td colspan="1" rowspan="1"><p>10.8</p></td></tr><tr><td colspan="1" rowspan="1"><p>Always available</p></td><td colspan="1" rowspan="1"><p>14</p></td><td colspan="1" rowspan="1"><p>541</p></td><td colspan="1" rowspan="1"><p>10.6</p></td><td colspan="1" rowspan="1"><p>34.4</p></td><td colspan="1" rowspan="1"><p>48.0</p></td><td colspan="1" rowspan="1"><p>13.6</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>An earlier reading left 489 correctly ordered exchanges and a gain of 10.1 points. A later reading retained all 541 exchanges and gave 10.8 points. When every message could pass, the gap widened to 13.6 points. In this last comparison, more responders could hear the request and more of their replies could reach the recipient. The two changes act together.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>5. Why coordinates worked so well in cooperscene</title>
+      
+        <sec>
+          
+            <title>5.1. Reconstructing the published lists</title>
+          
+          <p>Coordinates alone give no indication of obstructions. To understand their predictive accuracy, we reconstructed each agent’s list at all four sampled indices per window. For every vehicle in the union of the four lists we measured horizontal distance to each agent’s east and north coordinates in the communication metadata. We tested whether a common radius for each agent type separated inclusions from exclusions, then repeated the test using the pose in the annotation file.</p><p>The 728 sampled indices yielded 14,927 object–index pairs and hence 59,708 decisions across four agents. For the vehicles, 28,870 inclusions fell within 50 m of the metadata position and 15,911 exclusions lay beyond it. For the roadside unit a radius of 25 m separated 3,655 inclusions from 11,272 exclusions. An independent calculation based on squared distances gave the same partition. When we measured from the annotation pose instead, 714 vehicle decisions disagreed with the recorded lists.</p><p>The reconstruction uses simultaneous positions. To test an implementable ordering, we supplied only the earlier metadata position in the request. Responders promoted candidates outside the inferred vehicle radius, preserving local score order within each group. They used an earlier centre for an established track and the current centre for a new one. The trained rule uses the annotation pose. Neither rule observes the recipient’s position at the deadline. The radius was inferred from the full sample, so this particular comparison is retrospective.</p><p>At the primary deadline every target lay outside the receiver’s 50 m circle. This held even for the five exchanges excluded from scoring for incomplete service records. Using the earlier circle to choose replies gave 39.7% coverage on the eligible exchanges, 1.3 points above the summary on unrounded scores. A moving receiver can cross the boundary relative to an object before the reply arrives, and the sender may miss the request altogether. Even with these sources of error, the earlier circle proved informative.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.2. Removing a sector of the receiver’s view</title>
+          
+          <p>We next broke the correspondence between distance and membership while keeping the communication trace intact. At encoding and again at the deadline we removed annotations in a sector centred on the receiver’s metadata position. The sector retained the same compass bearing at both instants. We used widths of 90° and 180° and rotated the starting bearing in steps of 45°. A removed vehicle became a new target only if another agent listed it at the deadline.</p><p>We left every responder’s list, the fitted rankings and the position messages intact. We rebuilt the membership request from the reduced earlier list. For each scene we summed hits and opportunities over the eight orientations before taking their ratio. The experiment isolates the response of the existing policies to a persistent directional gap. The imposed angles carry no estimate of the prevalence or shape of road occlusions.</p><p><xref ref-type="table" rid="table_8">Table 8</xref> shows a reversal at both widths. After a 90° removal, the summary led the trained position rule by 1.3 points (95% interval 0.2 to 2.6). After a 180° removal the lead was 1.5 points (0.5 to 2.5). The summary won in nine scenes at 90° and twelve at 180°. Against the simpler radius rule it won in all 14 scenes at both widths, by 2.5 and 2.3 points on average using unrounded scores.</p>
+          
+            <table-wrap id="table_8">
+              <label>Table 8</label>
+              <caption>
+                <title>Coverage after controlled removal of receiver annotations</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Sector</p></th><th colspan="1" rowspan="1"><p>Extra</p></th><th colspan="1" rowspan="1"><p>Radius</p></th><th colspan="1" rowspan="1"><p>Trained Position</p></th><th colspan="1" rowspan="1"><p>Exact</p></th><th colspan="1" rowspan="1"><p>Summary</p></th><th colspan="1" rowspan="1"><p>Gap</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th></tr><tr><td colspan="1" rowspan="1"><p>0<mml:math id="mqvcps0tat">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mo>∘</mml:mo>
+  </mml:msup>
+</mml:math></p></td><td colspan="1" rowspan="1"><p>27.9</p></td><td colspan="1" rowspan="1"><p>39.7</p></td><td colspan="1" rowspan="1"><p>41.8</p></td><td colspan="1" rowspan="1"><p>38.8</p></td><td colspan="1" rowspan="1"><p>38.5</p></td><td colspan="1" rowspan="1"><p>$-$3.3</p></td><td colspan="1" rowspan="1"><p>$-$4.6 to $-$2.3</p></td></tr><tr><td colspan="1" rowspan="1"><p>90<mml:math id="myzf7wwmsp">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mo>∘</mml:mo>
+  </mml:msup>
+</mml:math></p></td><td colspan="1" rowspan="1"><p>27.0</p></td><td colspan="1" rowspan="1"><p>31.0</p></td><td colspan="1" rowspan="1"><p>32.3</p></td><td colspan="1" rowspan="1"><p>33.7</p></td><td colspan="1" rowspan="1"><p>33.6</p></td><td colspan="1" rowspan="1"><p>1.3</p></td><td colspan="1" rowspan="1"><p>0.2 to 2.6</p></td></tr><tr><td colspan="1" rowspan="1"><p>180<mml:math id="m3ow7j1nti">
+  <mml:msup>
+    <mml:mi/>
+    <mml:mo>∘</mml:mo>
+  </mml:msup>
+</mml:math></p></td><td colspan="1" rowspan="1"><p>26.6</p></td><td colspan="1" rowspan="1"><p>26.7</p></td><td colspan="1" rowspan="1"><p>27.4</p></td><td colspan="1" rowspan="1"><p>28.9</p></td><td colspan="1" rowspan="1"><p>28.9</p></td><td colspan="1" rowspan="1"><p>1.5</p></td><td colspan="1" rowspan="1"><p>0.5 to 2.5</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>The additional targets inside the circle explain the change. Averaged over orientations, the 90° removal created 1,583 opportunities across the sampled exchanges. The radius rule recovered 194 of them. The summary recovered about 551, even though the message contained no angle or field of view. An earlier absence was enough to promote a candidate that a distance rule would leave behind. Both policies covered a smaller share of the enlarged target set. Their ordering changed because the losses differed.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.3. What the radius can predict</title>
+          
+          <p>A responding vehicle does not need a map of the entire scene to exploit a circular boundary. It needs only the positions of the objects on its own list and an estimate of the recipient’s location. In the original sample these two quantities place a candidate on one side or the other of a remarkably sharp boundary. A learned rule has room to improve near the edge, where movement during the exchange can alter membership.</p><p>The sector experiment makes equally distant objects differ in availability. A summary can distinguish them for as long as the gap persists. If the gap rotates between encoding and use, a record promoted on the basis of an earlier absence may have little value by the deadline. The position model also faced the new geometry without retraining. A model fitted to directional gaps and given viewing angles might rank the candidates differently.</p><p>The separation holds only for vehicles listed by at least one agent at the sampled indices. It cannot establish how the archive was annotated or whether the same boundary holds elsewhere in the recordings.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>6. Implications for cooperative perception</title>
+      
+        <sec>
+          
+            <title>6.1. Which record would the request displace?</title>
+          
+          <p>A protocol designer can price a request by inspecting the next unsent object at each responder. If that object is already on the recipient’s list, giving up its slot may cost nothing. If it is the only report of an approaching vehicle outside the recipient’s view, the same slot can be worth a full hit. A change in the information routinely available to senders changes which vehicle occupies that marginal slot.</p><p>The difference is measurable here. Against a ranking derived from the sender’s own observations, the request gained 10.6 points. With recipient coordinates already available, the filter lost 4.5 points against the additional record. In a service that broadcasts positions routinely, the second comparison is the more relevant one. The free-position condition assumes the same earlier coordinates as in the replay. A less frequent or less precise position broadcast would need its own comparison.</p><p>Link reliability enters through the records that actually change hands. A missed request can leave coverage unchanged if the responder would have sent the same objects anyway, if its reply cannot get through, or if a different sender supplies the missing identity. The 2.1 points attributed to reverse service in Eq. (5) combine these circumstances across the observed exchanges. Dividing that loss by the rate of missed requests would give a poor basis for extrapolating to another network.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>6.2. Two kinds of redundancy</title>
+          
+          <p>A membership query addresses overlap between a sender and the recipient. Even an exact answer about the earlier list can be wrong for the deadline. In one direction, the responder sends an object the recipient has since acquired. In the other, the responder postpones an object the recipient has since lost. Adding bits can reduce collisions but cannot correct either change. In these data the 2.7 points lost between the exact future and exact earlier lists leave considerably more scope for work on list turnover than the 0.3 points lost to compression.</p><p>Repetition across responders calls for a different remedy. A car hidden behind a large vehicle may be in clear view of both a roadside unit and another car. Each has a good reason to send it, even with a perfect copy of the recipient’s list. The ten additional repeats at the primary quota illustrate how both senders can converge on the same omission. Their agreement has no further value under a count of distinct identities. With independently estimated centres, two reports could help localise the object or expose a disagreement between tracks [<xref ref-type="bibr" rid="ref_25">25</xref>].</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>6.3. From common annotations to local tracks</title>
+          
+          <p>The two ends of a radio link may assign different numbers to the same track. Cross-agent fusion in CooperScene [<xref ref-type="bibr" rid="ref_4">4</xref>] largely removes this difficulty. Our bypass experiment simulates a missed association but leaves out cases in which two vehicles are merged into one track or a plausible identifier is attached to the wrong centre.</p><p>Occupied cells avoid exchanging track numbers at the cost of greater sensitivity to registration. A useful quantity to log in a pilot deployment is how often the agents agree on the four-metre cell of an independently matched vehicle. The fall from 38.3% to 29.4% in our experiment followed imposed perturbations, with no estimate of their frequency in CooperScene.</p><p>A benchmark check requires only the lists and coordinates. For each agent, compare the farthest object listed locally with the nearest object listed solely by its partners. A common radius can explain membership only if the greatest inclusion distance across frames falls below the smallest exclusion distance. Where the distributions overlap, the persistence of omissions at a given bearing merits closer study.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>6.4. Limits of the replay and a field comparison</title>
+          
+          <p>These 14 recordings cover a small area. Roads and agents recur even when a scene is excluded from its own training set. Equal weighting controls the influence of recording length without adding geographical diversity. Both official test recordings contributed development windows. Excluding those windows later leaves the choice of comparisons informed by the original observations.</p><p>Equal application bytes need not occupy equal airtime. A forward-only exchange may use fewer packets, and our allowance excludes framing, channel access, security and synchronisation. We credit only one recipient even if others could use a reply. Replaying the same service trace also precludes any response of congestion to the request traffic [<xref ref-type="bibr" rid="ref_2">2</xref>], [<xref ref-type="bibr" rid="ref_3">3</xref>], [<xref ref-type="bibr" rid="ref_7">7</xref>].</p><p>A field trial could randomise the last 32 bytes across repeated encounters with the same participants and message format. Independent track associations and timestamps for generation, reception and use would separate an incorrect match from a correct one that expired before the reply arrived. Logging the next unsent candidate would reveal how often the displaced record was the only observation of a missing vehicle.</p><p>A separate trial could let responders announce their selections to one another, charging that traffic to the same allowance. Measuring both distinct tracks and position error would give repeated reports credit where independent observations improve localisation.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="conclusions">
+      <title>7. Conclusions</title>
+      <p>The compact request changed which vehicles reached the head of each responder’s queue. Across 541 replayed exchanges, recipients recovered roughly 377 more target identities from about 410 fewer delivered records. At 272 bytes per exchange, the mean share of missing identities recovered rose from 27.9% to 38.5%. Much of the remaining loss arose because the list had aged or the request had failed to reach a responder. Very little could be recovered by increasing the filter beyond 128 bits.</p><p>The preferred message depended on the geometry of the lists. The recipient’s earlier position supported 41.8% coverage, and when senders already had that position the extra record was preferable. Persistent gaps inside the usual range favoured the membership request. The next step is to measure how long such gaps last with independent sensors. If a gap closes before the reply arrives, even a perfectly encoded list can give priority to an object the recipient has already reacquired.</p>
+    </sec>
+  </body>
+  <back>
+    <ack>
+      <title>Acknowledgments</title>
+      
+    </ack>
+    <app-group>
+      <app>
+        <title>Appendix</title>
+        
+      </app>
+    </app-group>
+    <notes>
+      <title>Author Contributions</title>
+      <p>Conceptualization, Z.Q.Z. and N.D.; methodology, Z.Q.Z. and N.D.; software, Z.Q.Z.; validation, Z.Q.Z. and N.D.; formal analysis, N.D.; data curation, N.D.; writing—original draft preparation, Z.Q.Z.; writing—review and editing, Z.Q.Z. and N.D.; visualization, Z.Q.Z.; supervision, N.D. Both authors contributed equally to this work. All authors have read and agreed to the published version of the manuscript.</p>
+    </notes>
+    <notes>
+      <title>Funding</title>
+      
+    </notes>
+    <notes>
+      <title>Informed Consent Statement</title>
+      
+    </notes>
+    <notes>
+      <title>Data Availability Statement</title>
+      <p>The CooperScene dataset analysed in this study is publicly available from the University of California, Riverside at https://data.ucr.edu/datasets/cooperscene/ under the CC BY-NC-SA 4.0 license [<xref ref-type="bibr" rid="ref_4">4</xref>]. The source-member manifest, the acquisition and analysis scripts, the aggregate results and the reproduction instructions supporting the findings of this study are available from the corresponding author upon request.</p>
+    </notes>
+    <notes notes-type="COI-statement">
+      <title>Conflicts of Interest</title>
+      <p>The authors declare no conflicts of interest.</p>
+    </notes>
+    <ref-list>
+      <title>References</title>
+      <ref id="ref_1">
+        <label>1.</label>
+        <element-citation publication-type="journal">
+          <article-title>Generation of cooperative perception messages for connected and automated vehicles</article-title>
+          <issue>12</issue>
+          <page-range>16336-16341</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Thandavarayan</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Sepulcre</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Gozalvez</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TVT.2020.3036165</pub-id>
+          <source>IEEE Trans. Veh. Technol.</source>
+          <volume>69</volume>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_2">
+        <label>2.</label>
+        <element-citation publication-type="journal">
+          <article-title>Cooperative perception for connected and automated vehicles: Evaluation and impact of congestion control</article-title>
+          <page-range>197665-197683</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Thandavarayan</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Sepulcre</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Gozalvez</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/ACCESS.2020.3035119</pub-id>
+          <source>IEEE Access</source>
+          <volume>8</volume>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_3">
+        <label>3.</label>
+        <element-citation publication-type="journal">
+          <article-title>Enhancing vehicular network efficiency: The impact of object data inclusion in the collective perception service</article-title>
+          <page-range>454-468</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Figueiredo</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Rito</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Luís</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Sargento</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/OJITS.2024.3437206</pub-id>
+          <source>IEEE Open J. Intell. Transp. Syst.</source>
+          <volume>5</volume>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_4">
+        <label>4.</label>
+        <element-citation publication-type="journal">
+          <article-title>CooperScene: Multi-modal cooperative autonomy benchmark with C-V2X communication characterization</article-title>
+          <page-range>arXiv:2606.31219v1</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wu</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Mo</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Yue</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Nguyen</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Wu</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Roy-Chowdhury</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Barth</surname>
+              <given-names>M. J.</given-names>
+            </name>
+            <name>
+              <surname>Qiu</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.48550/arXiv.2606.31219</pub-id>
+          <source>arXiv preprint</source>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_5">
+        <label>5.</label>
+        <element-citation publication-type="journal">
+          <article-title>Space/time trade-offs in hash coding with allowable errors</article-title>
+          <issue>7</issue>
+          <page-range>422-426</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Bloom</surname>
+              <given-names>B. H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1145/362686.362692</pub-id>
+          <source>Commun. ACM</source>
+          <volume>13</volume>
+          <year>1970</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_6">
+        <label>6.</label>
+        <element-citation publication-type="journal">
+          <article-title>Network applications of Bloom filters: A survey</article-title>
+          <issue>4</issue>
+          <page-range>485-509</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Broder</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Mitzenmacher</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/15427951.2004.10129096</pub-id>
+          <source>Internet Math.</source>
+          <volume>1</volume>
+          <year>2004</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_7">
+        <label>7.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Collective perception and decentralized congestion control in vehicular ad-hoc networks</article-title>
+          <page-range>1-8</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Günther</surname>
+              <given-names>H.-J.</given-names>
+            </name>
+            <name>
+              <surname>Riebl</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Wolf</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Facchi</surname>
+              <given-names>C.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/VNC.2016.7835931</pub-id>
+          <publisher-name>Columbus, OH, USA</publisher-name>
+          <source>, https://doi.org/10.1109/VNC.2016.7835931</source>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_8">
+        <label>8.</label>
+        <element-citation publication-type="journal">
+          <article-title>Redundancy mitigation in cooperative perception for connected and automated vehicles</article-title>
+          <page-range>1-5</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Thandavarayan</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Sepulcre</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Gozalvez</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/VTC2020-Spring48590.2020.9129445</pub-id>
+          <source>2020 IEEE 91st Vehicular Technology Conference (VTC2020-Spring)</source>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_9">
+        <label>9.</label>
+        <element-citation publication-type="journal">
+          <article-title>Redundancy mitigation mechanism for collective perception in connected and autonomous vehicles</article-title>
+          <issue>2</issue>
+          <page-range>41</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lobato</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Mendes</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Rosário</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Cerqueira</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Villas</surname>
+              <given-names>L. A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3390/fi15020041</pub-id>
+          <source>Future Internet</source>
+          <volume>15</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_10">
+        <label>10.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>A distance-based redundancy mitigation mechanism for collective perception in vehicular networks</article-title>
+          <page-range>190-191</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Malik</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Sakr</surname>
+              <given-names>A. H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/CCECE59415.2024.10667281</pub-id>
+          <publisher-name>Kingston, ON, Canada</publisher-name>
+          <source>, https://doi.org/10.1109/CCECE59415.2024.10667281</source>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_11">
+        <label>11.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Hybrid distance-based redundancy mitigation mechanisms for collective perception in connected and automated driving</article-title>
+          <page-range>1-5</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Sakr</surname>
+              <given-names>A. H.</given-names>
+            </name>
+            <name>
+              <surname>Malik</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/VTC2024-Fall63153.2024.10757767</pub-id>
+          <publisher-name>Washington, DC, USA</publisher-name>
+          <source>, https://doi.org/10.1109/VTC2024-Fall63153.2024.10757767</source>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_12">
+        <label>12.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Accuracy and relevance: A value of information based prioritisation of perceived objects for the ETSI collective perception service</article-title>
+          <page-range>1-8</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lyu</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Schiegg</surname>
+              <given-names>F. A.</given-names>
+            </name>
+            <name>
+              <surname>Noor-A-Rahim</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Pesch</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>O'Driscoll</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/VNC64509.2025.11054231</pub-id>
+          <publisher-name>Porto, Portugal</publisher-name>
+          <source>, https://doi.org/10.1109/VNC64509.2025.11054231</source>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_13">
+        <label>13.</label>
+        <element-citation publication-type="journal">
+          <article-title>Quality over quantity: Value-driven distributed congestion control for the collective perception service</article-title>
+          <page-range>arXiv:2607.18495v1</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lyu</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Schiegg</surname>
+              <given-names>F. A.</given-names>
+            </name>
+            <name>
+              <surname>Noor-A-Rahim</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Pesch</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>O'Driscoll</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.48550/arXiv.2607.18495</pub-id>
+          <source>arXiv preprint</source>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_14">
+        <label>14.</label>
+        <element-citation publication-type="journal">
+          <article-title>Age of information: An introduction and survey</article-title>
+          <issue>5</issue>
+          <page-range>1183-1210</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Yates</surname>
+              <given-names>R. D.</given-names>
+            </name>
+            <name>
+              <surname>Sun</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Brown</surname>
+              <given-names>D. R.</given-names>
+            </name>
+            <name>
+              <surname>Kaul</surname>
+              <given-names>S. K.</given-names>
+            </name>
+            <name>
+              <surname>Modiano</surname>
+              <given-names>E.</given-names>
+            </name>
+            <name>
+              <surname>Ulukus</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/JSAC.2021.3065072</pub-id>
+          <source>IEEE J. Sel. Areas Commun.</source>
+          <volume>39</volume>
+          <year>2021</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_15">
+        <label>15.</label>
+        <element-citation publication-type="journal">
+          <article-title>Interruption-aware cooperative perception for V2X communication-aided autonomous driving</article-title>
+          <issue>4</issue>
+          <page-range>4698-4714</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ren</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Lei</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Dianati</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Chen</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>W.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TIV.2024.3371974</pub-id>
+          <source>IEEE Trans. Intell. Veh.</source>
+          <volume>9</volume>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_16">
+        <label>16.</label>
+        <element-citation publication-type="journal">
+          <article-title>V2V cooperative perception with adaptive communication loss for autonomous driving</article-title>
+          <page-range>14866-14878</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Shi</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Zhao</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Zhuo</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Zhan</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Liu</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TITS.2025.3582601</pub-id>
+          <source>IEEE Trans. Intell. Transp. Syst.</source>
+          <volume>26</volume>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_17">
+        <label>17.</label>
+        <element-citation publication-type="journal">
+          <article-title>Learning for vehicle-to-vehicle cooperative perception under lossy communication</article-title>
+          <issue>4</issue>
+          <page-range>2650-2660</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Li</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Xu</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Liu</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Ma</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Chi</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Ma</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Yu</surname>
+              <given-names>H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TIV.2023.3260040</pub-id>
+          <source>IEEE Trans. Intell. Veh.</source>
+          <volume>8</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_18">
+        <label>18.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Where2comm: Communication-efficient collaborative perception via spatial confidence maps</article-title>
+          <page-range>4874-4886</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hu</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Fang</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Lei</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Zhong</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Chen</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.52202/068431-0352</pub-id>
+          <publisher-name>New Orleans, LA, USA</publisher-name>
+          <source>, https://doi.org/10.52202/068431-0352</source>
+          <year>2022</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_19">
+        <label>19.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>What2comm: Towards communication-efficient collaborative perception via feature decoupling</article-title>
+          <page-range>7686-7695</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Yang</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Yang</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Sun</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Song</surname>
+              <given-names>L.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1145/3581783.3611699</pub-id>
+          <publisher-name>Ottawa, Canada</publisher-name>
+          <source>, https://doi.org/10.1145/3581783.3611699</source>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_20">
+        <label>20.</label>
+        <element-citation publication-type="journal">
+          <article-title>Confidence-V2X: Confidence-driven sparse communication for efficient V2X cooperative perception</article-title>
+          <page-range>103914</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Tan</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Wu</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.aei.2025.103914</pub-id>
+          <source>Adv. Eng. Inform.</source>
+          <volume>69</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_21">
+        <label>21.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>DAIR-V2X: A large-scale dataset for vehicle-infrastructure cooperative 3D object detection</article-title>
+          <page-range>21329-21338</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>H. Yu, Y. Luo, M. Shu, Y. Huo, Z. Yang, Y. Shi, Z. Guo, H. Li, X. Hu, J. Yuan et al.</surname>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/CVPR52688.2022.02067</pub-id>
+          <publisher-name>New Orleans, LA, USA</publisher-name>
+          <source>, https://doi.org/10.1109/CVPR52688.2022.02067</source>
+          <year>2022</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_22">
+        <label>22.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>V2V4Real: A real-world large-scale dataset for vehicle-to-vehicle cooperative perception</article-title>
+          <page-range>13712-13722</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>R. Xu, X. Xia, J. Li, H. Li, S. Zhang, Z. Tu, Z. Meng, H. Xiang, X. Dong, R. Song et al.</surname>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/CVPR52729.2023.01318</pub-id>
+          <publisher-name>Vancouver, BC, Canada</publisher-name>
+          <source>, https://doi.org/10.1109/CVPR52729.2023.01318</source>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_23">
+        <label>23.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>RCooper: A real-world large-scale dataset for roadside cooperative perception</article-title>
+          <page-range>22347-22357</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hao</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Fan</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Dai</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Li</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Yu</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Yang</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Yuan</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Nie</surname>
+              <given-names>Z.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/CVPR52733.2024.02109</pub-id>
+          <publisher-name>Seattle, WA, USA</publisher-name>
+          <source>, https://doi.org/10.1109/CVPR52733.2024.02109</source>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_24">
+        <label>24.</label>
+        <element-citation publication-type="journal">
+          <article-title>Collaborative perception datasets for autonomous driving: A review</article-title>
+          <issue>16</issue>
+          <page-range>30255-30274</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wang</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Shang</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Gong</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Hu</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Song</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Yang</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Huang</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>X.</given-names>
+            </name>
+            <name>
+              <surname>Lu</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/JSEN.2025.3582040</pub-id>
+          <source>IEEE Sens. J.</source>
+          <volume>25</volume>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_25">
+        <label>25.</label>
+        <element-citation publication-type="journal">
+          <article-title>Cooperative 3D multi-object tracking with cross-agent data association for connected and automated vehicles</article-title>
+          <issue>11</issue>
+          <page-range>16990-17004</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Su</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Arakawa</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Murata</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TVT.2025.3577676</pub-id>
+          <source>IEEE Trans. Veh. Technol.</source>
+          <volume>74</volume>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_26">
+        <label>26.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Filtering noise: A real-world evaluation of false associations in V2X-based sensor sharing across diverse road users</article-title>
+          <page-range>1-7</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lyu</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Schiegg</surname>
+              <given-names>F. A.</given-names>
+            </name>
+            <name>
+              <surname>Böker</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Noor-A-Rahim</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Pesch</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>O'Driscoll</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/VTC2025-Fall65116.2025.11310217</pub-id>
+          <publisher-name>Chengdu, China</publisher-name>
+          <source>, https://doi.org/10.1109/VTC2025-Fall65116.2025.11310217</source>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_27">
+        <label>27.</label>
+        <element-citation publication-type="journal">
+          <article-title>Greedy function approximation: A gradient boosting machine</article-title>
+          <issue>5</issue>
+          <page-range>1189-1232</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Friedman</surname>
+              <given-names>J. H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1214/aos/1013203451</pub-id>
+          <source>Ann. Stat.</source>
+          <volume>29</volume>
+          <year>2001</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_28">
+        <label>28.</label>
+        <element-citation publication-type="journal">
+          <article-title>An $n^{5 / 2}$ algorithm for maximum matchings in bipartite graphs</article-title>
+          <issue>4</issue>
+          <page-range>225-231</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hopcroft</surname>
+              <given-names>J. E.</given-names>
+            </name>
+            <name>
+              <surname>Karp</surname>
+              <given-names>R. M.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1137/0202019</pub-id>
+          <source>SIAM J. Comput.</source>
+          <volume>2</volume>
+          <year>1973</year>
+        </element-citation>
+      </ref>
+    </ref-list>
+  </back>
+</article>
