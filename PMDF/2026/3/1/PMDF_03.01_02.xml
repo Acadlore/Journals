@@ -1,0 +1,4063 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN" "JATS-journalpublishing1-3.dtd">
+<article xml:lang="en" dtd-version="1.3" article-type="research-article" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+  <front>
+    <journal-meta>
+      <journal-id journal-id-type="publisher-id">PMDF</journal-id>
+      <journal-id journal-id-type="doi">10.56578</journal-id>
+      <journal-title-group>
+        <journal-title>Precision Mechanics &amp; Digital Fabrication</journal-title>
+        <abbrev-journal-title abbrev-type="issn">Precis. Mech. Digit. Fabr.</abbrev-journal-title>
+        <abbrev-journal-title abbrev-type="publisher">PMDF</abbrev-journal-title>
+      </journal-title-group>
+      <issn publication-format="electronic">3006-9742</issn>
+      <issn publication-format="print">3006-9734</issn>
+      <publisher>
+        <publisher-name>Acadlore</publisher-name>
+      </publisher>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="publisher-id">AR-su2OcGGgYpMk3oSNw5RrGJXeiOPDT48y</article-id>
+      <article-id pub-id-type="doi">10.56578/pmdf030102</article-id>
+      <article-categories>
+        <subj-group>
+          <subject>Articles</subject>
+        </subj-group>
+      </article-categories>
+      <title-group>
+        <article-title>Predicting the Next Fastening Rejection From Accepted Screwdriving Cycles for Inspection of Reused Thermoplastic Bosses</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author" rid="aff_1">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0000-0002-7684-7473</contrib-id>
+          <name>
+            <surname>Xue</surname>
+            <given-names>Debo</given-names>
+          </name>
+          <email>12832@zbpu.edu.cn</email>
+        </contrib>
+        <aff id="aff_1">College of Intelligent Manufacturing, Zibo Polytechnic University, 255300 Zibo, China</aff>
+      </contrib-group>
+      <pub-date publication-format="electronic" date-type="pub">
+        <day>01</day>
+        <month>02</month>
+        <year>2026</year>
+      </pub-date>
+      <volume>3</volume>
+      <issue>1</issue>
+      <fpage>12</fpage>
+      <lpage>28</lpage>
+      <page-range>12-28</page-range>
+      <history>
+        <date date-type="received">
+          <day>07</day>
+          <month>12</month>
+          <year>2025</year>
+        </date>
+        <date date-type="accepted">
+          <day>26</day>
+          <month>01</month>
+          <year>2026</year>
+        </date>
+      </history>
+      <permissions>
+        <copyright-statement>©2026 by the author(s)</copyright-statement>
+        <copyright-year>2026</copyright-year>
+        <license license-type="open-access" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+          <license-p> Published by Acadlore Publishing Services Limited, Hong Kong. This article is available for free download and can be reused and cited, provided that the original published version is credited, under the CC BY 4.0 license.</license-p>
+        </license>
+      </permissions>
+      <abstract><p>Torque-controlled fastening stations accept a screw once the programmed torque window is met, so a pass verdict says little about how the thread was formed or how the same boss will behave when it is used again. This study develops a forecasting approach that links each accepted screwdriving cycle to the next station verdict at the same thermoplastic boss and evaluates the forecast under a fixed inspection allowance. A public surface-friction dataset of 12,500 controller records on 250 housings was reconstructed into 9,270 forecast opportunities. Penalised logistic models were fitted on 175 housings from 2023 and tested on 75 housings from 2024 under three surface conditions absent from training, with a verdict-history model, reduced controller exports, gradient boosting and a full torque-curve model as comparisons. Adding stage-level torque and angle measurements to usage and verdict history raised the area under the receiver operating characteristic curve (AUC) from 0.672 to 0.767, whereas final torque alone gave 0.674. For bosses without a previous rejection the AUC rose from 0.538 to 0.712. At a 20% review budget the stage model covered 99 of 184 subsequent rejections against 75.95 for history, and in a sequential replay with ten reviews per 50 opportunities it covered 73 of 154 against 58. The full torque curve with history reached 0.778, close to the stage model. The mean forecast exceeded the observed rejection rate (9.13% against 5.91%), and the advantage narrowed to one hit when at least 60 s had to pass before reuse. The results indicate that thread-forming torque and pre-tightening angle carry warning information that the final torque conceals, and that five controller fields recover most of it. The approach gives assembly engineers a low-cost way to prioritise reused bosses for inspection with data that existing controllers already record, particularly for rapid automatic checks at release.</p></abstract>
+      <kwd-group>
+        <kwd>Automated screw fastening</kwd>
+        <kwd>Thread-forming screw</kwd>
+        <kwd>Torque and angle monitoring</kwd>
+        <kwd>Thermoplastic boss</kwd>
+        <kwd>Rejection forecasting</kwd>
+        <kwd>Inspection allocation</kwd>
+        <kwd>Digital assembly quality</kwd>
+      </kwd-group>
+      <counts>
+        <count count-type="contributors" count="1"/>
+        <fig-count count="8"/>
+        <table-count count="8"/>
+        <ref-count count="32"/>
+      </counts>
+    </article-meta>
+  </front>
+  <body>
+    <sec sec-type="intro">
+      <title>1. Introduction</title>
+      <p>Thread-forming screws driven into moulded thermoplastic bosses are a standard joining method for electronic housings, and many of these housings return to the station for rework, repair or remanufacturing. A torque-controlled tool can stop close to its set point on two successive assemblies even when the screw takes quite different paths to reach it. The station verdict records whether the drive ended inside the programmed window, not how the boss responded on the way there. For a housing that returns to the station, the practical question is what to keep from a successful operation. A pass flag costs little to store. The controller can also export the torque recorded during thread forming, the angle traversed before final tightening and the time spent in each step. Retaining those fields is worthwhile only if they change a decision that can still be made after the tool releases the joint.</p><p>This study addresses one such decision. A boss has passed the station checks and its next use is scheduled, but an inspector has time to examine only some of the bosses in the queue. A history of station verdicts already offers a warning when the same boss has been rejected before. For a boss with a clean record, the operator knows only how many times it has been used. The accepted cycle may then provide the only readily available evidence that separates two bosses with similar histories.</p><p>The mechanics of thread formation give a reason to examine the stages of the drive separately. Wu et al. [<xref ref-type="bibr" rid="ref_1">1</xref>] examined thread formation by self-tapping screws in lightweight joints under thermal cycling, and Chumakov [<xref ref-type="bibr" rid="ref_2">2</xref>] used torque signatures to detect faults in thread-forming screw assembly. In both settings the controller acts on the very quantity an analyst may wish to use as a diagnostic signal. A final torque concentrated near the target largely reflects the action of the controller, whereas angular travel and torque measured earlier in the cycle describe parts of the drive that the final value cannot reconstruct.</p>
+      
+        <sec>
+          
+            <title>1.1. From fault detection to forecasting</title>
+          
+          <p>Data-driven monitoring of tightening processes has advanced quickly. Ribeiro et al. [<xref ref-type="bibr" rid="ref_3">3</xref>] applied isolation forests and deep autoencoders to detect anomalous tightening curves, Meiners et al. [<xref ref-type="bibr" rid="ref_4">4</xref>] analysed process curves from fastening and press-fitting with machine learning, and West and Deuse [<xref ref-type="bibr" rid="ref_5">5</xref>] classified multiple error types in industrial screwdriving from the recorded time series. Describing a drive as a sequence of programmed stages is also standard in the fastening literature [<xref ref-type="bibr" rid="ref_6">6</xref>]. What these studies share is a contemporaneous target: they judge the operation whose curve is being analysed.</p><p>Moving the target forward by one use changes which observations are admissible. A stop before final tightening may make the current rejection easy to recognise from the incomplete trajectory, but at the time of the previous acceptance that trajectory does not yet exist. A classifier with excellent contemporaneous performance may thus offer little help in deciding which boss to inspect next. In the present analysis every forecast starts from an acceptance. A rejected operation can supply the outcome of an earlier forecast or enter the verdict history of a later one, but its unfinished stages never serve as predictors for a forecast that precedes it.</p><p>The surface-friction experiment of West et al. [<xref ref-type="bibr" rid="ref_7">7</xref>] provides a suitable test bed. Their study classified surface-based anomalies from the curve of the affected drive. Here the surface treatments instead determine which housings are held out for testing, and the treatment label is withheld from the model. The test asks whether measurements taken during a successful drive improve the ranking of future station rejections on other housings under three treatments that never appeared in estimation. The design also permits comparisons within a single treatment at a common reuse count, which guards against a score that merely separates treatments with different overall rejection rates.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>1.2. Ranking, risk, and inspection effort</title>
+          
+          <p>A useful ranking need not yield reliable probabilities. Squaring each predicted probability, for example, preserves the rank order but can move many bosses below a fixed cutoff. Precision and recall make the cost of reviewing a long list visible when the positive outcome is rare [<xref ref-type="bibr" rid="ref_8">8</xref>], [<xref ref-type="bibr" rid="ref_9">9</xref>]. An inspector also needs a comparison in units of work, so we count how many subsequent rejections fall among the same number of selected bosses, with equal selection probabilities for bosses tied at the boundary.</p><p>Three questions guide the analysis. First, how much information remains in an accepted cycle after accounting for the number and recent sequence of earlier rejections? Second, which controller fields preserve that information when the export is reduced? Third, how closely can a rule based only on recent scores approximate a fixed inspection workload as successive housings pass through the station?</p><p>The study makes three contributions. (1) It reformulates tightening-curve analysis as a forecast of the next verdict at the same boss, conditioned on the current acceptance, which removes the trivial warning supplied by a drive that stops early and separates a warning about a particular joint from an alert about the next task on the machine. (2) It shows on housings and surface conditions unseen in training that thread-forming torque and pre-tightening angle improve the ranking of future rejections, including for bosses with a clean history, while final torque adds almost nothing. (3) It converts the ranking into fixed-capacity and sequential review rules and quantifies how much of the gain survives when the time available before reuse is taken into account, which gives a direct basis for choosing controller exports and inspection policies on reworked assemblies.</p><p>The remainder of the paper is organised as follows. Section 2 relates the controller record to the physics of thread forming and to the possible uses of the record. Section 3 describes the data, the forecast definition, the models and the review rules. Section 4 reports the results, Section 5 discusses their implications for controller exports and inspection practice, and Section 6 concludes.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>2. Tightening traces and reuse decisions</title>
+      
+        <sec>
+          
+            <title>2.1. Where the information enters the drive</title>
+          
+          <p>In automated threaded fastening, the operations that precede the final rise in torque include presenting the fastener, aligning it with the boss and driving it into engagement [<xref ref-type="bibr" rid="ref_6">6</xref>]. Some sources of variation enter before the transducer starts to record the stages considered here. A trace that departs from the usual pattern could reflect an alignment problem, a change in the receiving material or an altered contact surface, and the tool can still complete the drive in each case. How a measurement should be read depends on when the controller takes it and on what the tool is trying to control at that point.</p><p>The torque signature of a self-tapping screw has been studied experimentally [<xref ref-type="bibr" rid="ref_10">10</xref>] and through models of the fastening process [<xref ref-type="bibr" rid="ref_11">11</xref>]. This work gives a physical basis for separating the part of the trace associated with engagement from the approach to seating. During engagement, a change in the resistance met by the advancing screw appears directly in the torque reading. As the tool approaches a torque threshold, the angle needed to reach it can vary even when the torques at the two stopping points differ very little. In a controller export, that angle is a compact description of the path between states, so two signals in different units can carry complementary information about the same operation.</p><p>Repeated use complicates the picture. On a fresh boss the first screw meets material that has not yet taken the shape of a thread, whereas on later passes the screw can follow an existing path. The controller labels both steps as thread forming because the program is the same, and the label alone cannot tell an engineer how much new material was displaced. We keep the program’s terminology when naming a field and interpret the measurement as resistance during that programmed step. The same caution applies to self-tapping screw joints in glass-fibre-reinforced polyetherimide, where the tightening torque also changed with repeated assembly and thermal cycling [<xref ref-type="bibr" rid="ref_12">12</xref>]: a resistance measured in one material and geometry cannot be transferred to another as an absolute warning threshold.</p><p>Two interfaces contribute to the measured response. During thread formation the torque reflects resistance as the screw displaces polymer and slides along the engaged flanks. On reuse, local deformation or damage to the flanks can lower that resistance, while displaced material can raise it. Near seating, friction beneath the screw head adds to the measured torque, and a change there can shorten the angle to a programmed threshold even if the boss remains intact. The experiment analysed here manipulated this second interface. A short pre-tightening angle could mean that the screw met resistance sooner on the present pass or that it entered the step closer to its final seating position. Combining the preceding torque with the subsequent travel lets the statistical comparison use both pieces of evidence without assigning the cause to either, and a high forming torque followed by short angular travel motivates inspection of both the thread and the seating surface. Separating the two mechanisms would require a displacement trace, sectioning of the boss or an independent clamp-force measurement.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.2. Three uses of a controller record</title>
+          
+          <p>The screw-monitoring literature gives the same record several roles. Neural-network monitoring of self-tapping screws [<xref ref-type="bibr" rid="ref_13">13</xref>] and process-curve analysis [<xref ref-type="bibr" rid="ref_4">4</xref>] ask what can be learnt about a fastening from its own measured response. Wende et al. [<xref ref-type="bibr" rid="ref_14">14</xref>] organised a machine learning pipeline for the quality assessment of screwdriving processes from the complete time series. When the aim is to audit a completed operation, the whole trace is available, including a stop signal and the absence of steps the tool never reached, and both are informative for an audit.</p><p>A second use is to discover patterns among anomalies. Ribeiro et al. [<xref ref-type="bibr" rid="ref_3">3</xref>] paired their detectors with an interactive visualisation that shows operators which angle–torque regions drive an anomaly score. Such tools help a process engineer group unusual records, adjust a setting or trace a supply batch. The frequency of a pattern among completed drives does not, however, tell the engineer which of today’s accepted joints to examine before the next drive.</p><p>The third use, studied here, links a record to a later operation on the same physical feature. That link requires more than a station counter, because another screw on the same housing or a screw on a second housing processed in alternation can come next in the controller log. Pairing adjacent files asks whether the station experiences a rejection on its next task, which suits the monitoring of a tool shared across products. Pairing by housing and boss asks whether the boss itself experiences a rejection when used again, which is the question behind an inspection directed at a particular joint.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.3. Choice of representation</title>
+          
+          <p>Methods for manufacturing time series range from engineering summaries to learned representations of whole signals [<xref ref-type="bibr" rid="ref_15">15</xref>], [<xref ref-type="bibr" rid="ref_16">16</xref>], and multivariate sequence models can exploit the order and local shape of observations [<xref ref-type="bibr" rid="ref_17">17</xref>]. In this application the binding constraint is the number of separately identified housings that can be withheld from estimation. Hundreds of samples along one drive document its shape in detail without adding an independent example of how a new housing behaves. We start from the fields that the controller already exports at stage boundaries, which also allows a controller engineer to reproduce the comparison without storing a sampled waveform for every production cycle, and we test a full-curve representation as a check.</p><p>Physical segmentation does not settle which quantities to retain. For a screw entering a thermoplastic boss, the reuse count offers a competing explanation for the apparent value of any such feature, since a signal that drifts smoothly with use may do little more than count earlier insertions. For this reason both models receive a flexible usage term, and the matched comparisons in Section 4.2 contrast bosses at exactly the same use index.</p><p>The distinction has a direct consequence for reassembly. Research on remanufacturing systems treats the condition of returned components as an input to process planning [<xref ref-type="bibr" rid="ref_18">18</xref>]. At the station studied here the repeat schedule was imposed experimentally, whereas in a repair stream a component might return once or be discarded before another recorded drive. A score intended for a planned reassembly queue does not need to predict whether a housing will return, and the population of interest throughout this analysis is the set of bosses with a recorded next operation.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>3. Methodology</title>
+      
+        <sec>
+          
+            <title>3.1. Dataset and experimental unit</title>
+          
+          <p>We used scenario S02 (version 1.1.1) of the industrial screwdriving dataset collection released by West and Deuse [<xref ref-type="bibr" rid="ref_19">19</xref>] on 12 February 2025, collected by the RIF Institute and TU Dortmund University in Dortmund, Germany. The experimental station had previously assembled control units for electric vehicles. It drove Delta PT 40 × 12 screws into thermoplastic components with a Bosch Rexroth CS351S-D controller [<xref ref-type="bibr" rid="ref_7">7</xref>]. The specified final torque was 1.4 N·m, with an acceptance range of 1.2 to 1.6 N·m. A data matrix code identified each housing, and the archive’s position codes 0 and 1 distinguished its two bosses. <xref ref-type="table" rid="table_1">Table 1</xref> lists the experimental conditions.</p>
+          
+            <table-wrap id="table_1">
+              <label>Table 1</label>
+              <caption>
+                <title>Forecast opportunities and next-use rejections by surface condition</title>
+              </caption>
+              <table><tr><th >Code</th><th >Condition</th><th >Year</th><th >Housings</th><th >Opportunities</th><th >Next-Use Rejections</th></tr><tr><td >0</td><td >Control</td><td >2023</td><td >50</td><td >2,046</td><td >232</td></tr><tr><td >1</td><td >Reused upper part</td><td >2023</td><td >50</td><td >2,200</td><td >142</td></tr><tr><td >2</td><td >Water</td><td >2024</td><td >25</td><td >1,065</td><td >58</td></tr><tr><td >3</td><td >Oil</td><td >2023</td><td >25</td><td >478</td><td >112</td></tr><tr><td >4</td><td >Coarse sanding</td><td >2023</td><td >25</td><td >763</td><td >124</td></tr><tr><td >5</td><td >Fine sanding</td><td >2023</td><td >25</td><td >669</td><td >116</td></tr><tr><td >6</td><td >Adhesive</td><td >2024</td><td >25</td><td >1,041</td><td >60</td></tr><tr><td >7</td><td >Chipping</td><td >2024</td><td >25</td><td >1,008</td><td >66</td></tr></table>
+            </table-wrap>
+          
+          <p>The treatments concerned the surface on which the screw head bears against the upper component. For the reused condition, the investigators paired an upper component that had already undergone 25 uses with a new lower component. The surface treatments were not renewed at each drive [<xref ref-type="bibr" rid="ref_7">7</xref>], so a treatment code describes how a housing entered the experiment rather than what remained on the surface at the twenty-fifth drive. The workpiece code tracks an assembly and carries no separate sequence identifier for a previously used upper component. We excluded the separate thread-degradation series, whose timestamps fell in September 2022.</p><p>Throughout the paper, a boss is the moulded feature that receives a screw, a drive is one screwdriving operation, and an opportunity arises when an accepted drive has a recorded successor at the same boss. The successor supplies the verdict, so an opportunity spans two drives but contributes one forecast.</p><p>The station logs covered 250 housings, each with two bosses and 25 operations per boss. Each of the 12,500 controller records was joined to the accompanying index by file name, and the controller cycle, workpiece identifier and acceptance flag agreed in every pair. Within each boss the usage index increased from 0 to 24 without a gap. An independent reconstruction that sorted the raw records by timestamp recovered the same cycle identifiers and subsequent outcomes.</p><p>A forecast was possible after each of the first 24 operations at a boss. Of the resulting 12,000 candidate pairs, 9,270 began with an accepted operation and formed opportunities. The outcome was the next recorded verdict at the same boss, even when the controller processed another housing in between, and the station rejected 910 of these subsequent operations. The outcome measures compliance with the station program. The records contain no independent measure of retained preload or thread damage, and a rejection does not establish that a joint would fail in service.</p><p>The two collection campaigns were separated before any model was fitted. The July 2023 experiment supplied 175 housings under five conditions. The later experiment, conducted from 15 April to 3 May 2024, supplied 75 other housings exposed to water, adhesive or surface chipping. This split tests transfer across both time and surface condition; the two sources of variation cannot be disentangled because none of the later treatments appeared in July. At each forecast time the model could use previously observed verdicts at that boss, while its coefficients remained fixed throughout the later campaign.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.2. Controller measurements</title>
+          
+          <p>A cycle on the test station comprises finding, thread forming, pre-tightening and final tightening. <xref ref-type="fig" rid="fig_1">Figure 1</xref> shows the first eligible cycle from the later campaign, which the station identified as cycle 1615674. The sharp fall in torque at release makes the choice of summary important, because the last sample of the trace captures the tool as it unloads. We used the actual values stored in the controller’s monitoring functions: the actual torque recorded under MF TorqueMin and the actual angular travel recorded under MF AngleMin wherever these functions were present. These fields hold the measured values used in the controller’s threshold checks and differ from both the nominal settings and minima computed over a whole trajectory.</p>
+          
+            <fig id="fig_1">
+              <label>Figure 1</label>
+              <caption>
+                <title>Torque trace of accepted controller cycle 1615674 by programmed step</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_vS-BL6laLeDeG7Uc.png"/>
+            </fig>
+          
+          <p>The full stage model used the measured torques in the finding, thread-forming and final steps; the angular travel in pre-tightening and final tightening; the durations of the finding, thread-forming and final steps; and the total cycle time. The pre-tightening time was missing from 38 accepted cycles in the archive and was omitted throughout so that every comparison used the same records. An absent step in a rejected cycle was never treated as a zero reading, because measurements from that cycle never served as predictors for the preceding decision.</p><p>Every model had access to the number of previous uses, its square, an indicator of first use and the position code. The history model added the fraction of operations rejected up to and including the current acceptance and an indicator that the immediately preceding operation at the same boss had been rejected, which was zero at first use. The first-use term lets the model separate that case from a later operation that follows an acceptance. The usage index was kept on its original scale of 0 to 24 when its square was formed.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.3. Forecast definition and model estimation</title>
+          
+          <p>Let <inline-formula>
+  <mml:math id="mhdx507b29">
+    <mml:msub>
+      <mml:mi>D</mml:mi>
+      <mml:mrow>
+        <mml:mi>i</mml:mi>
+        <mml:mi>j</mml:mi>
+        <mml:mi>t</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> denote the rejection indicator on housing $i<inline-formula>
+  <mml:math id="m6epcr6sdb">
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>j<inline-formula>
+  <mml:math id="mw5es5qsee">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+  </mml:math>
+</inline-formula>t<inline-formula>
+  <mml:math id="mo97fvbv63">
+    <mml:mo>,</mml:mo>
+    <mml:mi>w</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+  </mml:math>
+</inline-formula>t<inline-formula>
+  <mml:math id="mdyv9ah4qw">
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mn>0</mml:mn>
+    <mml:mn>24</mml:mn>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>F_{ijt}<inline-formula>
+  <mml:math id="mhupwtjm4h">
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>D_{ijt}<inline-formula>
+  <mml:math id="mpa11junja">
+    <mml:mo>=</mml:mo>
+    <mml:mn>0</mml:mn>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>t&lt;24$. With the event coded as one, the conditional probability of interest is:</p>
+          
+            <disp-formula>
+              <label>(1)</label>
+              <mml:math id="mwxqgnigt1">
+                <mml:msub>
+                  <mml:mi>p</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>i</mml:mi>
+                    <mml:mi>j</mml:mi>
+                    <mml:mi>t</mml:mi>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:mo>Pr</mml:mo>
+                <mml:mrow>
+                  <mml:mo>(</mml:mo>
+                  <mml:mo>=</mml:mo>
+                  <mml:mo>∣</mml:mo>
+                  <mml:mo>,</mml:mo>
+                  <mml:mo>=</mml:mo>
+                  <mml:mo>)</mml:mo>
+                  <mml:msub>
+                    <mml:mi>D</mml:mi>
+                    <mml:mrow>
+                      <mml:mi>i</mml:mi>
+                      <mml:mi>j</mml:mi>
+                      <mml:mi>t</mml:mi>
+                      <mml:mo>,</mml:mo>
+                      <mml:mo>+</mml:mo>
+                      <mml:mn>1</mml:mn>
+                    </mml:mrow>
+                  </mml:msub>
+                  <mml:msub>
+                    <mml:mi>F</mml:mi>
+                    <mml:mrow>
+                      <mml:mi>i</mml:mi>
+                      <mml:mi>j</mml:mi>
+                      <mml:mi>t</mml:mi>
+                    </mml:mrow>
+                  </mml:msub>
+                  <mml:msub>
+                    <mml:mi>D</mml:mi>
+                    <mml:mrow>
+                      <mml:mi>i</mml:mi>
+                      <mml:mi>j</mml:mi>
+                      <mml:mi>t</mml:mi>
+                    </mml:mrow>
+                  </mml:msub>
+                  <mml:mn>1</mml:mn>
+                  <mml:mn>0</mml:mn>
+                  <mml:mtext> </mml:mtext>
+                </mml:mrow>
+              </mml:math>
+            </disp-formula>
+          
+          <p>The history fraction has denominator $t<inline-formula>
+  <mml:math id="m1a1jkcpr6">
+    <mml:mo>+</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mn>1</mml:mn>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+  </mml:math>
+</inline-formula>r<inline-formula>
+  <mml:math id="mm1gg49492">
+    <mml:mo>,</mml:mo>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>\boldsymbol{z}_{r}<inline-formula>
+  <mml:math id="mlmdcz603i">
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>y_{r}<inline-formula>
+  <mml:math id="modzhiacuk">
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>\eta_{r}<inline-formula>
+  <mml:math id="mkze0asrx1">
+    <mml:mo>=</mml:mo>
+  </mml:math>
+</inline-formula>\alpha<inline-formula>
+  <mml:math id="mzudpqpbj7">
+    <mml:mo>+</mml:mo>
+  </mml:math>
+</inline-formula>\boldsymbol{z}_{r}^{\mathsf{T}}\boldsymbol{\beta}$ the linear predictor. Each predictor was centred and scaled by its standard deviation in the fitting data. With unit observation weights and an inverse regularisation strength of one, the coefficients minimised the penalised objective in Eq. (2), in which the intercept is not penalised:</p>
+          
+            <disp-formula>
+              <label>(2)</label>
+              <mml:math id="ms8lnite7e">
+                <mml:mi>L</mml:mi>
+                <mml:mi>α</mml:mi>
+                <mml:mi>β</mml:mi>
+                <mml:mo>(</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>+</mml:mo>
+                <mml:munder>
+                  <mml:mo>∑</mml:mo>
+                  <mml:mrow>
+                    <mml:mi>r</mml:mi>
+                  </mml:mrow>
+                </mml:munder>
+                <mml:mrow>
+                  <mml:mo>[</mml:mo>
+                  <mml:mo>⁡</mml:mo>
+                  <mml:mo>−</mml:mo>
+                  <mml:mo>]</mml:mo>
+                  <mml:mi>log</mml:mi>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>+</mml:mo>
+                    <mml:mo>⁡</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:mn>1</mml:mn>
+                    <mml:mi>exp</mml:mi>
+                    <mml:mrow>
+                      <mml:mo>(</mml:mo>
+                      <mml:mo>)</mml:mo>
+                      <mml:msub>
+                        <mml:mi>η</mml:mi>
+                        <mml:mrow>
+                          <mml:mi>r</mml:mi>
+                        </mml:mrow>
+                      </mml:msub>
+                    </mml:mrow>
+                  </mml:mrow>
+                  <mml:msub>
+                    <mml:mi>y</mml:mi>
+                    <mml:mrow>
+                      <mml:mi>r</mml:mi>
+                    </mml:mrow>
+                  </mml:msub>
+                  <mml:msub>
+                    <mml:mi>η</mml:mi>
+                    <mml:mrow>
+                      <mml:mi>r</mml:mi>
+                    </mml:mrow>
+                  </mml:msub>
+                </mml:mrow>
+                <mml:mfrac>
+                  <mml:msup>
+                    <mml:mrow>
+                      <mml:mo>‖</mml:mo>
+                      <mml:mo>‖</mml:mo>
+                      <mml:mi>β</mml:mi>
+                    </mml:mrow>
+                    <mml:mrow>
+                      <mml:mn>2</mml:mn>
+                    </mml:mrow>
+                  </mml:msup>
+                  <mml:mn>2</mml:mn>
+                </mml:mfrac>
+              </mml:math>
+            </disp-formula>
+          
+          <p>where, <inline-formula>
+  <mml:math id="mpdtg20838">
+    <mml:mi>α</mml:mi>
+  </mml:math>
+</inline-formula> is the intercept, <inline-formula>
+  <mml:math id="mknrkrqduw">
+    <mml:mi>β</mml:mi>
+  </mml:math>
+</inline-formula> is the vector of regression coefficients, and <inline-formula>
+  <mml:math id="mmyu2b8xjf">
+    <mml:mo fence="false">‖</mml:mo>
+    <mml:mi>β</mml:mi>
+    <mml:msup>
+      <mml:mo fence="false">‖</mml:mo>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> is its squared Euclidean norm.</p><p>The quadratic penalty follows the ridge approach to correlated regressors [<xref ref-type="bibr" rid="ref_20">20</xref>], [<xref ref-type="bibr" rid="ref_21">21</xref>]. Correlation arises because the stage times add up to the total time and because the previous verdict also enters the history fraction, and scaling before fitting keeps a change of time unit from altering the relative penalty on a duration. Because the estimate refers to opportunities, a housing with frequent rejections contributes fewer forecast times than one with a long run of acceptances. Neither model family used synthetic positive examples; although class imbalance complicates classification [<xref ref-type="bibr" rid="ref_22">22</xref>], rebalancing the training classes would also change the meaning of an unadjusted probability.</p><p>The July training campaign yielded 6,156 opportunities and 726 subsequent rejections, of which the control and reused-upper-part conditions accounted for 4,246 opportunities. Oil treatment contributed only 478 opportunities from its 1,250 operations, a direct consequence of starting every forecast from an accepted operation. The models never received the treatment code, housing identifier, timestamp, absolute station counter or time to the following use, and the within-boss history was updated as verdicts became available.</p><p>Comparative models isolated the contribution of each part of the record. Three variants added to the history model only the final torque, only the thread-forming torque or only the two angles, and a reduced stage model omitted every duration. These variants correspond to controllers that export a limited set of fields. To test sensitivity to functional form, histogram gradient boosting classifiers [<xref ref-type="bibr" rid="ref_23">23</xref>] were fitted to the history inputs and to the full measurements, each with 80 boosting iterations, a learning rate of 0.1, at most seven leaves per tree, at least 50 observations per leaf, an L<inline-formula>
+  <mml:math id="mz0fpkmhbz">
+    <mml:msub>
+      <mml:mi/>
+      <mml:mn>2</mml:mn>
+    </mml:msub>
+  </mml:math>
+</inline-formula> penalty of two and no early stopping.</p><p>A further comparison used the entire recorded torque curve of each eligible drive. The four steps were concatenated in controller order, and torque was linearly interpolated at 128 equally spaced sample indices including both ends, which preserves the sequence but discards absolute duration. Extremely randomised trees [<xref ref-type="bibr" rid="ref_24">24</xref>] were fitted to this vector alone and together with the six history inputs, with 300 trees, a minimum leaf size of five, square-root feature sampling and a fixed random seed. The housing split and forecast origin were unchanged. The reduced, boosted and curve models were added after the later campaign had been examined, so they are reported as exploratory checks.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.4. Evaluation measures</title>
+          
+          <p>Three complementary measures were used. The area under the receiver operating characteristic curve (AUC) estimates how often an event receives a higher score than a non-event, with half credit for ties [<xref ref-type="bibr" rid="ref_25">25</xref>]. Average precision (AP) weights the precision at each distinct score threshold by the increase in recall at that threshold. With <inline-formula>
+  <mml:math id="mu2emhtrr3">
+    <mml:msub>
+      <mml:mi>P</mml:mi>
+      <mml:mrow>
+        <mml:mi>k</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> and <inline-formula>
+  <mml:math id="mx70ljgqi5">
+    <mml:msub>
+      <mml:mi>R</mml:mi>
+      <mml:mrow>
+        <mml:mi>k</mml:mi>
+      </mml:mrow>
+    </mml:msub>
+  </mml:math>
+</inline-formula> the precision and recall after admitting score group $k<inline-formula>
+  <mml:math id="mtwvb9ylkq">
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>R_{0}$ = 0, it is given by:</p>
+          
+            <disp-formula>
+              <label>(3)</label>
+              <mml:math id="mkrxqtc3jh">
+                <mml:mrow>
+                  <mml:mi data-mjx-auto-op="false">AP</mml:mi>
+                </mml:mrow>
+                <mml:mrow>
+                  <mml:msub>
+                    <mml:mi>P</mml:mi>
+                    <mml:mrow>
+                      <mml:mi>k</mml:mi>
+                    </mml:mrow>
+                  </mml:msub>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>−</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:msub>
+                      <mml:mi>R</mml:mi>
+                      <mml:mrow>
+                        <mml:mi>k</mml:mi>
+                      </mml:mrow>
+                    </mml:msub>
+                    <mml:msub>
+                      <mml:mi>R</mml:mi>
+                      <mml:mrow>
+                        <mml:mi>k</mml:mi>
+                        <mml:mo>−</mml:mo>
+                        <mml:mn>1</mml:mn>
+                      </mml:mrow>
+                    </mml:msub>
+                  </mml:mrow>
+                </mml:mrow>
+                <mml:mo>=</mml:mo>
+                <mml:munder>
+                  <mml:mo>∑</mml:mo>
+                  <mml:mrow>
+                    <mml:mi>k</mml:mi>
+                  </mml:mrow>
+                </mml:munder>
+              </mml:math>
+            </disp-formula>
+          
+          <p>Because the reference value of AP depends on the event rate, models were compared on identical records within each analysis. Probability accuracy was measured by the Brier score (BS), a proper scoring rule that penalises a confident error more than a modest discrepancy [<xref ref-type="bibr" rid="ref_26">26</xref>]:</p>
+          
+            <disp-formula>
+              <label>(4)</label>
+              <mml:math id="my3wr7nhdc">
+                <mml:mrow>
+                  <mml:mi data-mjx-auto-op="false">BS</mml:mi>
+                </mml:mrow>
+                <mml:mo>=</mml:mo>
+                <mml:mfrac>
+                  <mml:mn>1</mml:mn>
+                  <mml:mi>N</mml:mi>
+                </mml:mfrac>
+                <mml:munder>
+                  <mml:mo>∑</mml:mo>
+                  <mml:mrow>
+                    <mml:mi>r</mml:mi>
+                  </mml:mrow>
+                </mml:munder>
+                <mml:msup>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>−</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:msub>
+                      <mml:mi>p</mml:mi>
+                      <mml:mrow>
+                        <mml:mi>r</mml:mi>
+                      </mml:mrow>
+                    </mml:msub>
+                    <mml:msub>
+                      <mml:mi>y</mml:mi>
+                      <mml:mrow>
+                        <mml:mi>r</mml:mi>
+                      </mml:mrow>
+                    </mml:msub>
+                  </mml:mrow>
+                  <mml:mrow>
+                    <mml:mn>2</mml:mn>
+                  </mml:mrow>
+                </mml:msup>
+              </mml:math>
+            </disp-formula>
+          
+          <p>where, $N<inline-formula>
+  <mml:math id="mnpy473fkm">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>p_r<inline-formula>
+  <mml:math id="m1uuizc6vh">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>y_r<inline-formula>
+  <mml:math id="mskk15n0gl">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+  </mml:math>
+</inline-formula>r$.</p><p>Rank measures are unchanged by any strictly increasing transformation of the scores, whereas probability accuracy can change substantially under the same transformation [<xref ref-type="bibr" rid="ref_27">27</xref>]. A calibration intercept and slope were estimated by regressing the subsequent verdict on the log odds of the forecast [<xref ref-type="bibr" rid="ref_28">28</xref>], with reference values of zero and one. Calibration plots grouped forecasts by quantile, and ties could make the groups unequal in size.</p><p>Repeated observations on the same unit are correlated [<xref ref-type="bibr" rid="ref_29">29</xref>]. The campaign split prevents measurements from one housing appearing on both sides of a fitted model, and resampling whole housings preserves the dependence between bosses and across successive uses when uncertainty in test performance is quantified. Structured validation of this kind is required when time and group membership both constrain which units can be exchanged [<xref ref-type="bibr" rid="ref_30">30</xref>], [<xref ref-type="bibr" rid="ref_31">31</xref>]. As a further check, each July treatment was omitted in turn and both models were re-estimated on the remaining four.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.5. Batch and rolling review rules</title>
+          
+          <p>For $N<inline-formula>
+  <mml:math id="mi69o7vfeh">
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+  </mml:math>
+</inline-formula>q<inline-formula>
+  <mml:math id="mgnac8q51t">
+    <mml:mo>,</mml:mo>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+  </mml:math>
+</inline-formula>\lfloor qN\rfloor<inline-formula>
+  <mml:math id="mpqkmg4tf4">
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>I</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>:</mml:mo>
+  </mml:math>
+</inline-formula>b<inline-formula>
+  <mml:math id="mskhr6or2x">
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>m<inline-formula>
+  <mml:math id="m5kf88hftf">
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>b$/$m<inline-formula>
+  <mml:math id="mipzh2dnjp">
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>j</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+  </mml:math>
+</inline-formula>m<inline-formula>
+  <mml:math id="mq8uw57nbk">
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+  </mml:math>
+</inline-formula>w<inline-formula>
+  <mml:math id="mhw6q2reib">
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>w<inline-formula>
+  <mml:math id="mhjychn0g0">
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mn>50</mml:mn>
+    <mml:mn>100</mml:mn>
+    <mml:mn>250.</mml:mn>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>q<inline-formula>
+  <mml:math id="m3chcbs79w">
+    <mml:mo>,</mml:mo>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+  </mml:math>
+</inline-formula>q$($w$ + 1); subtracting the number of strictly higher scores, dividing the remainder by the number of tied scores including the current one and clipping the result to the unit interval gave the probability of a flag. Its sum and the corresponding expected number of covered rejections are reported. This calculation uses no future scores or outcomes, and all windows began evaluation after the first 250 opportunities so that their evaluation periods coincide.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.6. Fixed review allowance</title>
+          
+          <p>A moving percentile can still produce more flags than an operator can handle. A sequential rule was defined for a station that allocates $K<inline-formula>
+  <mml:math id="mu42hrgele">
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+  </mml:math>
+</inline-formula>B<inline-formula>
+  <mml:math id="mhff8v90tx">
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>s_{r}<inline-formula>
+  <mml:math id="mgkpqejboo">
+    <mml:mo>,</mml:mo>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+  </mml:math>
+</inline-formula>w$ opportunities that equal or exceed it:</p>
+          
+            <disp-formula>
+              <label>(5)</label>
+              <mml:math id="mtc5hzd9ff">
+                <mml:msub>
+                  <mml:mi>H</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>r</mml:mi>
+                  </mml:mrow>
+                </mml:msub>
+                <mml:mo>=</mml:mo>
+                <mml:munderover>
+                  <mml:mo>∑</mml:mo>
+                  <mml:mrow>
+                    <mml:mi>h</mml:mi>
+                    <mml:mo>=</mml:mo>
+                    <mml:mn>1</mml:mn>
+                  </mml:mrow>
+                  <mml:mrow>
+                    <mml:mi>w</mml:mi>
+                  </mml:mrow>
+                </mml:munderover>
+                <mml:mrow>
+                  <mml:mi>I</mml:mi>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>≥</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:msub>
+                      <mml:mi>s</mml:mi>
+                      <mml:mrow>
+                        <mml:mi>r</mml:mi>
+                        <mml:mi>h</mml:mi>
+                        <mml:mo>−</mml:mo>
+                      </mml:mrow>
+                    </mml:msub>
+                    <mml:msub>
+                      <mml:mi>s</mml:mi>
+                      <mml:mrow>
+                        <mml:mi>r</mml:mi>
+                      </mml:mrow>
+                    </mml:msub>
+                  </mml:mrow>
+                </mml:mrow>
+              </mml:math>
+            </disp-formula>
+          
+          <p>where, <inline-formula>
+  <mml:math id="mmbbla9ue7">
+    <mml:mi>I</mml:mi>
+    <mml:mo>(</mml:mo>
+    <mml:mo>⋅</mml:mo>
+    <mml:mo>)</mml:mo>
+  </mml:math>
+</inline-formula> is the indicator function, equal to 1 if its argument is true and 0 otherwise, and $h<inline-formula>
+  <mml:math id="m6pc31kc8x">
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>W</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+  </mml:math>
+</inline-formula>H_{r}<inline-formula>
+  <mml:math id="m2rqqx9vmw">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+  </mml:math>
+</inline-formula>w<inline-formula>
+  <mml:math id="m8so23272k">
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+    <mml:mn>5</mml:mn>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>;</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>W</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>x</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>B<inline-formula>
+  <mml:math id="mnvsg30b9d">
+    <mml:mo>=</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mn>50</mml:mn>
+  </mml:math>
+</inline-formula>K<inline-formula>
+  <mml:math id="mpp8jgzgui">
+    <mml:mo>=</mml:mo>
+    <mml:mn>10</mml:mn>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>w<inline-formula>
+  <mml:math id="m13sqe5wg5">
+    <mml:mo>=</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;&amp;lt;</mml:mo>
+    <mml:mo>&amp;gt;</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>−</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mn>100</mml:mn>
+    <mml:mn>25</mml:mn>
+    <mml:mn>50</mml:mn>
+    <mml:mn>100</mml:mn>
+    <mml:mn>0</mml:mn>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>T</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>w</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mrow>
+      <mml:mo>/</mml:mo>
+    </mml:mrow>
+  </mml:math>
+</inline-formula>B$ $-$ 1 after the common warm-up and each of the three reference windows. These overlapping schedules are sensitivity checks on the organisation of work.</p><p>A final check concerned the time between the accepted record and the next record at the same boss. The two station timestamps measure the elapsed time between records; they do not mark the moment at which a technician could reach the housing, and they include other operations. We report how many successful flags remain when the recorded interval must be at least a stated duration. This screen was applied after the decisions, and no rule had access to the time of the next operation.</p><p>Uncertainty in the batch comparisons was estimated by resampling complete housings with replacement within each of the three later surface conditions and recomputing both rankings at each budget. A second scheme kept five successive housings together within each condition, ordered by their first eligible station cycle, as a sensitivity analysis for local dependence. Each scheme used 2,000 replicates, and the paired interval for the difference in BS used 5,000 draws of complete housings. All intervals condition on the training campaign and on the observed test treatments.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="results">
+      <title>4. Results</title>
+      
+        <sec>
+          
+            <title>4.1. Information retained in accepted cycles</title>
+          
+          <p><xref ref-type="table" rid="table_2">Table 2</xref> compares the models on the later campaign, in which the station rejected 184 of the 3,114 operations that followed an acceptance (5.91%). The logistic model that combined stage measurements with usage and verdict history ranked these events markedly better than the history model: the AUC rose from 0.672 to 0.767, an improvement of 0.095. Adding the final torque alone changed the AUC only to 0.674. The BS fell from 0.0561 to 0.0526, a difference of $-$0.00353 with a 95% percentile interval of $-$0.00522 to $-$0.00202 from 5,000 paired resamples of housings within treatment.</p>
+          
+            <table-wrap id="table_2">
+              <label>Table 2</label>
+              <caption>
+                <title>Test performance on 3,114 opportunities from 75 housings</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Model</p></th><th colspan="1" rowspan="1"><p>Mean Risk (%)</p></th><th colspan="1" rowspan="1"><p>BS</p></th><th colspan="1" rowspan="1"><p>AUC</p></th><th colspan="1" rowspan="1"><p>AP</p></th><th colspan="1" rowspan="1"><p>Calibration Slope</p></th></tr><tr><td colspan="1" rowspan="1"><p>History</p></td><td colspan="1" rowspan="1"><p>10.53</p></td><td colspan="1" rowspan="1"><p>0.0561</p></td><td colspan="1" rowspan="1"><p>0.672</p></td><td colspan="1" rowspan="1"><p>0.161</p></td><td colspan="1" rowspan="1"><p>0.976</p></td></tr><tr><td colspan="1" rowspan="1"><p>Stages</p></td><td colspan="1" rowspan="1"><p>9.13</p></td><td colspan="1" rowspan="1"><p>0.0526</p></td><td colspan="1" rowspan="1"><p>0.767</p></td><td colspan="1" rowspan="1"><p>0.223</p></td><td colspan="1" rowspan="1"><p>0.978</p></td></tr><tr><td colspan="1" rowspan="1"><p>History + final torque</p></td><td colspan="1" rowspan="1"><p>10.58</p></td><td colspan="1" rowspan="1"><p>0.0562</p></td><td colspan="1" rowspan="1"><p>0.674</p></td><td colspan="1" rowspan="1"><p>0.157</p></td><td colspan="1" rowspan="1"><p>0.979</p></td></tr><tr><td colspan="1" rowspan="1"><p>History + forming torque</p></td><td colspan="1" rowspan="1"><p>10.25</p></td><td colspan="1" rowspan="1"><p>0.0539</p></td><td colspan="1" rowspan="1"><p>0.713</p></td><td colspan="1" rowspan="1"><p>0.207</p></td><td colspan="1" rowspan="1"><p>1.174</p></td></tr><tr><td colspan="1" rowspan="1"><p>History + both angles</p></td><td colspan="1" rowspan="1"><p>8.53</p></td><td colspan="1" rowspan="1"><p>0.0526</p></td><td colspan="1" rowspan="1"><p>0.736</p></td><td colspan="1" rowspan="1"><p>0.212</p></td><td colspan="1" rowspan="1"><p>0.924</p></td></tr><tr><td colspan="1" rowspan="1"><p>Stages without durations</p></td><td colspan="1" rowspan="1"><p>9.13</p></td><td colspan="1" rowspan="1"><p>0.0524</p></td><td colspan="1" rowspan="1"><p>0.767</p></td><td colspan="1" rowspan="1"><p>0.227</p></td><td colspan="1" rowspan="1"><p>0.987</p></td></tr><tr><td colspan="1" rowspan="1"><p>Stages without pre-angle</p></td><td colspan="1" rowspan="1"><p>9.79</p></td><td colspan="1" rowspan="1"><p>0.0534</p></td><td colspan="1" rowspan="1"><p>0.763</p></td><td colspan="1" rowspan="1"><p>0.212</p></td><td colspan="1" rowspan="1"><p>1.018</p></td></tr><tr><td colspan="1" rowspan="1"><p>Boosted history</p></td><td colspan="1" rowspan="1"><p>10.37</p></td><td colspan="1" rowspan="1"><p>0.0551</p></td><td colspan="1" rowspan="1"><p>0.693</p></td><td colspan="1" rowspan="1"><p>0.188</p></td><td colspan="1" rowspan="1"><p>1.013</p></td></tr><tr><td colspan="1" rowspan="1"><p>Boosted stages</p></td><td colspan="1" rowspan="1"><p>9.08</p></td><td colspan="1" rowspan="1"><p>0.0527</p></td><td colspan="1" rowspan="1"><p>0.771</p></td><td colspan="1" rowspan="1"><p>0.227</p></td><td colspan="1" rowspan="1"><p>0.918</p></td></tr><tr><td colspan="1" rowspan="1"><p>Curve only</p></td><td colspan="1" rowspan="1"><p>–</p></td><td colspan="1" rowspan="1"><p>0.0531</p></td><td colspan="1" rowspan="1"><p>0.746</p></td><td colspan="1" rowspan="1"><p>0.202</p></td><td colspan="1" rowspan="1"><p>–</p></td></tr><tr><td colspan="1" rowspan="1"><p>Curve + history</p></td><td colspan="1" rowspan="1"><p>–</p></td><td colspan="1" rowspan="1"><p>0.0519</p></td><td colspan="1" rowspan="1"><p>0.778</p></td><td colspan="1" rowspan="1"><p>0.242</p></td><td colspan="1" rowspan="1"><p>–</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>Both sets of forecasts were also compared with a constant probability. Applying the training frequency of 11.79% to every opportunity gave a BS of 0.0591, and a constant set retrospectively to the later frequency would score 0.0556. History alone beat the first constant but not the second, whereas the stage model beat both. The retrospective constant has the correct mean by construction, which an engineer starting a new campaign would not know, so it is a demanding reference.</p><p>The better ranking came with a calibration shift. The stage model assigned a mean risk of 9.13%, more than three percentage points above the observed rate. At an illustrative threshold of 0.10, the history model would have flagged 1,321 opportunities and captured 122 subsequent rejections, whereas the stage model flagged 921 and captured 124, so the stage measurements cut the alert volume by 30% while capturing two more rejections. Even then, 797 alerts preceded an acceptance.</p><p>The result was stable under two restrictions. Limiting evaluation to intervals of at most two minutes left 2,956 opportunities and 175 events, with AUC values of 0.676 for history and 0.768 for stages. Three intervals crossed the long break between 15 April and 3 May; removing both housings with eligible records on more than one date left 3,024 opportunities and 178 events, with AUC values of 0.668 and 0.766.</p><p>The median measured final torque was 1.414 N·m both in accepted cycles followed by an acceptance and in those followed by a rejection. Earlier stages separated the two groups clearly (<xref ref-type="fig" rid="fig_2">Figure 2</xref>). The median thread-forming torque rose from 0.211 to 0.309 N·m, the median pre-tightening angle fell from 284.50° to 179.75°, and the median final angle moved from 16.50° to 18.25°. Because the station controls the final torque and the sample is restricted to operations that passed its checks, little variation is left in the final torque; the warning lies earlier in the drive. The separation cannot be attributed to a particular wear mechanism, because the experiment varied surface conditions without measuring thread geometry at each use.</p>
+          
+            <fig id="fig_2">
+              <label>Figure 2</label>
+              <caption>
+                <title>Cumulative distributions of (a) pre-tightening angle and (b) thread-forming torque by next verdict</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_rcj8t4dkoRfxo2cZ.png"/>
+            </fig>
+          
+          <p>The largest gain occurred where the operator had not yet seen a rejection (<xref ref-type="fig" rid="fig_3">Figure 3</xref>). Among 2,044 opportunities with no earlier rejection at the boss, 71 were followed by a rejection. Here the two verdict-history variables were constant and only usage and position remained as baseline information, so the history model reached an AUC of only 0.538, whereas the stage model reached 0.712. In the remaining 1,070 opportunities at least one rejection had already occurred at the boss, and 113 further rejections followed an acceptance. A rule triggered only by earlier rejections would therefore overlook 71 of the 184 events in the later campaign. For drives with at least five prior uses the AUC values were 0.700 and 0.795.</p>
+          
+            <fig id="fig_3">
+              <label>Figure 3</label>
+              <caption>
+                <title>Discrimination of history and stage models by test subgroup</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_j17FukuybNJTgbK7.png"/>
+            </fig>
+          
+          <p>The AUC difference for the full test set was 0.095 with a 95% percentile interval of 0.068 to 0.122, and for bosses without a previous rejection it was 0.174 (0.121 to 0.224). These intervals come from 3,000 paired draws of complete housings within treatment, in which every event and non-event pair was counted with the multiplicity induced by sampling the two housings.</p><p>The gain appeared within each of the three later surface conditions (<xref ref-type="table" rid="table_3">Table 3</xref>). The AUC rose from 0.665 to 0.778 for water exposure, from 0.686 to 0.750 for adhesive and from 0.653 to 0.770 for chipping. The improvement in probability error was small for adhesive, where the BS moved from 0.0543 to 0.0537, which shows that a better ordering can coexist with probabilities that remain too high.</p>
+          
+            <table-wrap id="table_3">
+              <label>Table 3</label>
+              <caption>
+                <title>Test performance by prior-rejection status and surface condition</title>
+              </caption>
+              <table><tr><th >Group</th><th >Model</th><th >Opportunities</th><th >Events</th><th >AUC</th><th >BS</th></tr><tr><td >No prior rejection</td><td >History</td><td >2,044</td><td >71</td><td >0.538</td><td >0.0374</td></tr><tr><td >No prior rejection</td><td >Stages</td><td >2,044</td><td >71</td><td >0.712</td><td >0.0343</td></tr><tr><td >Water</td><td >History</td><td >1,065</td><td >58</td><td >0.665</td><td >0.0519</td></tr><tr><td >Water</td><td >Stages</td><td >1,065</td><td >58</td><td >0.778</td><td >0.0474</td></tr><tr><td >Adhesive</td><td >History</td><td >1,041</td><td >60</td><td >0.686</td><td >0.0543</td></tr><tr><td >Adhesive</td><td >Stages</td><td >1,041</td><td >60</td><td >0.750</td><td >0.0537</td></tr><tr><td >Chipping</td><td >History</td><td >1,008</td><td >66</td><td >0.653</td><td >0.0623</td></tr><tr><td >Chipping</td><td >Stages</td><td >1,008</td><td >66</td><td >0.770</td><td >0.0569</td></tr></table>
+            </table-wrap>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.2. Comparisons at the same point in reuse</title>
+          
+          <p>The oil-treated housings in the fitting sample had fewer eligible uses than the control housings, and a similar imbalance at evaluation could reward a model for separating treatments or for recognising a point in the reuse sequence. Each accepted cycle that preceded a rejection was compared with every accepted cycle that preceded an acceptance at the same position code, usage index and surface treatment on a different housing. Each pair carried equal weight, a higher score before the rejection counted as concordant and a tie counted as half.</p><p>All 184 events had at least one counterpart under these three criteria (<xref ref-type="table" rid="table_4">Table 4</xref>). Across 3,483 pairs, concordance was 0.663 for history and 0.781 for the stage model. Resampling housings within treatment 3,000 times, with each pair weighted by the product of the two housing multiplicities, gave a gain of 11.77 percentage points with a 95% percentile interval of 7.30 to 16.46 points.</p>
+          
+            <table-wrap id="table_4">
+              <label>Table 4</label>
+              <caption>
+                <title>Pair concordance at matched points in reuse</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Criteria</p></th><th colspan="1" rowspan="1"><p>Score</p></th><th colspan="1" rowspan="1"><p>Pairs</p></th><th colspan="1" rowspan="1"><p>Events</p></th><th colspan="1" rowspan="1"><p>Estimate</p></th><th colspan="1" rowspan="1"><p>95% Interval</p></th></tr><tr><td colspan="1" rowspan="1"><p>3</p></td><td colspan="1" rowspan="1"><p>History</p></td><td colspan="1" rowspan="1"><p>3,483</p></td><td colspan="1" rowspan="1"><p>184</p></td><td colspan="1" rowspan="1"><p>0.663</p></td><td colspan="1" rowspan="1"><p>0.620 to 0.702</p></td></tr><tr><td colspan="1" rowspan="1"><p>3</p></td><td colspan="1" rowspan="1"><p>Stages</p></td><td colspan="1" rowspan="1"><p>3,483</p></td><td colspan="1" rowspan="1"><p>184</p></td><td colspan="1" rowspan="1"><p>0.781</p></td><td colspan="1" rowspan="1"><p>0.732 to 0.824</p></td></tr><tr><td colspan="1" rowspan="1"><p>3</p></td><td colspan="1" rowspan="1"><p>Stages without durations</p></td><td colspan="1" rowspan="1"><p>3,483</p></td><td colspan="1" rowspan="1"><p>184</p></td><td colspan="1" rowspan="1"><p>0.784</p></td><td colspan="1" rowspan="1"><p>0.734 to 0.827</p></td></tr><tr><td colspan="1" rowspan="1"><p>3</p></td><td colspan="1" rowspan="1"><p>History + final torque</p></td><td colspan="1" rowspan="1"><p>3,483</p></td><td colspan="1" rowspan="1"><p>184</p></td><td colspan="1" rowspan="1"><p>0.684</p></td><td colspan="1" rowspan="1"><p>0.628 to 0.733</p></td></tr><tr><td colspan="1" rowspan="1"><p>3</p></td><td colspan="1" rowspan="1"><p>Stage gain</p></td><td colspan="1" rowspan="1"><p>3,483</p></td><td colspan="1" rowspan="1"><p>184</p></td><td colspan="1" rowspan="1"><p>0.118</p></td><td colspan="1" rowspan="1"><p>0.073 to 0.165</p></td></tr><tr><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>History</p></td><td colspan="1" rowspan="1"><p>1,354</p></td><td colspan="1" rowspan="1"><p>141</p></td><td colspan="1" rowspan="1"><p>0.500</p></td><td colspan="1" rowspan="1"><p>0.500 to 0.500</p></td></tr><tr><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>Stages</p></td><td colspan="1" rowspan="1"><p>1,354</p></td><td colspan="1" rowspan="1"><p>141</p></td><td colspan="1" rowspan="1"><p>0.740</p></td><td colspan="1" rowspan="1"><p>0.674 to 0.802</p></td></tr><tr><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>Stages without durations</p></td><td colspan="1" rowspan="1"><p>1,354</p></td><td colspan="1" rowspan="1"><p>141</p></td><td colspan="1" rowspan="1"><p>0.742</p></td><td colspan="1" rowspan="1"><p>0.676 to 0.803</p></td></tr><tr><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>History + final torque</p></td><td colspan="1" rowspan="1"><p>1,354</p></td><td colspan="1" rowspan="1"><p>141</p></td><td colspan="1" rowspan="1"><p>0.566</p></td><td colspan="1" rowspan="1"><p>0.494 to 0.634</p></td></tr><tr><td colspan="1" rowspan="1"><p>5</p></td><td colspan="1" rowspan="1"><p>Stage gain</p></td><td colspan="1" rowspan="1"><p>1,354</p></td><td colspan="1" rowspan="1"><p>141</p></td><td colspan="1" rowspan="1"><p>0.240</p></td><td colspan="1" rowspan="1"><p>0.174 to 0.302</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>Requiring the two bosses also to share the number of earlier rejections and the verdict immediately before the current acceptance left 1,354 pairs covering 141 events. The history model necessarily tied every pair because the matching variables fixed all its inputs, so the informative comparison lies between controller fields. Adding the final torque gave a concordance of 0.566 (95% interval 0.494 to 0.634), whereas the full stage record gave 0.740 (0.674 to 0.802) and the record without timing fields gave 0.742. Differences in prior rejection counts cannot explain the ranking gain. The 43 events without a strictly matched acceptance fall outside this comparison.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.3. Inspection effort and calibration</title>
+          
+          <p>At a nominal 20% budget (<xref ref-type="table" rid="table_5">Table 5</xref> and <xref ref-type="fig" rid="fig_4">Figure 4</xref>), selecting 622 of 3,114 opportunities captured 99 subsequent rejections with the stage model, against an expected 75.95 with history under uniform allocation of tied places. The difference amounted to 12.53 percentage points of the 184 observed events, with a paired housing interval of 7.07 to 19.30 points; keeping groups of five housings together gave 7.57 to 18.97 points. With 311 places the expected counts were 75 and 51.88, a relative gain of 45%, and with 934 places they were 124 and 99. The residual workload remained substantial: at 622 places, 523 of the opportunities selected by the stage model were followed by an acceptance, and 85 rejections remained outside the list.</p>
+          
+            <fig id="fig_4">
+              <label>Figure 4</label>
+              <caption>
+                <title>Expected rejections covered at eight batch review budgets</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_ux1B8PmawWrBrnoN.png"/>
+            </fig>
+          
+          
+            <table-wrap id="table_5">
+              <label>Table 5</label>
+              <caption>
+                <title>Expected rejections covered at equal batch review budgets</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Budget</p></th><th colspan="1" rowspan="1"><p>Reviews</p></th><th colspan="1" rowspan="1"><p>History Hits</p></th><th colspan="1" rowspan="1"><p>Stage Hits</p></th><th colspan="1" rowspan="1"><p>History Recall (%)</p></th><th colspan="1" rowspan="1"><p>Stage Recall (%)</p></th></tr><tr><td colspan="1" rowspan="1"><p>5%</p></td><td colspan="1" rowspan="1"><p>155</p></td><td colspan="1" rowspan="1"><p>40.56</p></td><td colspan="1" rowspan="1"><p>50.00</p></td><td colspan="1" rowspan="1"><p>22.04</p></td><td colspan="1" rowspan="1"><p>27.17</p></td></tr><tr><td colspan="1" rowspan="1"><p>10%</p></td><td colspan="1" rowspan="1"><p>311</p></td><td colspan="1" rowspan="1"><p>51.88</p></td><td colspan="1" rowspan="1"><p>75.00</p></td><td colspan="1" rowspan="1"><p>28.19</p></td><td colspan="1" rowspan="1"><p>40.76</p></td></tr><tr><td colspan="1" rowspan="1"><p>15%</p></td><td colspan="1" rowspan="1"><p>467</p></td><td colspan="1" rowspan="1"><p>63.40</p></td><td colspan="1" rowspan="1"><p>89.00</p></td><td colspan="1" rowspan="1"><p>34.46</p></td><td colspan="1" rowspan="1"><p>48.37</p></td></tr><tr><td colspan="1" rowspan="1"><p>20%</p></td><td colspan="1" rowspan="1"><p>622</p></td><td colspan="1" rowspan="1"><p>75.95</p></td><td colspan="1" rowspan="1"><p>99.00</p></td><td colspan="1" rowspan="1"><p>41.28</p></td><td colspan="1" rowspan="1"><p>53.80</p></td></tr><tr><td colspan="1" rowspan="1"><p>25%</p></td><td colspan="1" rowspan="1"><p>778</p></td><td colspan="1" rowspan="1"><p>94.14</p></td><td colspan="1" rowspan="1"><p>116.00</p></td><td colspan="1" rowspan="1"><p>51.16</p></td><td colspan="1" rowspan="1"><p>63.04</p></td></tr><tr><td colspan="1" rowspan="1"><p>30%</p></td><td colspan="1" rowspan="1"><p>934</p></td><td colspan="1" rowspan="1"><p>99.00</p></td><td colspan="1" rowspan="1"><p>124.00</p></td><td colspan="1" rowspan="1"><p>53.80</p></td><td colspan="1" rowspan="1"><p>67.39</p></td></tr><tr><td colspan="1" rowspan="1"><p>40%</p></td><td colspan="1" rowspan="1"><p>1,245</p></td><td colspan="1" rowspan="1"><p>119.00</p></td><td colspan="1" rowspan="1"><p>137.00</p></td><td colspan="1" rowspan="1"><p>64.67</p></td><td colspan="1" rowspan="1"><p>74.46</p></td></tr><tr><td colspan="1" rowspan="1"><p>50%</p></td><td colspan="1" rowspan="1"><p>1,557</p></td><td colspan="1" rowspan="1"><p>130.86</p></td><td colspan="1" rowspan="1"><p>157.00</p></td><td colspan="1" rowspan="1"><p>71.12</p></td><td colspan="1" rowspan="1"><p>85.33</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>The grouped calibration results show the gap between ranking and absolute risk (<xref ref-type="fig" rid="fig_5">Figure 5</xref>). In the highest-scoring tenth of the stage model, the mean forecast was 32.62% and the observed rate 24.36%. With both terms estimated together on the logit scale, the calibration slope was 0.978 and the intercept $-$0.562. A slope close to one with a negative intercept indicates that the scores were ordered well but shifted upwards as a whole. The later campaign contained fewer rejections after acceptance than the earlier one, 5.91% against 11.79%, and because conditions changed with the calendar the records cannot separate a change in the treatment mix from a change in the station over time. The calibration fit was used for description only, and the test probabilities were not corrected with the same outcomes.</p>
+          
+            <fig id="fig_5">
+              <label>Figure 5</label>
+              <caption>
+                <title>Calibration of (a) history and (b) stage forecasts in the 2024 campaign</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_wVUWh8wLkIHxAfSx.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.4. Contribution of individual measurements</title>
+          
+          <p>Adding only the final torque to history lowered AP slightly from 0.161 to 0.157 (<xref ref-type="fig" rid="fig_6">Figure 6</xref>). Adding the forming torque alone raised it to 0.207 and the two angles together to 0.212, and the complete stage model reached 0.223. Removing all four timing measurements gave 0.227 with a BS of 0.0524, a difference small enough that the choice between the full and the shorter record can rest on ease of export. The boosted models also favoured the stage measurements, with AP of 0.227 against 0.188 for boosted history.</p>
+          
+            <fig id="fig_6">
+              <label>Figure 6</label>
+              <caption>
+                <title>Average precision by controller export and model</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_E4dBfRF3OAofFK5o.png"/>
+            </fig>
+          
+          <p>In five refits that each omitted one training condition, the stage model retained an AUC between 0.762 and 0.775. Excluding the reused upper components, for instance, gave 0.762 for stages against 0.666 for history. The mean forecast of the stage model then rose to 11.17%, so removing that group left the order of the scores largely intact but widened the gap between mean forecast and observed frequency.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.5. Full torque curves and controller summaries</title>
+          
+          <p>The curve representation alone gave an AUC of 0.746, AP of 0.202 and a BS of 0.0531 (<xref ref-type="table" rid="table_2">Table 2</xref>). Adding the history inputs raised the AUC to 0.778 and AP to 0.242, with a BS of 0.0519. Relative to the stage model the AUC difference was 0.011, with a 95% percentile interval of $-$0.009 to 0.032 from 3,000 paired housing resamples within treatment, so the two representations could not be distinguished on discrimination. At 622 places the curve alone covered 102 events and the curve with history 110, compared with 99 for the stage model. These counts refer to a complete batch, and the eleven additional hits cannot be assumed to persist under sequential use. The five torque and angle fields of the reduced stage record thus recovered most of the discrimination that a 128-point torque curve provided.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.6. Rolling review lists</title>
+          
+          <p>After the common warm-up, 2,864 opportunities and 159 subsequent rejections remained. With a reference window of 100 earlier scores and a nominal selection fraction of 20%, the stage model generated an expected 574.4 flags covering 88.4 rejections, whereas history generated 634.85 flags covering 72.2 rejections. The stage rule thus covered 22% more rejections with 10% fewer flags. The advantage depended on the window length (<xref ref-type="table" rid="table_6">Table 6</xref> and <xref ref-type="fig" rid="fig_7">Figure 7</xref>). With only 50 previous scores, history flagged 1,273.7 opportunities and covered 99.2 rejections, while the stage rule flagged 806.8 and covered 96.0, so both rules overshot the intended workload. Because the station repeatedly visits the same two bosses on each housing, a short window can concentrate on one segment of a reuse sequence, and a nominal rank fraction offers no hard cap on the queue when the score distribution moves during the run.</p>
+          
+            <table-wrap id="table_6">
+              <label>Table 6</label>
+              <caption>
+                <title>Rolling review at a nominal selection fraction of 20%</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Model</p></th><th colspan="1" rowspan="1"><p>Window</p></th><th colspan="1" rowspan="1"><p>Flags</p></th><th colspan="1" rowspan="1"><p>Hits</p></th><th colspan="1" rowspan="1"><p>Recall (%)</p></th><th colspan="1" rowspan="1"><p>Precision (%)</p></th></tr><tr><td colspan="1" rowspan="1"><p>History</p></td><td colspan="1" rowspan="1"><p>50</p></td><td colspan="1" rowspan="1"><p>1,273.70</p></td><td colspan="1" rowspan="1"><p>99.20</p></td><td colspan="1" rowspan="1"><p>62.39</p></td><td colspan="1" rowspan="1"><p>7.79</p></td></tr><tr><td colspan="1" rowspan="1"><p>History</p></td><td colspan="1" rowspan="1"><p>100</p></td><td colspan="1" rowspan="1"><p>634.85</p></td><td colspan="1" rowspan="1"><p>72.20</p></td><td colspan="1" rowspan="1"><p>45.41</p></td><td colspan="1" rowspan="1"><p>11.37</p></td></tr><tr><td colspan="1" rowspan="1"><p>History</p></td><td colspan="1" rowspan="1"><p>250</p></td><td colspan="1" rowspan="1"><p>610.30</p></td><td colspan="1" rowspan="1"><p>65.20</p></td><td colspan="1" rowspan="1"><p>41.01</p></td><td colspan="1" rowspan="1"><p>10.68</p></td></tr><tr><td colspan="1" rowspan="1"><p>Stages</p></td><td colspan="1" rowspan="1"><p>50</p></td><td colspan="1" rowspan="1"><p>806.80</p></td><td colspan="1" rowspan="1"><p>96.00</p></td><td colspan="1" rowspan="1"><p>60.38</p></td><td colspan="1" rowspan="1"><p>11.90</p></td></tr><tr><td colspan="1" rowspan="1"><p>Stages</p></td><td colspan="1" rowspan="1"><p>100</p></td><td colspan="1" rowspan="1"><p>574.40</p></td><td colspan="1" rowspan="1"><p>88.40</p></td><td colspan="1" rowspan="1"><p>55.60</p></td><td colspan="1" rowspan="1"><p>15.39</p></td></tr><tr><td colspan="1" rowspan="1"><p>Stages</p></td><td colspan="1" rowspan="1"><p>250</p></td><td colspan="1" rowspan="1"><p>572.80</p></td><td colspan="1" rowspan="1"><p>89.00</p></td><td colspan="1" rowspan="1"><p>55.97</p></td><td colspan="1" rowspan="1"><p>15.54</p></td></tr><tr><td colspan="1" rowspan="1"><p>Stages without durations</p></td><td colspan="1" rowspan="1"><p>50</p></td><td colspan="1" rowspan="1"><p>814.80</p></td><td colspan="1" rowspan="1"><p>93.80</p></td><td colspan="1" rowspan="1"><p>58.99</p></td><td colspan="1" rowspan="1"><p>11.51</p></td></tr><tr><td colspan="1" rowspan="1"><p>Stages without durations</p></td><td colspan="1" rowspan="1"><p>100</p></td><td colspan="1" rowspan="1"><p>576.20</p></td><td colspan="1" rowspan="1"><p>90.60</p></td><td colspan="1" rowspan="1"><p>56.98</p></td><td colspan="1" rowspan="1"><p>15.72</p></td></tr><tr><td colspan="1" rowspan="1"><p>Stages without durations</p></td><td colspan="1" rowspan="1"><p>250</p></td><td colspan="1" rowspan="1"><p>570.60</p></td><td colspan="1" rowspan="1"><p>91.00</p></td><td colspan="1" rowspan="1"><p>57.23</p></td><td colspan="1" rowspan="1"><p>15.95</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          
+            <fig id="fig_7">
+              <label>Figure 7</label>
+              <caption>
+                <title>Rolling review lists with (a) 50, (b) 100, and (c) 250 reference scores</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_TMx8Ny_pflfaehzX.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.7. Ten reviews per block of fifty</title>
+          
+          <p>The first 250 opportunities supplied the initial score history. Of the remaining 2,864, 2,850 formed 57 complete blocks of 50, and the 14 records at the end, including five events, were omitted. For this block size (<xref ref-type="table" rid="table_7">Table 7</xref>), each rule faced the same 154 subsequent rejections and assigned exactly 570 reviews. The stage rule identified 73 events and the history rule 58, an improvement of 26% that equals one additional covered event for every 38 places assigned. Of the 73 hits, 21 preceded a first rejection at the boss, against 13 under history. Removing the time fields gave 74 hits, including 20 first rejections.</p>
+          
+            <table-wrap id="table_7">
+              <label>Table 7</label>
+              <caption>
+                <title>Sequential review under a binding one-in-five allowance</title>
+              </caption>
+              <table><tr><th >Model</th><th >Block</th><th >Slots</th><th >Hits</th><th >First</th><th >Housings</th><th ><mml:math id="mimwz6gpxr">
+  <mml:mo>≥</mml:mo>
+</mml:math>45 s</th><th ><mml:math id="mpsln3ut3q">
+  <mml:mo>≥</mml:mo>
+</mml:math>60 s</th></tr><tr><td >History</td><td >25</td><td >570</td><td >47</td><td >9</td><td >30</td><td >37</td><td >3</td></tr><tr><td >Stages without durations</td><td >25</td><td >570</td><td >57</td><td >15</td><td >37</td><td >38</td><td >5</td></tr><tr><td >Stages</td><td >25</td><td >570</td><td >54</td><td >15</td><td >36</td><td >36</td><td >4</td></tr><tr><td >History</td><td >50</td><td >570</td><td >58</td><td >13</td><td >37</td><td >48</td><td >6</td></tr><tr><td >Stages without durations</td><td >50</td><td >570</td><td >74</td><td >20</td><td >43</td><td >55</td><td >8</td></tr><tr><td >Stages</td><td >50</td><td >570</td><td >73</td><td >21</td><td >42</td><td >54</td><td >7</td></tr><tr><td >History</td><td >100</td><td >560</td><td >65</td><td >13</td><td >42</td><td >53</td><td >6</td></tr><tr><td >Stages without durations</td><td >100</td><td >560</td><td >82</td><td >19</td><td >43</td><td >60</td><td >7</td></tr><tr><td >Stages</td><td >100</td><td >560</td><td >79</td><td >19</td><td >42</td><td >58</td><td >6</td></tr></table>
+            </table-wrap>
+          
+          <p>The two main policies tied on event count in 33 blocks, the stage rule had more hits in 17 and fewer in seven, so the cumulative separation in <xref ref-type="fig" rid="fig_8">Figure 8</xref>a arose from a minority of blocks. To assess the contribution of runs of similar blocks, the per-block difference between the stage and history counts was resampled in sequences of three consecutive blocks drawn with replacement, wrapping from the last block to the first; nineteen such sequences reproduce the observed length. The central 95% of 5,000 resampled sums ranged from 2 to 27 additional hits, and sequences of six blocks truncated to 57 observations gave 2 to 29. These intervals hold fixed the earlier scores used in each decision and do not reproduce how a new ordering of housings would move the threshold.</p>
+          
+            <fig id="fig_8">
+              <label>Figure 8</label>
+              <caption>
+                <title>(a) Cumulative hits under ten reviews per 50 opportunities and (b) hits retained by minimum interval before reuse</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_3d1TBfrAcVNx07Ia.png"/>
+            </fig>
+          
+          <p>The way the allowance was spent helps explain the difference. The stage rule reached the point at which every remaining opportunity had to be selected for 142 of its 570 reviews, and eight of these covered an event; the other 428 allocations covered 65. For history, 170 end-of-block allocations yielded 12 hits and 400 earlier allocations 46. Holding places until the last possible decision costs coverage when the remaining records are unexceptional, whereas releasing them early costs coverage if a difficult run follows. The fixed-block policy gives a fair comparison at equal effort; it is not offered as an optimal spending rule.</p><p>For 50-opportunity blocks with a 100-score window, shifting the start through all 50 offsets changed the difference from a loss of one hit to a gain of 15, with a median gain of eight, so the unshifted result lies at the favourable end of this range. For blocks of 100 with the same window, the median gain was 15 and the range 10 to 20. Across all 525 combinations of block size, offset and reference window, the stage rule had more hits in 523, the same number in one and fewer in one.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.8. Time available before reuse</title>
+          
+          <p>The station returned to the same boss quickly. In the complete 50-opportunity blocks, the median interval was 50 s and the middle half of the intervals lay between 45 and 59 s, with a few records spanning much longer interruptions. Only 672 of the 2,850 intervals lasted at least one minute, and only 30 of the 154 events satisfied that requirement, so even a perfect ordering could cover at most 30 events with a warning issued at the recorded origin and a one-minute minimum gap.</p><p>With a 45 s minimum, the stage rule retained 54 of its 73 hits and history 48 of its 58 (<xref ref-type="fig" rid="fig_8">Figure 8</xref>b). With a 60 s minimum the counts fell to seven and six, and the shorter controller export retained eight. No interval in the complete blocks was shorter than 30 s, so a 30 s criterion reproduced the original counts. A short automatic check and a manual review that needs a full minute offer very different opportunities, even before the time needed to retrieve a housing is considered.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="discussion">
+      <title>5. Discussion</title>
+      
+        <sec>
+          
+            <title>5.1. Coverage of distinct housings and bosses</title>
+          
+          <p>The unit of work changes the interpretation of the inspection comparison. A controller can raise an alert after each drive, but a technician may handle a housing once and inspect both bosses together. Of the 75 housings in the later campaign, 65 had at least one rejection immediately after an acceptance, and these housings contained 91 distinct bosses with such an event. The 184 events thus represent far fewer physical sites, and a comparison based on events alone could reward a rule for repeatedly flagging a few troublesome bosses.</p><p>To measure this concentration, the fixed-capacity comparison was repeated with ties settled in favour of the earlier station cycle, which identifies the exact housings on each list (<xref ref-type="table" rid="table_8">Table 8</xref>). At 622 places both rules selected at least one operation on every housing. History placed a flag immediately before a rejection on 46 of the 65 affected housings and the stage model on 49. At the level of the boss, coverage rose from 56 to 63 of the 91 affected bosses, while the event counts were 76 and 99. The gain of 23 covered events corresponded to seven additional bosses and three additional housings, and repeated opportunities at the same boss account for much of the difference between the three measures.</p>
+          
+            <table-wrap id="table_8">
+              <label>Table 8</label>
+              <caption>
+                <title>Coverage of events, housings, and bosses by deterministic review lists</title>
+              </caption>
+              <table><tr><th >Model</th><th >Slots</th><th >Hits</th><th >Selected</th><th >Housings</th><th >Bosses</th><th >First</th></tr><tr><td >History</td><td >311</td><td >51</td><td >74</td><td >38</td><td >43</td><td >1</td></tr><tr><td >History</td><td >622</td><td >76</td><td >75</td><td >46</td><td >56</td><td >9</td></tr><tr><td >History</td><td >934</td><td >99</td><td >75</td><td >49</td><td >64</td><td >19</td></tr><tr><td >Stages</td><td >311</td><td >75</td><td >70</td><td >45</td><td >51</td><td >11</td></tr><tr><td >Stages</td><td >622</td><td >99</td><td >75</td><td >49</td><td >63</td><td >18</td></tr><tr><td >Stages</td><td >934</td><td >124</td><td >75</td><td >54</td><td >72</td><td >30</td></tr><tr><td >Stages without durations</td><td >311</td><td >74</td><td >69</td><td >44</td><td >50</td><td >11</td></tr><tr><td >Stages without durations</td><td >622</td><td >101</td><td >75</td><td >49</td><td >65</td><td >18</td></tr><tr><td >Stages without durations</td><td >934</td><td >121</td><td >75</td><td >54</td><td >71</td><td >28</td></tr></table>
+            </table-wrap>
+          
+          <p>The clearest practical benefit concerns bosses with a clean record. A first rejection was counted only when the recorded history of the boss contained no earlier rejection. At 622 places the stage rule covered 18 of the 71 first rejections, twice the nine covered by history, and at 311 places it covered 11 against one. These are the cases in which a verdict-based rule has nothing to act on, and the stage measurements supplied most of the early warnings available in this experiment. Even so, 60 first rejections remained outside the 311-place list, so a short review list cannot replace periodic checks on unflagged bosses.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.2. Implications for controller exports</title>
+          
+          <p>An assembly engineer choosing which variables to archive could start from the final torque, because it is easily interpreted against the programmed target. In this experiment, however, adding it changed the ordering of future rejections very little, whereas the thread-forming torque and the angular measurements carried most of the information. Keeping the five torque and angle fields without durations covered 101 events at 622 places, drawn from 49 housings as with the full model. The difference of two events does not show that timing information harms performance, but it does justify the shorter export where the station and the production database use different clocks or record elapsed time at different resolutions. Where full traces are already archived, the curve model with history is a natural candidate for a live trial; where bandwidth or storage is limited, five scalar fields per drive achieve nearly the same discrimination.</p><p>The value of a reduced export depends on preserving the identity of each boss. A record keyed only to the housing would mix two reuse sequences, and an apparent recovery after a rejection could simply reflect a change of position. The minimum record consists of the housing identifier, position code, sequence order, verdict and the selected stage measurements. The identifiers link successive operations and never enter the fitted equation as numerical predictors. A replacement housing or a renumbered position requires a new history, and a missing history should be marked explicitly, because a missing log and a verified run of acceptances carry different information.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.3. Deciding when to act</title>
+          
+          <p>The most promising first application is a rapid automatic check at release. The controller could pass the boss identifier and score to a station that already records a seating image, and a flag would trigger an immediate check for incomplete seating or debris while the housing is still indexed. A trial should log image availability, decision latency, stoppages and independently verified findings on flagged and sampled unflagged bosses. No camera measurements were available here. A station that requires a technician to retrieve the housing and spend a minute on the check has little reason to adopt the rule without changing the work sequence, for example by adding a buffer between operations or moving the decision point earlier. Either change alters the problem: a decision taken before the current drive ends cannot use the final acceptance flag, and a buffer changes both the sequence of returned parts and the time available to inspect them.</p><p>The batch and sequential results support different uses of the score. A team planning work on a set of returned housings can sort the available scores and choose a list of known length, and the batch comparison isolates the information in the scores for that purpose. The sequential replay asks what an operator could have known at release; it shows a smaller but still consistent advantage once each arrival can no longer be compared with all later ones.</p><p>Calibration becomes important once the score is used as a numerical trigger. The lower rate of subsequent rejection in the later campaign is consistent with a change in the population reaching the station, and adaptation to such drift is a separate estimation problem [<xref ref-type="bibr" rid="ref_32">32</xref>]. A local engineer could update the intercept from a run of recently completed cases, which leaves the order of the scores unchanged but alters how many bosses exceed a fixed risk cutoff. In an operational trial, a label should enter such an update only after the corresponding screw has actually been driven.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.4. Limitations and future work</title>
+          
+          <p>The data cover a single station, one screw type and one housing design, and the uncertainty intervals describe variation among the observed treatments and housings only. Treatment is a property of the experimental schedule rather than a measurement of the friction coefficient at each insertion, so the separation seen in the traces may involve surface contact, geometry and the earlier history of the boss. Grouping by housing preserves repeated measurements but cannot recover differences in fixturing or controller software that were absent from the test. Repeating the comparison on a second station with the same material, and then on a second material with the original program, would separate these sources of variation.</p><p>The review calculation holds the observed sequence fixed. If an inspector replaces a part after the first warning, its later operations disappear from the queue and the event count overstates the remaining opportunities, whereas a brief inspection may leave the sequence unchanged. The experiment allocated no such actions at random, so the number of avoided rejections and the time saved require an intervention study. A field test could first record the score at release without showing it to the operator, to establish how often a flagged boss returns and how long the station has to act, and then compare review policies at a common staff-time allowance while recording inspection duration, replacement decisions and the physical condition of each examined boss. Sampling a fraction of low-scoring bosses and measuring joint integrity independently would show how often a flag misses damage that the controller accepts and whether fewer station rejections correspond to better assembled products.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="conclusions">
+      <title>6. Conclusions</title>
+      <p>This study reformulated screwdriving data analysis as a forecast of the next station verdict at the same thermoplastic boss, made from an operation that the controller had already accepted. Tested on housings and surface conditions that were absent from training, stage-level measurements raised the AUC from 0.672 to 0.767 and lifted the AUC for bosses with a clean record from 0.538 to 0.712. Final torque alone barely changed the ranking obtained from verdict history and usage. When bosses were matched on treatment, use, position and rejection history, the stage model still ranked the subsequent rejection higher in 74% of comparable pairs.</p><p>The main improvement over verdict-based inspection lies in early warning. At a 20% batch budget the stage model covered 99 of 184 subsequent rejections against 75.95 for history and doubled the number of first rejections caught, and under a binding allowance of ten reviews per 50 opportunities it covered 73 of 154 rejections against 58. A compact export of three torque readings and two angles, together with the boss history, matched the full stage record and came close to a 128-point torque curve, so the method can run on data that existing controllers already record.</p><p>For practice, the choice of controller export matters less than the time available to respond. Requiring a full minute between records reduced the sequential advantage to one hit, which makes rapid automatic checks at release the most suitable application; manual retrieval leaves too little time. The forecast probabilities also need local recalibration before they are used as fixed triggers. Future work should test the approach on other stations, materials and screw geometries and measure the inspection time, intervention outcome and condition of each examined joint alongside the station verdict.</p>
+    </sec>
+  </body>
+  <back>
+    <ack>
+      <title>Acknowledgments</title>
+      
+    </ack>
+    <app-group>
+      <app>
+        <title>Appendix</title>
+        
+      </app>
+    </app-group>
+    <notes>
+      <title>Author Contributions</title>
+      
+    </notes>
+    <notes>
+      <title>Funding</title>
+      
+    </notes>
+    <notes>
+      <title>Informed Consent Statement</title>
+      
+    </notes>
+    <notes>
+      <title>Data Availability Statement</title>
+      <p>The original data are publicly available in Zenodo (https://doi.org/10.5281/zenodo.14855576) [<xref ref-type="bibr" rid="ref_19">19</xref>]. The processed data and analysis code are available from the corresponding author upon reasonable request.</p>
+    </notes>
+    <notes notes-type="COI-statement">
+      <title>Conflicts of Interest</title>
+      <p>The author declares no conflicts of interest.</p>
+    </notes>
+    <ref-list>
+      <title>References</title>
+      <ref id="ref_1">
+        <label>1.</label>
+        <element-citation publication-type="journal">
+          <article-title>Thread forming in lightweight material joints using self-tapping screws</article-title>
+          <issue>9</issue>
+          <page-range>091006</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wu</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Nassar</surname>
+              <given-names>S. A.</given-names>
+            </name>
+            <name>
+              <surname>Jagatap</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Satav</surname>
+              <given-names>K.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1115/1.4032972</pub-id>
+          <source>J. Manuf. Sci. Eng.</source>
+          <volume>138</volume>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_2">
+        <label>2.</label>
+        <element-citation publication-type="journal">
+          <article-title>An artificial neural network for fault detection in the assembly of thread-forming screws</article-title>
+          <issue>3</issue>
+          <page-range>327-333</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Chumakov</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1007/s10845-008-0085-5</pub-id>
+          <source>J. Intell. Manuf.</source>
+          <volume>19</volume>
+          <year>2008</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_3">
+        <label>3.</label>
+        <element-citation publication-type="journal">
+          <article-title>Isolation forests and deep autoencoders for industrial screw tightening anomaly detection</article-title>
+          <issue>4</issue>
+          <page-range>54</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ribeiro</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Matos</surname>
+              <given-names>L. M.</given-names>
+            </name>
+            <name>
+              <surname>Moreira</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Pilastri</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Cortez</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3390/computers11040054</pub-id>
+          <source>Computers</source>
+          <volume>11</volume>
+          <year>2022</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_4">
+        <label>4.</label>
+        <element-citation publication-type="journal">
+          <article-title>Process curve analysis with machine learning on the example of screw fastening and press-in processes</article-title>
+          <page-range>166-171</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Meiners</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Mayr</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Franke</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.procir.2020.05.220</pub-id>
+          <source>Procedia CIRP</source>
+          <volume>97</volume>
+          <year>2021</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_5">
+        <label>5.</label>
+        <element-citation publication-type="journal">
+          <article-title>Multi-class error detection in industrial screw driving operations using machine learning</article-title>
+          <issue>1</issue>
+          <page-range>15</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>West</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Deuse</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3390/engproc2025101015</pub-id>
+          <source>Eng. Proc.</source>
+          <volume>101</volume>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_6">
+        <label>6.</label>
+        <element-citation publication-type="journal">
+          <article-title>A survey of automated threaded fastening</article-title>
+          <issue>1</issue>
+          <page-range>298-310</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Jia</surname>
+              <given-names>Z.</given-names>
+            </name>
+            <name>
+              <surname>Bhatia</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Aronson</surname>
+              <given-names>R. M.</given-names>
+            </name>
+            <name>
+              <surname>Bourne</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Mason</surname>
+              <given-names>M. T.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TASE.2018.2835382</pub-id>
+          <source>IEEE Trans. Autom. Sci. Eng.</source>
+          <volume>16</volume>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_7">
+        <label>7.</label>
+        <element-citation publication-type="conf-paper">
+          <article-title>Detection of surface-based anomalies for self-tapping screws in plastic housings using supervised machine learning</article-title>
+          <page-range>1395-1404</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>West</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Trianni</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Deuse</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <publisher-place>Sydney, Australia</publisher-place>
+          <source>Proceedings of the 51st International Conference on Computers and Industrial Engineering (CIE51)</source>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_8">
+        <label>8.</label>
+        <element-citation publication-type="conf-paper">
+          <article-title>The relationship between precision-recall and ROC curves</article-title>
+          <page-range>233-240</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Davis</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Goadrich</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1145/1143844.1143874</pub-id>
+          <publisher-place>Pittsburgh, PA, USA</publisher-place>
+          <source>Proceedings of the 23rd International Conference on Machine Learning (ICML '06)</source>
+          <year>2006</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_9">
+        <label>9.</label>
+        <element-citation publication-type="journal">
+          <article-title>The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets</article-title>
+          <issue>3</issue>
+          <page-range>e0118432</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Saito</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Rehmsmeier</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1371/journal.pone.0118432</pub-id>
+          <source>PLoS ONE</source>
+          <volume>10</volume>
+          <year>2015</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_10">
+        <label>10.</label>
+        <element-citation publication-type="journal">
+          <article-title>An experimental investigation of torque signature signals for self-tapping screws</article-title>
+          <issue>2</issue>
+          <page-range>399-410</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Seneviratne</surname>
+              <given-names>L. D.</given-names>
+            </name>
+            <name>
+              <surname>Ngemoh</surname>
+              <given-names>F. A.</given-names>
+            </name>
+            <name>
+              <surname>Earles</surname>
+              <given-names>S. W. E.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1243/0954406001523065</pub-id>
+          <source>Proc. Inst. Mech. Eng. Part C J. Mech. Eng. Sci.</source>
+          <volume>214</volume>
+          <year>2000</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_11">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <article-title>Theoretical modelling of the self-tapping screw fastening process</article-title>
+          <issue>2</issue>
+          <page-range>135-154</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Seneviratne</surname>
+              <given-names>L. D.</given-names>
+            </name>
+            <name>
+              <surname>Ngemoh</surname>
+              <given-names>F. A.</given-names>
+            </name>
+            <name>
+              <surname>Earles</surname>
+              <given-names>S. W. E.</given-names>
+            </name>
+            <name>
+              <surname>Althoefer</surname>
+              <given-names>K. A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1243/0954406011520562</pub-id>
+          <source>Proc. Inst. Mech. Eng. Part C J. Mech. Eng. Sci.</source>
+          <volume>215</volume>
+          <year>2001</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_12">
+        <label>12.</label>
+        <element-citation publication-type="journal">
+          <article-title>Analysis of self-tapping screw joints in fibre glass reinforced PEI polymer used in the automotive industry</article-title>
+          <issue>11–12</issue>
+          <page-range>5163-5178</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Cumbicus</surname>
+              <given-names>W. E.</given-names>
+            </name>
+            <name>
+              <surname>Estrems</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Arizmendi</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Jiménez</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1007/s00170-023-11422-0</pub-id>
+          <source>Int. J. Adv. Manuf. Technol.</source>
+          <volume>126</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_13">
+        <label>13.</label>
+        <element-citation publication-type="journal">
+          <article-title>Monitoring of self-tapping screw fastenings using artificial neural networks</article-title>
+          <issue>1</issue>
+          <page-range>236-243</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Althoefer</surname>
+              <given-names>K.</given-names>
+            </name>
+            <name>
+              <surname>Lara</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Seneviratne</surname>
+              <given-names>L. D.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1115/1.1831286</pub-id>
+          <source>J. Manuf. Sci. Eng.</source>
+          <volume>127</volume>
+          <year>2005</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_14">
+        <label>14.</label>
+        <element-citation publication-type="journal">
+          <article-title>ML-pipeline for the quality assessment of screwdriving processes</article-title>
+          <page-range>951-956</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wende</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Bender</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Frye</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Grunert</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Schmitt</surname>
+              <given-names>R. H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.procir.2024.08.362</pub-id>
+          <source>Procedia CIRP</source>
+          <volume>126</volume>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_15">
+        <label>15.</label>
+        <element-citation publication-type="journal">
+          <article-title>Deep learning for smart manufacturing: Methods and applications</article-title>
+          <page-range>144-156</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Wang</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Ma</surname>
+              <given-names>Y.</given-names>
+            </name>
+            <name>
+              <surname>Zhang</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Gao</surname>
+              <given-names>R. X.</given-names>
+            </name>
+            <name>
+              <surname>Wu</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.jmsy.2018.01.003</pub-id>
+          <source>J. Manuf. Syst.</source>
+          <volume>48, Part C</volume>
+          <year>2018</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_16">
+        <label>16.</label>
+        <element-citation publication-type="journal">
+          <article-title>Deep learning for time series classification: A review</article-title>
+          <issue>4</issue>
+          <page-range>917-963</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ismail Fawaz</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Forestier</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Weber</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Idoumghar</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Muller</surname>
+              <given-names>P. A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1007/s10618-019-00619-1</pub-id>
+          <source>Data Min. Knowl. Discov.</source>
+          <volume>33</volume>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_17">
+        <label>17.</label>
+        <element-citation publication-type="conf-paper">
+          <article-title>A transformer-based framework for multivariate time series representation learning</article-title>
+          <page-range>2114-2124</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zerveas</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Jayaraman</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Patel</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Bhamidipaty</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Eickhoff</surname>
+              <given-names>C.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1145/3447548.3467401</pub-id>
+          <publisher-place>Singapore</publisher-place>
+          <source>Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery &amp; Data Mining</source>
+          <year>2021</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_18">
+        <label>18.</label>
+        <element-citation publication-type="journal">
+          <article-title>Design, management and control of demanufacturing and remanufacturing systems</article-title>
+          <issue>2</issue>
+          <page-range>585-609</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Tolio</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Bernard</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Colledani</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Kara</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Seliger</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Duflou</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Battaia</surname>
+              <given-names>O.</given-names>
+            </name>
+            <name>
+              <surname>Takata</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.cirp.2017.05.001</pub-id>
+          <source>CIRP Ann.</source>
+          <volume>66</volume>
+          <year>2017</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_19">
+        <label>19.</label>
+        <element-citation publication-type="report">
+          <article-title>Industrial screw driving dataset collection: Time series data for process monitoring and anomaly detection (Version 1.1.1)</article-title>
+          <year>2025</year>
+          <publisher-name>Zenodo</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_20">
+        <label>20.</label>
+        <element-citation publication-type="journal">
+          <article-title>Ridge regression: Biased estimation for nonorthogonal problems</article-title>
+          <issue>1</issue>
+          <page-range>55-67</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hoerl</surname>
+              <given-names>A. E.</given-names>
+            </name>
+            <name>
+              <surname>Kennard</surname>
+              <given-names>R. W.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/00401706.1970.10488634</pub-id>
+          <source>Technometrics</source>
+          <volume>12</volume>
+          <year>1970</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_21">
+        <label>21.</label>
+        <element-citation publication-type="journal">
+          <article-title>Regularization paths for generalized linear models via coordinate descent</article-title>
+          <issue>1</issue>
+          <page-range>1-22</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Friedman</surname>
+              <given-names>J. H.</given-names>
+            </name>
+            <name>
+              <surname>Hastie</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Tibshirani</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.18637/jss.v033.i01</pub-id>
+          <source>J. Stat. Softw.</source>
+          <volume>33</volume>
+          <year>2010</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_22">
+        <label>22.</label>
+        <element-citation publication-type="journal">
+          <article-title>Learning from imbalanced data</article-title>
+          <issue>9</issue>
+          <page-range>1263-1284</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>He</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Garcia</surname>
+              <given-names>E. A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1109/TKDE.2008.239</pub-id>
+          <source>IEEE Trans. Knowl. Data Eng.</source>
+          <volume>21</volume>
+          <year>2009</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_23">
+        <label>23.</label>
+        <element-citation publication-type="journal">
+          <article-title>Greedy function approximation: A gradient boosting machine</article-title>
+          <issue>5</issue>
+          <page-range>1189-1232</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Friedman</surname>
+              <given-names>J. H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1214/aos/1013203451</pub-id>
+          <source>Ann. Stat.</source>
+          <volume>29</volume>
+          <year>2001</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_24">
+        <label>24.</label>
+        <element-citation publication-type="journal">
+          <article-title>Extremely randomized trees</article-title>
+          <issue>1</issue>
+          <page-range>3-42</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Geurts</surname>
+              <given-names>P.</given-names>
+            </name>
+            <name>
+              <surname>Ernst</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Wehenkel</surname>
+              <given-names>L.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1007/s10994-006-6226-1</pub-id>
+          <source>Mach. Learn.</source>
+          <volume>63</volume>
+          <year>2006</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_25">
+        <label>25.</label>
+        <element-citation publication-type="journal">
+          <article-title>An introduction to ROC analysis</article-title>
+          <issue>8</issue>
+          <page-range>861-874</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Fawcett</surname>
+              <given-names>T.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.patrec.2005.10.010</pub-id>
+          <source>Pattern Recognit. Lett.</source>
+          <volume>27</volume>
+          <year>2006</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_26">
+        <label>26.</label>
+        <element-citation publication-type="journal">
+          <article-title>Strictly proper scoring rules, prediction, and estimation</article-title>
+          <issue>477</issue>
+          <page-range>359-378</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Gneiting</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Raftery</surname>
+              <given-names>A. E.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1198/016214506000001437</pub-id>
+          <source>J. Am. Stat. Assoc.</source>
+          <volume>102</volume>
+          <year>2007</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_27">
+        <label>27.</label>
+        <element-citation publication-type="conf-paper">
+          <article-title>Predicting good probabilities with supervised learning</article-title>
+          <page-range>625-632</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Niculescu-Mizil</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Caruana</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1145/1102351.1102430</pub-id>
+          <publisher-place>Bonn, Germany</publisher-place>
+          <source>Proceedings of the 22nd International Conference on Machine Learning (ICML '05)</source>
+          <year>2005</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_28">
+        <label>28.</label>
+        <element-citation publication-type="journal">
+          <article-title>Calibration: The Achilles heel of predictive analytics</article-title>
+          <issue>1</issue>
+          <page-range>230</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Van Calster</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>McLernon</surname>
+              <given-names>D. J.</given-names>
+            </name>
+            <name>
+              <surname>Smeden</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Wynants</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Steyerberg</surname>
+              <given-names>E. W.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1186/s12916-019-1466-7</pub-id>
+          <source>BMC Med.</source>
+          <volume>17</volume>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_29">
+        <label>29.</label>
+        <element-citation publication-type="journal">
+          <article-title>Longitudinal data analysis using generalized linear models</article-title>
+          <issue>1</issue>
+          <page-range>13-22</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Liang</surname>
+              <given-names>K. Y.</given-names>
+            </name>
+            <name>
+              <surname>Zeger</surname>
+              <given-names>S. L.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1093/biomet/73.1.13</pub-id>
+          <source>Biometrika</source>
+          <volume>73</volume>
+          <year>1986</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_30">
+        <label>30.</label>
+        <element-citation publication-type="journal">
+          <article-title>Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure</article-title>
+          <issue>8</issue>
+          <page-range>913-929</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Roberts</surname>
+              <given-names>D. R.</given-names>
+            </name>
+            <name>
+              <surname>Bahn</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Ciuti</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Boyce</surname>
+              <given-names>M. S.</given-names>
+            </name>
+            <name>
+              <surname>Elith</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Guillera-Arroita</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Hauenstein</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Lahoz-Monfort</surname>
+              <given-names>J. J.</given-names>
+            </name>
+            <name>
+              <surname>Schröder</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Thuiller</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>al.</surname>
+              <given-names>et</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1111/ecog.02881</pub-id>
+          <source>Ecography</source>
+          <volume>40</volume>
+          <year>2017</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_31">
+        <label>31.</label>
+        <element-citation publication-type="journal">
+          <article-title>Prediction models need appropriate internal, internal-external, and external validation</article-title>
+          <page-range>245-247</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>E. W. Steyerberg and F. E. Harrell, Jr.</surname>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/j.jclinepi.2015.04.005</pub-id>
+          <source>J. Clin. Epidemiol.</source>
+          <volume>69</volume>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_32">
+        <label>32.</label>
+        <element-citation publication-type="journal">
+          <article-title>A survey on concept drift adaptation</article-title>
+          <issue>4</issue>
+          <page-range>1-37</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Gama</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Žliobaitė</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Bifet</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Pechenizkiy</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Bouchachia</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1145/2523813</pub-id>
+          <source>ACM Comput. Surv.</source>
+          <volume>46</volume>
+          <year>2014</year>
+        </element-citation>
+      </ref>
+    </ref-list>
+  </back>
+</article>
