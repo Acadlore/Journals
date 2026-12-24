@@ -1,0 +1,2216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN" "JATS-journalpublishing1-3.dtd">
+<article xml:lang="en" dtd-version="1.3" article-type="research-article" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+  <front>
+    <journal-meta>
+      <journal-id journal-id-type="publisher-id">JIMD</journal-id>
+      <journal-id journal-id-type="doi">10.56578</journal-id>
+      <journal-title-group>
+        <journal-title>Journal of Intelligent Management Decision</journal-title>
+        <abbrev-journal-title abbrev-type="issn">J. Intell. Manag. Decis.</abbrev-journal-title>
+        <abbrev-journal-title abbrev-type="publisher">JIMD</abbrev-journal-title>
+      </journal-title-group>
+      <issn publication-format="electronic">2958-0080</issn>
+      <issn publication-format="print">2958-0072</issn>
+      <publisher>
+        <publisher-name>Acadlore</publisher-name>
+      </publisher>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="publisher-id">AR-nfYEDmnICF9UuPgXBfUxi9mzX6dWUBz9</article-id>
+      <article-id pub-id-type="doi">10.56578/jimd050402</article-id>
+      <article-categories>
+        <subj-group>
+          <subject>Articles</subject>
+        </subj-group>
+      </article-categories>
+      <title-group>
+        <article-title>Beyond Human Capital: The Incremental Predictive Value of Working Conditions and Employer Characteristics for Employee Earnings in Indonesia</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author" rid="aff_1">
+          <contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0009-0007-4544-6769</contrib-id>
+          <name>
+            <surname>Munna</surname>
+            <given-names>Israfil</given-names>
+          </name>
+          <email>israfil.munna.psc25@mail.umy.ac.id</email>
+        </contrib>
+        <aff id="aff_1">Department of Management, Universitas Muhammadiyah Yogyakarta, 55183 Yogyakarta, Indonesia</aff>
+      </contrib-group>
+      <pub-date publication-format="electronic" date-type="pub">
+        <day>23</day>
+        <month>12</month>
+        <year>2026</year>
+      </pub-date>
+      <volume>5</volume>
+      <issue>4</issue>
+      <fpage>290</fpage>
+      <lpage>300</lpage>
+      <page-range>290-300</page-range>
+      <history>
+        <date date-type="received">
+          <day>05</day>
+          <month>11</month>
+          <year>2026</year>
+        </date>
+        <date date-type="accepted">
+          <day>21</day>
+          <month>12</month>
+          <year>2026</year>
+        </date>
+      </history>
+      <permissions>
+        <copyright-statement>©2026 by the author(s)</copyright-statement>
+        <copyright-year>2026</copyright-year>
+        <license license-type="open-access" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+          <license-p> Published by Acadlore Publishing Services Limited, Hong Kong. This article is available for free download and can be reused and cited, provided that the original published version is credited, under the CC BY 4.0 license.</license-p>
+        </license>
+      </permissions>
+      <abstract><p>Monthly earnings depend partly on hours worked. Grouping hours with contract type and job demands can therefore obscure how much those other working conditions contribute to earnings prediction. We analysed 7,578 employees in the 2014–2015 Indonesia Family Life Survey (IFLS). We separated usual weekly hours from other working conditions and averaged the gain in the coefficient of determination ($R^2$) for each of four predictor blocks over all 24 entry orders. We selected models by nested cross-validation, keeping households together. On the holdout sample, extreme gradient boosting (XGBoost) achieved a root mean squared error of 0.637 for log earnings and an $R^2$ of 0.555. After adjustment for occupation, residence and employment status, the mean gains in $R^2$ were 0.068 for hours, 0.067 for human capital, 0.049 for employer characteristics and 0.035 for other working conditions. Excluding two possible coding artefacts from training reduced errors for models fitted directly to earnings in rupiah. The change in log-scale error was inconclusive. For workforce surveys, the findings support recording hours separately from contract type, physical effort and stress.</p></abstract>
+      <kwd-group>
+        <kwd>Employee earnings</kwd>
+        <kwd>Human capital</kwd>
+        <kwd>Working conditions</kwd>
+        <kwd>Employer characteristics</kwd>
+        <kwd>Explainable machine learning</kwd>
+        <kwd>Indonesia</kwd>
+      </kwd-group>
+      <counts>
+        <count count-type="contributors" count="1"/>
+        <fig-count count="3"/>
+        <table-count count="7"/>
+        <ref-count count="38"/>
+      </counts>
+    </article-meta>
+  </front>
+  <body>
+    <sec sec-type="intro">
+      <title>1. Introduction</title>
+      <p>When employers compare monthly earnings across jobs, how much do they learn from recording working conditions and employer characteristics in addition to schooling and tenure? The answer depends on the information already available. If employees in large firms work longer hours, for example, a model that includes firm size first may attribute to size some of the predictive information that hours would otherwise provide.</p><p>We address this problem by averaging each predictor block’s contribution to out-of-sample accuracy across all 24 orders in which four blocks can enter a model. We treat usual weekly hours as a separate block because the amount of time worked can affect monthly pay even when the hourly rate is constant. The other three blocks cover human capital, other working conditions and employer characteristics.</p><p>The choice of what to measure matters for human resource (HR) management. Pay and incentives are closely tied to work organisation [<xref ref-type="bibr" rid="ref_1">1</xref>], and matched worker–firm studies link wage dispersion to both worker characteristics and differences across employers [<xref ref-type="bibr" rid="ref_2">2</xref>]. An HR team designing a workforce survey must decide which additional questions improve its ability to compare earnings across groups.</p><p>Earlier studies using the Indonesia Family Life Survey (IFLS) examined how wage growth varies with seniority and experience [<xref ref-type="bibr" rid="ref_3">3</xref>] and how returns to schooling changed between 1993 and 2007–2008 [<xref ref-type="bibr" rid="ref_4">4</xref>]. Using the fifth wave (IFLS5), Syahputra et al. [<xref ref-type="bibr" rid="ref_5">5</xref>] included education and hours worked in a wage regression, and Yubilianto [<xref ref-type="bibr" rid="ref_6">6</xref>] examined the financial returns to higher education. We ask how much each block improves predictions for the same held-out employees once other information is available.</p><p>IFLS5 links earnings, working hours, job demands and employer characteristics for the same individuals in 2014–2015 [<xref ref-type="bibr" rid="ref_7">7</xref>], [<xref ref-type="bibr" rid="ref_8">8</xref>]. This makes it possible to compare the blocks on a common historical sample. We examine whether their contributions change with occupation, residence and employment status, whether the employer block adds similar information across employee groups, and how the results depend on earnings screening and the choice of a monthly or hourly outcome.</p>
+    </sec>
+    <sec sec-type="">
+      <title>2. Literature review</title>
+      
+        <sec>
+          
+            <title>2.1. Human capital and employee earnings</title>
+          
+          <p>Human capital theory links investment in schooling and training to productive capacity [<xref ref-type="bibr" rid="ref_9">9</xref>]. Conventional earnings equations relate pay to schooling and labour market experience [<xref ref-type="bibr" rid="ref_10">10</xref>]. IFLS5 records the highest level of education attended and the length of time in the current job. The first measure can reflect access to different occupations as well as skills. In Indonesia, labour market outcomes also vary by school type and cohort [<xref ref-type="bibr" rid="ref_11">11</xref>]. Tenure can capture both job-specific learning and the tendency of workers to stay in productive employment relationships. Estimates of the seniority premium depend on how studies account for this selection [<xref ref-type="bibr" rid="ref_12">12</xref>], [<xref ref-type="bibr" rid="ref_13">13</xref>]. We therefore assess the joint predictive contribution of education and tenure.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.2. Working conditions and compensation</title>
+          
+          <p>The theory of compensating wage differentials predicts that workers may require higher pay to accept undesirable job conditions [<xref ref-type="bibr" rid="ref_14">14</xref>]. In IFLS5, physical effort and stress describe job demands. Employees with limited alternatives may accept demanding jobs at low pay, so the contribution of these responses to prediction cannot by itself establish a wage premium.</p><p>IFLS evidence shows that the earnings penalty associated with informal work varies across the earnings distribution [<xref ref-type="bibr" rid="ref_15">15</xref>]. Written agreements are also associated with access to benefits and employment rights [<xref ref-type="bibr" rid="ref_16">16</xref>]. The IFLS5 contract categories capture one aspect of the employment relationship. They do not establish a worker’s formal status or measure the value of those benefits. We group contract type with effort and stress and assess their contribution separately from hours.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.3. Employer characteristics and wage differentiation</title>
+          
+          <p>Differences in workforce composition explain part of the association between employer size and wages [<xref ref-type="bibr" rid="ref_17">17</xref>]. Linked employer–employee data can help distinguish firm pay differences from the sorting of workers across firms and industries [<xref ref-type="bibr" rid="ref_2">2</xref>], [<xref ref-type="bibr" rid="ref_18">18</xref>]. IFLS5 provides size categories and information on employer-provided training but lacks the employer identifiers needed here to estimate firm effects. Indonesian labour force studies have related wages to training participation [<xref ref-type="bibr" rid="ref_19">19</xref>] and, among new workers, to the source of training funds [<xref ref-type="bibr" rid="ref_20">20</xref>]. The IFLS5 indicator records whether the employer provided training, without measuring its duration or cost.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>2.4. Explainable machine learning and research gap</title>
+          
+          <p>Jaiswal et al. [<xref ref-type="bibr" rid="ref_21">21</xref>] used a random forest to predict pay in the information technology sector. For survey design, the question is how much accuracy improves when a particular set of measurements becomes available. Following the distinction between prediction and explanation [<xref ref-type="bibr" rid="ref_22">22</xref>], we evaluate accuracy on held-out observations. We compare refitted models with and without each block, a sample-based measure related to the predictive importance of variable groups [<xref ref-type="bibr" rid="ref_23">23</xref>]. Averaging marginal gains over entry orders distributes shared information across blocks [<xref ref-type="bibr" rid="ref_24">24</xref>]. We also examine how individual predictors contribute to the predictions of the fitted model [<xref ref-type="bibr" rid="ref_25">25</xref>]. These contributions depend on the reference sample, particularly when permutation creates unusual combinations of correlated predictors [<xref ref-type="bibr" rid="ref_26">26</xref>].</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="">
+      <title>3. Methodology</title>
+      
+        <sec>
+          
+            <title>3.1. Data source and analytical sample</title>
+          
+          <p>We used version 1.3 of the IFLS5 public-use Stata files from the RAND Corporation (RAND). The original sampling frame covered 13 provinces [<xref ref-type="bibr" rid="ref_7">7</xref>]. Table S8 in the Supplementary Information (SI) compares the archived person-tracking files from waves 4 and 5 with the survey guides. The files contain 66,784 and 83,780 rows, respectively, whereas both guides report 50,579. The April 2018 person-tracking codebook confirms the IFLS5 file count. These counts refer to tracking records, which can include people who were not interviewed.</p><p>We linked employment, education and household roster records using the household and person identifiers HHID14 and PID14. For tracking, we also used the longitudinal identifier PIDLINK and set aside duplicate complete keys. We matched 34,459 of 34,464 screening records without adding observations. We did not use survey weights to determine eligibility or evaluate predictions.</p><p>Eligible employees were aged 18–64, worked for a government or private employer, had a current main-job record and met the survey’s current-work routing criterion. We required a positive, finite monthly earnings amount (TK25A1) with response status TK25A1X = 1 (“Given”). Of 9,273 eligible employees, 614 lacked a direct interview (required code PROXY = 3). Of the remaining 8,659, we excluded 1,079 with incomplete core predictors. This left 7,580 employees, of whom 6,064 were in the development sample and 1,516 in the holdout sample.</p><p>The IFLS guide describes special numeric codes in which nines fill all positions except the last digit, which indicates the reason for nonresponse [<xref ref-type="bibr" rid="ref_8">8</xref>]. Two records in the employment file (B3A_TK2) reported 999,999,997 Indonesian rupiah (IDR). RAND’s data support team confirmed in correspondence that the final digit 7 fits the refusal code. An independent check of the double-precision Stata fields confirmed both amounts and their “Given” status. The annual item showed a similar pattern but did not resolve the discrepancy.</p><p>For the primary analysis, we excluded amounts marked “Given” that matched the nine-digit pattern of eight nines followed by 5–9. Only the two records above matched, both in the development sample. We treated them as probable coding artefacts. RAND’s reply did not confirm that either record was missing. This strict screen left 7,578 employees (6,062 for development and 1,516 for evaluation). The inclusive analysis retained both records and preserved the same household assignments. Table S12 in SI describes the checks.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.2. Variable measurement and predictor blocks</title>
+          
+          <p>The outcome was the natural logarithm of reported earnings from the main job in the preceding month, in nominal IDR, including benefits as defined in the questionnaire. The reported amount may differ from either gross or net pay on a payroll record. We excluded annual earnings, bonuses and income from other jobs from the predictors.</p><p><xref ref-type="table" rid="table_1">Table 1</xref> defines the baseline predictors (the anchor) and the four blocks. The legacy anchor includes age, recorded sex and industry. The expanded anchor adds occupation, province of residence, urban or rural residence and government or private employment. We used occupation codes as recorded. All four additional fields were available for the same employees, allowing matched comparisons. Table S1 in SI documents the source fields and linkage.</p><p>We calculated tenure in years as TK23A2Y plus TK23A2M divided by 12. Because the IFLS5 labels are ambiguous, we interpreted the components using earlier documentation and their observed ranges. We required both components, non-negative years, 0–11 months and total tenure no greater than age minus 10 years. We retained valid zeros with status 3. Usual weekly hours (TK22A) could range from 0 to 168. We treated out-of-range values as missing and excluded incomplete cases without truncation or imputation. We treated nominal codes as categories.</p>
+          
+            <table-wrap id="table_1">
+              <label>Table 1</label>
+              <caption>
+                <title>Outcome and predictor blocks</title>
+              </caption>
+              <table><tr><th >Information Set</th><th >Variables</th></tr><tr><td >Outcome</td><td >Natural logarithm of main-job earnings in the preceding month, including benefits, in nominal IDR</td></tr><tr><td >Legacy anchor</td><td >Age, recorded sex, primary-job industry</td></tr><tr><td >Expanded anchor</td><td >Legacy anchor plus occupation, province of residence, urban/rural residence and government/private status</td></tr><tr><td >Human capital</td><td >Highest level of education attended and tenure in the current job</td></tr><tr><td >Hours</td><td >Usual hours per working week</td></tr><tr><td >Other working conditions</td><td >Contract type, physical effort and work stress</td></tr><tr><td >Employer characteristics</td><td >Employer size and employer-provided training</td></tr></table>
+            </table-wrap>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.3. Data preparation and validation strategy</title>
+          
+          <p>We retained the original 80:20 split by household after screening. No household appeared in both samples. Within the development sample, we used five outer folds to compare models and four inner folds to tune them, keeping households together [<xref ref-type="bibr" rid="ref_27">27</xref>], [<xref ref-type="bibr" rid="ref_28">28</xref>]. We fitted scaling and categorical encoding within each training fold. We selected the model with the lowest pooled out-of-fold (OOF) root mean squared error (RMSE), tuned it on the development sample and refitted it to all retained development observations. We used the same historical holdout for all subsequent comparisons.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.4. Machine learning models and optimisation</title>
+          
+          <p>We compared the sample mean, ordinary least squares (OLS), ridge regression, the least absolute shrinkage and selection operator (lasso), elastic net [<xref ref-type="bibr" rid="ref_29">29</xref>], random forest [<xref ref-type="bibr" rid="ref_30">30</xref>], gradient boosting [<xref ref-type="bibr" rid="ref_31">31</xref>], extreme gradient boosting (XGBoost) [<xref ref-type="bibr" rid="ref_32">32</xref>], Light Gradient Boosting Machine (LightGBM) [<xref ref-type="bibr" rid="ref_33">33</xref>] and categorical boosting (CatBoost) [<xref ref-type="bibr" rid="ref_34">34</xref>]. All ten models used the same encoded inputs, so this comparison does not isolate how each algorithm handles categorical data.</p><p>For XGBoost, LightGBM and CatBoost, we retained four initial configurations and sampled 24 more per model (seed 14265). We also tested settings at the boundaries of the XGBoost and CatBoost grids using development folds only. These checks did not change the selection rule. Table S3 in SI gives the search ranges and boundary checks. Table S11 in SI reports the selected settings.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.5. Predictive performance evaluation</title>
+          
+          <p>For employee $i<inline-formula>
+  <mml:math id="mn1tilxfpa">
+    <mml:mo>,</mml:mo>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+  </mml:math>
+</inline-formula>y_i<inline-formula>
+  <mml:math id="mjx7xfzrzs">
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>\hat{y}_i<inline-formula>
+  <mml:math id="mycj1ftvm1">
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>e_i = y_i - \hat{y}_i<inline-formula>
+  <mml:math id="moh3b332ha">
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>\bar{y}<inline-formula>
+  <mml:math id="m11ewyn7wy">
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>W</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>R</mml:mi>
+    <mml:mi>M</mml:mi>
+    <mml:mi>S</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>M</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>M</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>A</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>E</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mn>1</mml:mn>
+    <mml:mn>2</mml:mn>
+  </mml:math>
+</inline-formula>R^2$).</p>
+          
+            <disp-formula>
+              <label>(1)</label>
+              <mml:math id="mvk0rm0qff">
+                <mml:mi>RMSE</mml:mi>
+                <mml:mi>MAE</mml:mi>
+                <mml:mi>mean</mml:mi>
+                <mml:mi>MdAE</mml:mi>
+                <mml:mi>median</mml:mi>
+                <mml:mo>=</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:msqrt>
+                  <mml:mi>mean</mml:mi>
+                  <mml:mrow>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>)</mml:mo>
+                    <mml:msubsup>
+                      <mml:mi>e</mml:mi>
+                      <mml:mi>i</mml:mi>
+                      <mml:mn>2</mml:mn>
+                    </mml:msubsup>
+                  </mml:mrow>
+                </mml:msqrt>
+                <mml:mstyle scriptlevel="0">
+                  <mml:mspace width="1em"/>
+                </mml:mstyle>
+                <mml:mstyle scriptlevel="0">
+                  <mml:mspace width="1em"/>
+                </mml:mstyle>
+                <mml:mrow>
+                  <mml:mo>(</mml:mo>
+                  <mml:mo>)</mml:mo>
+                  <mml:mrow>
+                    <mml:mo>|</mml:mo>
+                    <mml:mo>|</mml:mo>
+                    <mml:msub>
+                      <mml:mi>e</mml:mi>
+                      <mml:mi>i</mml:mi>
+                    </mml:msub>
+                  </mml:mrow>
+                </mml:mrow>
+                <mml:mrow>
+                  <mml:mo>(</mml:mo>
+                  <mml:mo>)</mml:mo>
+                  <mml:mrow>
+                    <mml:mo>|</mml:mo>
+                    <mml:mo>|</mml:mo>
+                    <mml:msub>
+                      <mml:mi>e</mml:mi>
+                      <mml:mi>i</mml:mi>
+                    </mml:msub>
+                  </mml:mrow>
+                </mml:mrow>
+              </mml:math>
+            </disp-formula>
+          
+          
+            <disp-formula>
+              <label>(2)</label>
+              <mml:math id="mceqtkhtlc">
+                <mml:msup>
+                  <mml:mi>R</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:mo>=</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mn>1</mml:mn>
+                <mml:mfrac>
+                  <mml:mrow>
+                    <mml:munder>
+                      <mml:mo>∑</mml:mo>
+                      <mml:mi>i</mml:mi>
+                    </mml:munder>
+                    <mml:msubsup>
+                      <mml:mi>e</mml:mi>
+                      <mml:mi>i</mml:mi>
+                      <mml:mn>2</mml:mn>
+                    </mml:msubsup>
+                  </mml:mrow>
+                  <mml:mrow>
+                    <mml:munder>
+                      <mml:mo>∑</mml:mo>
+                      <mml:mi>i</mml:mi>
+                    </mml:munder>
+                    <mml:mo>(</mml:mo>
+                    <mml:mo>−</mml:mo>
+                    <mml:msub>
+                      <mml:mi>y</mml:mi>
+                      <mml:mi>i</mml:mi>
+                    </mml:msub>
+                    <mml:mrow>
+                      <mml:mover>
+                        <mml:mi>y</mml:mi>
+                        <mml:mo>¯</mml:mo>
+                      </mml:mover>
+                    </mml:mrow>
+                    <mml:msup>
+                      <mml:mo>)</mml:mo>
+                      <mml:mn>2</mml:mn>
+                    </mml:msup>
+                  </mml:mrow>
+                </mml:mfrac>
+              </mml:math>
+            </disp-formula>
+          
+          <p>In Eq. (3), $A<inline-formula>
+  <mml:math id="m6k9zw3pfa">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>S<inline-formula>
+  <mml:math id="mspdanfqqi">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>b$ is the block being added.</p>
+          
+            <disp-formula>
+              <label>(3)</label>
+              <mml:math id="mfkm46b74m">
+                <mml:mi>Δ</mml:mi>
+                <mml:mi>S</mml:mi>
+                <mml:mi>b</mml:mi>
+                <mml:mi>A</mml:mi>
+                <mml:mi>S</mml:mi>
+                <mml:mi>b</mml:mi>
+                <mml:mi>A</mml:mi>
+                <mml:mi>S</mml:mi>
+                <mml:msup>
+                  <mml:mi>R</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:msup>
+                  <mml:mi>R</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:msup>
+                  <mml:mi>R</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:mo>(</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>∪</mml:mo>
+                <mml:mo>∪</mml:mo>
+                <mml:mo fence="false">{</mml:mo>
+                <mml:mo fence="false">}</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>∪</mml:mo>
+                <mml:mo>)</mml:mo>
+              </mml:math>
+            </disp-formula>
+          
+          <p>In Eq. (4), the marginal gain in <inline-formula>
+  <mml:math id="mkr8mas7ig">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> for block $b<inline-formula>
+  <mml:math id="ma8ji1sssj">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>F</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>v</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mn>24</mml:mn>
+    <mml:mo>.</mml:mo>
+  </mml:math>
+</inline-formula>\pi<inline-formula>
+  <mml:math id="mg6is7x89z">
+    <mml:mo>,</mml:mo>
+  </mml:math>
+</inline-formula>S_{\pi,b}<inline-formula>
+  <mml:math id="m76adcqpaf">
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>b</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>k</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>g</mml:mi>
+  </mml:math>
+</inline-formula>b$.</p>
+          
+            <disp-formula>
+              <label>(4)</label>
+              <mml:math id="mhhn7m7ach">
+                <mml:mtext>Order average</mml:mtext>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mi>b</mml:mi>
+                <mml:mi>Δ</mml:mi>
+                <mml:mi>b</mml:mi>
+                <mml:mfrac>
+                  <mml:mn>1</mml:mn>
+                  <mml:mn>24</mml:mn>
+                </mml:mfrac>
+                <mml:munder>
+                  <mml:mo>∑</mml:mo>
+                  <mml:mrow>
+                    <mml:mi>π</mml:mi>
+                  </mml:mrow>
+                </mml:munder>
+                <mml:msup>
+                  <mml:mi>R</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:msub>
+                  <mml:mi>S</mml:mi>
+                  <mml:mrow>
+                    <mml:mi>π</mml:mi>
+                    <mml:mi>b</mml:mi>
+                    <mml:mo>,</mml:mo>
+                  </mml:mrow>
+                </mml:msub>
+              </mml:math>
+            </disp-formula>
+          
+          <p>Eq. (5) measures the loss in <inline-formula>
+  <mml:math id="mqsgodeg4k">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> when $b<inline-formula>
+  <mml:math id="mgum4nb023">
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>d</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>l</mml:mi>
+  </mml:math>
+</inline-formula>D<inline-formula>
+  <mml:math id="m7hbqa0snj">
+    <mml:mo>.</mml:mo>
+    <mml:mo>,</mml:mo>
+    <mml:mi>F</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>l</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>y</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>n</mml:mi>
+  </mml:math>
+</inline-formula>C$ omits the employer block.</p>
+          
+            <disp-formula>
+              <label>(5)</label>
+              <mml:math id="mmjhg5avs6">
+                <mml:mtext>Omission loss</mml:mtext>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>∖</mml:mo>
+                <mml:mo fence="false">{</mml:mo>
+                <mml:mo fence="false">}</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mi>b</mml:mi>
+                <mml:mi>D</mml:mi>
+                <mml:mi>D</mml:mi>
+                <mml:mi>b</mml:mi>
+                <mml:msup>
+                  <mml:mi>R</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+                <mml:msup>
+                  <mml:mi>R</mml:mi>
+                  <mml:mn>2</mml:mn>
+                </mml:msup>
+              </mml:math>
+            </disp-formula>
+          
+          <p>Eq. (6) defines the reduction in RMSE, <inline-formula>
+  <mml:math id="m8jld5fc6t">
+    <mml:mi>G</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+  </mml:math>
+</inline-formula>, for subgroup $g<inline-formula>
+  <mml:math id="m443hdmoia">
+    <mml:mo>.</mml:mo>
+    <mml:mo>.</mml:mo>
+    <mml:mo>(</mml:mo>
+    <mml:mo>)</mml:mo>
+    <mml:mi>E</mml:mi>
+    <mml:mi>q</mml:mi>
+    <mml:mi>c</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>m</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>t</mml:mi>
+    <mml:mi>h</mml:mi>
+    <mml:mi>e</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>a</mml:mi>
+    <mml:mi>i</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mi>f</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>g</mml:mi>
+    <mml:mi>r</mml:mi>
+    <mml:mi>o</mml:mi>
+    <mml:mi>u</mml:mi>
+    <mml:mi>p</mml:mi>
+    <mml:mi>s</mml:mi>
+    <mml:mn>7</mml:mn>
+  </mml:math>
+</inline-formula>g_1<inline-formula>
+  <mml:math id="mpl2o2qqmz">
+    <mml:mi>a</mml:mi>
+    <mml:mi>n</mml:mi>
+    <mml:mi>d</mml:mi>
+  </mml:math>
+</inline-formula>g_2$.</p>
+          
+            <disp-formula>
+              <label>(6)</label>
+              <mml:math id="mvuqkvltsf">
+                <mml:mi>G</mml:mi>
+                <mml:mi>g</mml:mi>
+                <mml:mi>RMSE</mml:mi>
+                <mml:mi>C</mml:mi>
+                <mml:mi>g</mml:mi>
+                <mml:mi>RMSE</mml:mi>
+                <mml:mi>D</mml:mi>
+                <mml:mi>g</mml:mi>
+                <mml:mo>(</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>=</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>)</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mo>(</mml:mo>
+                <mml:mo>,</mml:mo>
+                <mml:mo>)</mml:mo>
+              </mml:math>
+            </disp-formula>
+          
+          
+            <disp-formula>
+              <label>(7)</label>
+              <mml:math id="mbnbxjwsby">
+                <mml:mtext> Direct contrast </mml:mtext>
+                <mml:mo>=</mml:mo>
+                <mml:mo>−</mml:mo>
+                <mml:mi>G</mml:mi>
+                <mml:mi>G</mml:mi>
+                <mml:mrow>
+                  <mml:mo>(</mml:mo>
+                  <mml:mo>)</mml:mo>
+                  <mml:msub>
+                    <mml:mi>g</mml:mi>
+                    <mml:mn>1</mml:mn>
+                  </mml:msub>
+                </mml:mrow>
+                <mml:mrow>
+                  <mml:mo>(</mml:mo>
+                  <mml:mo>)</mml:mo>
+                  <mml:msub>
+                    <mml:mi>g</mml:mi>
+                    <mml:mn>2</mml:mn>
+                  </mml:msub>
+                </mml:mrow>
+              </mml:math>
+            </disp-formula>
+          
+          <p>Exponentiating predicted log earnings can bias estimates of mean earnings in IDR. A single smearing factor [<xref ref-type="bibr" rid="ref_35">35</xref>] may be inadequate when the error distribution varies with the predictors [<xref ref-type="bibr" rid="ref_36">36</xref>]. We therefore also fitted XGBoost directly to earnings in IDR. We compared strict and inclusive training under a common fixed configuration and under configurations tuned separately for each policy. Both comparisons used the same holdout.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.6. Explaining the fitted model</title>
+          
+          <p>We calculated SHapley Additive exPlanations (SHAP) using a model-agnostic permutation method. We permuted each original predictor as a unit before encoding. We sampled 128 development records without replacement (seed 18201) and used their mean predicted log earnings as the baseline. Each employee’s SHAP values sum to the difference between the prediction and this baseline [<xref ref-type="bibr" rid="ref_25">25</xref>]. We ranked predictors by their mean absolute SHAP values across the holdout. To assess sensitivity to the reference sample, we repeated the analysis with two other sets of 128 records (seeds 17 and 29), keeping the permutation seed at 18201.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>3.7. Uncertainty and robustness procedures</title>
+          
+          <p>We resampled whole households [<xref ref-type="bibr" rid="ref_37">37</xref>] in 1,999 paired bootstrap draws. The resulting 95% confidence intervals (CIs) reflect uncertainty conditional on the fitted models and holdout sample. They exclude uncertainty from retraining and the survey design. We used pointwise intervals for individual subgroups and Bonferroni-adjusted percentile intervals for three direct contrasts between groups.</p><p>For each anchor, we fitted all 16 subsets of the four blocks and gave each of the 24 entry orders equal weight [<xref ref-type="bibr" rid="ref_24">24</xref>]. The range of gains describes variation across orders, while the bootstrap CI describes uncertainty in the mean gain. To assess the contribution of contextual predictors, we held the four blocks fixed and varied the anchor.</p><p>To estimate monthly hours, we multiplied usual weekly hours (with a minimum of one) by 52/12. We divided monthly earnings by this estimate to obtain an hourly equivalent. All 7,578 employees reported positive hours. We omitted hours from both predictor sets and compared monthly and hourly-equivalent earnings for the same employees. The hourly measure is a proxy because usual hours may differ from paid hours in the earnings month.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="results">
+      <title>4. Results</title>
+      
+        <sec>
+          
+            <title>4.1. Descriptive statistics</title>
+          
+          <p>Excluding the two flagged records reduced mean monthly earnings from about IDR 2.3 million to IDR 2.0 million and the standard deviation (SD) from IDR 16.4 million to IDR 2.4 million. Among the 7,578 employees retained after screening, earnings remained right-skewed, with an adjusted Fisher–Pearson skewness of 11 (<xref ref-type="table" rid="table_2">Table 2</xref>). The median and quartiles retain their recorded precision. Table S6 in SI details the rounding conventions for the remaining statistics.</p>
+          
+            <table-wrap id="table_2">
+              <label>Table 2</label>
+              <caption>
+                <title>Monthly earnings after screening</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Scale</p></th><th colspan="1" rowspan="1"><p>Statistic</p></th><th colspan="1" rowspan="1"><p>Value</p></th></tr><tr><td colspan="1" rowspan="1"><p>Nominal IDR</p></td><td colspan="1" rowspan="1"><p>Mean</p></td><td colspan="1" rowspan="1"><p>About IDR 2.0 million</p></td></tr><tr><td colspan="1" rowspan="1"><p>Nominal IDR</p></td><td colspan="1" rowspan="1"><p>Median [<mml:math id="mi806qnfum">
+  <mml:msub>
+    <mml:mi>Q</mml:mi>
+    <mml:mn>1</mml:mn>
+  </mml:msub>
+</mml:math>, <mml:math id="momwap75ab">
+  <mml:msub>
+    <mml:mi>Q</mml:mi>
+    <mml:mn>3</mml:mn>
+  </mml:msub>
+</mml:math>]</p></td><td colspan="1" rowspan="1"><p>IDR 1,500,000 [800,000, 2,600,000]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Nominal IDR</p></td><td colspan="1" rowspan="1"><p>SD and skewness</p></td><td colspan="1" rowspan="1"><p>IDR 2,400,000/11.0</p></td></tr><tr><td colspan="1" rowspan="1"><p>Log IDR</p></td><td colspan="1" rowspan="1"><p>Mean/SD/median</p></td><td colspan="1" rowspan="1"><p>14.1/1.0/14.2</p></td></tr><tr><td colspan="1" rowspan="1"><p>Log IDR</p></td><td colspan="1" rowspan="1"><p>Skewness</p></td><td colspan="1" rowspan="1"><p>$-$0.5</p></td></tr></tbody></table>
+            </table-wrap>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.2. Comparative predictive performance</title>
+          
+          <p>We pooled OOF predictions across development folds and evaluated all models on the same holdout sample. RMSE and MAE were calculated on the natural log scale of monthly earnings in IDR. XGBoost achieved the lowest pooled OOF RMSE and a holdout RMSE of 0.637 and <inline-formula>
+  <mml:math id="m1afi3lg2i">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> of 0.555 (<xref ref-type="table" rid="table_3">Table 3</xref>). Extending the search grid slightly reduced the pooled OOF RMSE for XGBoost but left that for CatBoost unchanged (Table S3 in SI).</p>
+          
+            <table-wrap id="table_3">
+              <label>Table 3</label>
+              <caption>
+                <title>Model performance in the development and holdout samples</title>
+              </caption>
+              <table><tr><th >Model</th><th >OOF RMSE</th><th >Holdout <mml:math id="m9t0rzzefm">
+  <mml:msup>
+    <mml:mi>R</mml:mi>
+    <mml:mn>2</mml:mn>
+  </mml:msup>
+</mml:math></th><th >Holdout RMSE</th><th >Holdout MAE</th></tr><tr><td >Mean baseline</td><td >0.949</td><td >$-$0.001</td><td >0.954</td><td >0.733</td></tr><tr><td >OLS</td><td >0.706</td><td >0.445</td><td >0.711</td><td >0.537</td></tr><tr><td >Ridge regression</td><td >0.704</td><td >0.450</td><td >0.708</td><td >0.534</td></tr><tr><td >Lasso</td><td >0.706</td><td >0.446</td><td >0.710</td><td >0.535</td></tr><tr><td >Elastic net</td><td >0.704</td><td >0.451</td><td >0.707</td><td >0.534</td></tr><tr><td >Random forest</td><td >0.682</td><td >0.498</td><td >0.676</td><td >0.498</td></tr><tr><td >Gradient boosting</td><td >0.681</td><td >0.499</td><td >0.675</td><td >0.499</td></tr><tr><td >XGBoost</td><td >0.638</td><td >0.555</td><td >0.637</td><td >0.462</td></tr><tr><td >LightGBM</td><td >0.649</td><td >0.531</td><td >0.654</td><td >0.473</td></tr><tr><td >CatBoost</td><td >0.642</td><td >0.539</td><td >0.648</td><td >0.471</td></tr></table>
+            </table-wrap>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.3. Incremental predictive contribution and block order</title>
+          
+          <p>With the expanded anchor, usual weekly hours and human capital made the largest mean contributions to holdout <inline-formula>
+  <mml:math id="mkszsef2kv">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> (<xref ref-type="fig" rid="fig_1">Figure 1</xref>).</p>
+          
+            <fig id="fig_1">
+              <label>Figure 1</label>
+              <caption>
+                <title>Mean gains in predictive accuracy across all 24 block entry orders with the expanded anchor (95% CIs)</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_YPCoJkQUyzxvRQxf.png"/>
+            </fig>
+          
+          <p>The gains were 0.068 for hours (95% CI [0.045, 0.092]), 0.067 for human capital (95% CI [0.048, 0.087]), 0.049 for employer characteristics (95% CI [0.032, 0.066]) and 0.035 for other working conditions (95% CI [0.023, 0.046]). These intervals quantify uncertainty in each gain separately. Adding the four contextual predictors reduced the full model’s RMSE by 0.044 log IDR (95% CI for the change [$-$0.059, $-$0.029]). Table S2 in SI reports the joint and individual comparisons.</p><p>The expanded anchor alone yielded an <inline-formula>
+  <mml:math id="mpyxt43dc3">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> of 0.333. Adding all four blocks raised <inline-formula>
+  <mml:math id="mh5fizbyz6">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> to 0.552. The four mean gains total 0.219 when calculated before rounding. Table S5 in SI reports the endpoints and the range of gains across orders for both anchors.</p><p>The full model used for the decomposition differs slightly from the benchmark in <xref ref-type="table" rid="table_3">Table 3</xref> (<inline-formula>
+  <mml:math id="mgxxlp9aox">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> = 0.555). Both used the same 15 predictors, observations, settings and random seed. The benchmark placed the contextual predictors last, while the decomposition placed them first. This moved 148 of 163 encoded columns without changing their values. Repeating the benchmark reproduced its <inline-formula>
+  <mml:math id="mcy13a6i28">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> within 5 <inline-formula>
+  <mml:math id="mi4yt6su0m">
+    <mml:mo>×</mml:mo>
+    <mml:msup>
+      <mml:mn>10</mml:mn>
+      <mml:mrow>
+        <mml:mo>−</mml:mo>
+        <mml:mn>7</mml:mn>
+      </mml:mrow>
+    </mml:msup>
+  </mml:math>
+</inline-formula>. Column subsampling (<italic>colsample_bytree</italic> = 0.7) could account for some of the difference, although we did not trace individual draws or ties. The subgroup and SHAP analyses used the full model from the expanded-anchor decomposition.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.4. Predictive heterogeneity</title>
+          
+          <p>Adding employer characteristics reduced RMSE by an estimated 0.005 log IDR among employees aged 50–64. The pointwise 95% CI [$-$0.025, 0.039] included zero (<xref ref-type="table" rid="table_4">Table 4</xref>). All three adjusted CIs for differences between groups also included zero (<xref ref-type="fig" rid="fig_2">Figure 2</xref>).</p>
+          
+            <table-wrap id="table_4">
+              <label>Table 4</label>
+              <caption>
+                <title>Reductions in RMSE from adding employer characteristics and differences between groups</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Subgroup or Contrast</p></th><th colspan="1" rowspan="1"><p>Estimate</p></th><th colspan="1" rowspan="1"><p>Pointwise 95% CI</p></th><th colspan="1" rowspan="1"><p>Adjusted 95% CI</p></th></tr><tr><td colspan="1" rowspan="1"><p>Male</p></td><td colspan="1" rowspan="1"><p>0.013</p></td><td colspan="1" rowspan="1"><p>[0.004, 0.022]</p></td><td colspan="1" rowspan="1"><p>Not applicable</p></td></tr><tr><td colspan="1" rowspan="1"><p>Female</p></td><td colspan="1" rowspan="1"><p>0.012</p></td><td colspan="1" rowspan="1"><p>[$-$0.005, 0.027]</p></td><td colspan="1" rowspan="1"><p>Not applicable</p></td></tr><tr><td colspan="1" rowspan="1"><p>18–34 years</p></td><td colspan="1" rowspan="1"><p>0.011</p></td><td colspan="1" rowspan="1"><p>[$-$0.000083, 0.021106]</p></td><td colspan="1" rowspan="1"><p>Not applicable</p></td></tr><tr><td colspan="1" rowspan="1"><p>35–49 years</p></td><td colspan="1" rowspan="1"><p>0.017</p></td><td colspan="1" rowspan="1"><p>[0.000343, 0.034715]</p></td><td colspan="1" rowspan="1"><p>Not applicable</p></td></tr><tr><td colspan="1" rowspan="1"><p>50–64 years</p></td><td colspan="1" rowspan="1"><p>0.005</p></td><td colspan="1" rowspan="1"><p>[$-$0.025, 0.039]</p></td><td colspan="1" rowspan="1"><p>Not applicable</p></td></tr><tr><td colspan="1" rowspan="1"><p>Government</p></td><td colspan="1" rowspan="1"><p>0.025</p></td><td colspan="1" rowspan="1"><p>[0.003, 0.050]</p></td><td colspan="1" rowspan="1"><p>Not applicable</p></td></tr><tr><td colspan="1" rowspan="1"><p>Private</p></td><td colspan="1" rowspan="1"><p>0.009</p></td><td colspan="1" rowspan="1"><p>[0.000152, 0.018678]</p></td><td colspan="1" rowspan="1"><p>Not applicable</p></td></tr><tr><td colspan="1" rowspan="1"><p>Male vs. female</p></td><td colspan="1" rowspan="1"><p>0.001</p></td><td colspan="1" rowspan="1"><p>[$-$0.016, 0.020]</p></td><td colspan="1" rowspan="1"><p>[$-$0.021, 0.023]</p></td></tr><tr><td colspan="1" rowspan="1"><p>18–34 vs. 35–49 years</p></td><td colspan="1" rowspan="1"><p>$-$0.007</p></td><td colspan="1" rowspan="1"><p>[$-$0.027, 0.013]</p></td><td colspan="1" rowspan="1"><p>[$-$0.032, 0.017]</p></td></tr><tr><td colspan="1" rowspan="1"><p>18–34 vs. 50–64 years</p></td><td colspan="1" rowspan="1"><p>0.005</p></td><td colspan="1" rowspan="1"><p>[$-$0.030, 0.039]</p></td><td colspan="1" rowspan="1"><p>[$-$0.037, 0.046]</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          
+            <fig id="fig_2">
+              <label>Figure 2</label>
+              <caption>
+                <title>Employer-block gains with 95% CIs: (a) within-group gains; (b) between-group contrasts</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_Zv-oqSlbeqT9KDJi.png"/>
+            </fig>
+          
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.5. Model explainability</title>
+          
+          <p>Usual weekly hours had the largest mean absolute SHAP value (0.199 log IDR), followed by recorded sex, employer size, province of residence and education (<xref ref-type="fig" rid="fig_3">Figure 3</xref>). Table S4 in SI lists all 15 predictors. These rankings describe how the fitted model distributes its predictions across predictors.</p>
+          
+            <fig id="fig_3">
+              <label>Figure 3</label>
+              <caption>
+                <title>Mean absolute SHAP values for XGBoost</title>
+              </caption>
+              <graphic xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://media.acadlore.com/assets/media/2026/11/img_d-bgG6yHeGlqABOr.png"/>
+            </fig>
+          
+          <p>The mean prediction across the 128 reference records was 14.016 log IDR. The two alternative reference samples produced ranks with Spearman correlations of 0.986 and 0.979 relative to the main ranking. Employer size ranked third with the main sample and seed 17 and second with seed 29. Education ranked fifth throughout. The maximum additivity error was 5.3 <inline-formula>
+  <mml:math id="m4usjwcxva">
+    <mml:mo>×</mml:mo>
+    <mml:msup>
+      <mml:mn>10</mml:mn>
+      <mml:mrow>
+        <mml:mo>−</mml:mo>
+        <mml:mn>7</mml:mn>
+      </mml:mrow>
+    </mml:msup>
+  </mml:math>
+</inline-formula> log IDR in the main analysis and below $10^{-6}$ in all three analyses. Table S9 in SI gives the baseline predictions and rank comparisons.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>4.6. Hourly-equivalent earnings and screening sensitivity</title>
+          
+          <p>When we omitted hours from the predictors, adding contract type, effort and stress to the expanded anchor and human capital increased <inline-formula>
+  <mml:math id="mtnpteex80">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> by 0.041 for monthly earnings and 0.022 for the hourly equivalent (<xref ref-type="table" rid="table_5">Table 5</xref>).</p>
+          
+            <table-wrap id="table_5">
+              <label>Table 5</label>
+              <caption>
+                <title>Predictions of monthly earnings and their hourly equivalent</title>
+              </caption>
+              <table><tr><th >Outcome</th><th >Information Set</th><th ><mml:math id="mb1q74ad7r">
+  <mml:msup>
+    <mml:mi>R</mml:mi>
+    <mml:mn>2</mml:mn>
+  </mml:msup>
+</mml:math></th><th >RMSE</th><th >MAE</th></tr><tr><td >Monthly log</td><td >Expanded anchor</td><td >0.333</td><td >0.779</td><td >0.564</td></tr><tr><td >Hourly-equivalent log</td><td >Expanded anchor</td><td >0.282</td><td >0.801</td><td >0.599</td></tr><tr><td >Monthly log</td><td >Expanded anchor + human capital</td><td >0.425</td><td >0.723</td><td >0.526</td></tr><tr><td >Hourly-equivalent log</td><td >Expanded anchor + human capital</td><td >0.379</td><td >0.745</td><td >0.547</td></tr><tr><td >Monthly log</td><td >Expanded anchor + human capital + other conditions</td><td >0.466</td><td >0.697</td><td >0.506</td></tr><tr><td >Hourly-equivalent log</td><td >Expanded anchor + human capital + other conditions</td><td >0.401</td><td >0.732</td><td >0.536</td></tr><tr><td >Monthly log</td><td >Full model without hours</td><td >0.501</td><td >0.674</td><td >0.488</td></tr><tr><td >Hourly-equivalent log</td><td >Full model without hours</td><td >0.417</td><td >0.722</td><td >0.522</td></tr></table>
+            </table-wrap>
+          
+          <p>The strict screen changed the RMSE for log earnings by $-$0.003 (95% CI [$-$0.006, 0.001]). This interval includes zero and leaves the relative performance of the two policies uncertain (<xref ref-type="table" rid="table_6">Table 6</xref>). The earlier inclusive benchmark for earnings in IDR had an <inline-formula>
+  <mml:math id="mqx0l2dhxi">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> of $-$1.283 on a different evaluation sample (Table S7 in SI). On the common holdout, strict screening improved all four metrics for models fitted directly to earnings in IDR, both with fixed settings and with separate tuning. All eight paired 95% CIs excluded zero (Table S10 in SI).</p>
+          
+            <table-wrap id="table_6">
+              <label>Table 6</label>
+              <caption>
+                <title>Sensitivity to earnings screening on the common holdout</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Comparison</p></th><th colspan="1" rowspan="1"><p>Metric</p></th><th colspan="1" rowspan="1"><p>Inclusive <mml:math id="m7xbo0uxch">
+  <mml:mo>→</mml:mo>
+</mml:math> Strict</p></th><th colspan="1" rowspan="1"><p>Paired Difference [95% CI]</p></th></tr><tr><td colspan="1" rowspan="1"><p>Log XGBoost</p></td><td colspan="1" rowspan="1"><p><mml:math id="mp7bblsjur">
+  <mml:msup>
+    <mml:mi>R</mml:mi>
+    <mml:mn>2</mml:mn>
+  </mml:msup>
+</mml:math></p></td><td colspan="1" rowspan="1"><p>0.551 <mml:math id="mm1sxvn18s">
+  <mml:mo>→</mml:mo>
+</mml:math> 0.555</p></td><td colspan="1" rowspan="1"><p>0.004 [$-$0.002, 0.009]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Log XGBoost</p></td><td colspan="1" rowspan="1"><p>RMSE</p></td><td colspan="1" rowspan="1"><p>0.639 <mml:math id="mzahp2vpi3">
+  <mml:mo>→</mml:mo>
+</mml:math> 0.637</p></td><td colspan="1" rowspan="1"><p>$-$0.003 [$-$0.006, 0.001]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Direct IDR, fixed</p></td><td colspan="1" rowspan="1"><p><mml:math id="mp7wf2jmpw">
+  <mml:msup>
+    <mml:mi>R</mml:mi>
+    <mml:mn>2</mml:mn>
+  </mml:msup>
+</mml:math></p></td><td colspan="1" rowspan="1"><p>$-$0.316 <mml:math id="m5gybs28qv">
+  <mml:mo>→</mml:mo>
+</mml:math> 0.345</p></td><td colspan="1" rowspan="1"><p>0.661 [0.312, 1.270]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Direct IDR, fixed</p></td><td colspan="1" rowspan="1"><p>RMSE</p></td><td colspan="1" rowspan="1"><p>2,288,575 <mml:math id="mry8s4c6a6">
+  <mml:mo>→</mml:mo>
+</mml:math> 1,614,330</p></td><td colspan="1" rowspan="1"><p>$-$674,246 [$-$1,042,448, $-$369,299]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Direct IDR, tuned</p></td><td colspan="1" rowspan="1"><p><mml:math id="mesy14mpcw">
+  <mml:msup>
+    <mml:mi>R</mml:mi>
+    <mml:mn>2</mml:mn>
+  </mml:msup>
+</mml:math></p></td><td colspan="1" rowspan="1"><p>$-$0.557 <mml:math id="mrbhkvmmoj">
+  <mml:mo>→</mml:mo>
+</mml:math> 0.314</p></td><td colspan="1" rowspan="1"><p>0.871 [0.558, 1.382]</p></td></tr><tr><td colspan="1" rowspan="1"><p>Direct IDR, tuned</p></td><td colspan="1" rowspan="1"><p>RMSE</p></td><td colspan="1" rowspan="1"><p>2,489,241 <mml:math id="maml47o7jt">
+  <mml:mo>→</mml:mo>
+</mml:math> 1,651,929</p></td><td colspan="1" rowspan="1"><p>$-$837,312 [$-$1,112,000, $-$588,910]</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>The fixed models used the settings selected for the strict log model. For separate tuning, we compared 28 configurations per policy by RMSE in IDR across four development folds grouped by household. All fits used XGBoost with squared-error loss and seed 14265. The order of encoded predictors was constant within each policy comparison but differed between the fixed and tuned analyses. Their differences may therefore reflect both tuning and predictor order.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="discussion">
+      <title>5. Discussion</title>
+      <p>Hours and human capital contributed almost equally to predictions of monthly earnings. A comparison based on schooling and tenure alone would miss much of the variation associated with working time. Earlier IFLS studies examined the returns to seniority relative to experience [<xref ref-type="bibr" rid="ref_3">3</xref>] and the returns to education [<xref ref-type="bibr" rid="ref_4">4</xref>], [<xref ref-type="bibr" rid="ref_6">6</xref>]. Our results show how much predictive information these measures supply alongside job characteristics. Similar gains in <inline-formula>
+  <mml:math id="m1asdail1e">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> need not imply similar economic returns.</p><p>Employer size and training improved accuracy even after accounting for the mix of occupations, industries and locations. This finding is consistent with evidence that wage differences across firms reflect both employer characteristics and worker sorting [<xref ref-type="bibr" rid="ref_2">2</xref>], [<xref ref-type="bibr" rid="ref_17">17</xref>], [<xref ref-type="bibr" rid="ref_18">18</xref>]. Contract type, physical effort and stress also contributed after we removed hours from the predictor set. Their smaller gain for the hourly equivalent suggests that part of the information they carry about monthly earnings overlaps with working time.</p><p>Adding occupation, residence and employment status improved full-model <inline-formula>
+  <mml:math id="m36m5sw2je">
+    <mml:msup>
+      <mml:mi>R</mml:mi>
+      <mml:mn>2</mml:mn>
+    </mml:msup>
+  </mml:math>
+</inline-formula> by 0.064 (Table S2 in SI). At the same time, the mean gains fell from 0.111 to 0.068 for hours, 0.103 to 0.067 for human capital, 0.081 to 0.049 for employer characteristics and 0.057 to 0.035 for other working conditions. Each block still improved accuracy in every order under both anchors (Table S5 in SI). Thus, the value of collecting an additional set of variables depends on which fields a survey already covers.</p><p>The earnings screen mattered more when the model predicted earnings directly in IDR. With squared-error loss, two extreme training values can exert considerable influence. Taking logarithms compresses the upper tail, which helps explain the smaller change in error on the log scale. Because both flagged records were in the development sample, the two screening policies could be evaluated on exactly the same employees.</p>
+      
+        <sec>
+          
+            <title>5.1. Theoretical implications</title>
+          
+          <p>Human capital theory helps explain why education and tenure remain informative after adjustment for job characteristics [<xref ref-type="bibr" rid="ref_9">9</xref>], [<xref ref-type="bibr" rid="ref_10">10</xref>]. The theory of compensating wage differentials [<xref ref-type="bibr" rid="ref_14">14</xref>] suggests one reason why working conditions may also predict pay. The observed gains cannot distinguish compensation for difficult conditions from selection into jobs or differences in bargaining power.</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.2. Managerial and policy implications</title>
+          
+          <p><xref ref-type="table" rid="table_7">Table 7</xref> translates these findings into choices about data collection. HR teams should first align the pay period, benefits covered and working hours. Recording actual paid hours for that period would allow a direct comparison of hourly pay. Additional questions about employers and working conditions are most useful when their gains in accuracy justify the cost of collection.</p>
+          
+            <table-wrap id="table_7">
+              <label>Table 7</label>
+              <caption>
+                <title>Data collection and validation decisions for workforce analysis</title>
+              </caption>
+              <table><tbody><tr><th colspan="1" rowspan="1"><p>Intended User</p></th><th colspan="1" rowspan="1"><p>Decision</p></th><th colspan="1" rowspan="1"><p>Relevant Evidence</p></th><th colspan="1" rowspan="1"><p>Action</p></th><th colspan="1" rowspan="1"><p>Limits on Use</p></th></tr><tr><td colspan="1" rowspan="1"><p>Human resources analytics teams</p></td><td colspan="1" rowspan="1"><p>Compare payroll totals across groups</p></td><td colspan="1" rowspan="1"><p>Hours and human capital made similar contributions. Employer characteristics further improved accuracy.</p></td><td colspan="1" rowspan="1"><p>Align pay periods, benefit coverage and hours. Record education, tenure, occupation, residence, employment status, employer size and training.</p></td><td colspan="1" rowspan="1"><p>Test against current data and a predefined error tolerance. Restrict forecasts to groups with adequate data.</p></td></tr><tr><td colspan="1" rowspan="1"><p>Workforce researchers</p></td><td colspan="1" rowspan="1"><p>Select survey questions</p></td><td colspan="1" rowspan="1"><p>Contract type, effort and stress improved predictions of both monthly earnings and the hourly equivalent.</p></td><td colspan="1" rowspan="1"><p>Record hours separately from working conditions. Ask about actual paid hours in the reference period where possible.</p></td><td colspan="1" rowspan="1"><p>The hourly equivalent uses usual hours. Check whether gains in accuracy justify the burden on respondents.</p></td></tr><tr><td colspan="1" rowspan="1"><p>Labour and statistical agencies</p></td><td colspan="1" rowspan="1"><p>Harmonise regional data</p></td><td colspan="1" rowspan="1"><p>Adding the four contextual predictors reduced error for the same employees.</p></td><td colspan="1" rowspan="1"><p>Validate occupation, employment status and residence codes. Record workplace location separately.</p></td><td colspan="1" rowspan="1"><p>Check error bounds and sample coverage in each region before releasing group forecasts.</p></td></tr></tbody></table>
+            </table-wrap>
+          
+          <p>Before testing a payroll forecast, an organisation should define the groups of interest and the largest acceptable percentage error. For each group with adequate data, compare predicted and observed payroll totals on an independent, recent sample.</p><p>Adopt the forecast only if it improves on the current benchmark and the upper 95% confidence bound for the absolute percentage error falls within the agreed tolerance. For example, an organisation choosing a 5% tolerance would reject a forecast whose upper bound exceeds 5%. This illustrative threshold was not estimated from IFLS5. Accurate group totals alone cannot establish whether individual pay decisions are fair. That assessment also depends on how employers use predictions [<xref ref-type="bibr" rid="ref_38">38</xref>].</p>
+        </sec>
+      
+      
+        <sec>
+          
+            <title>5.3. Limitations and future research</title>
+          
+          <p>IFLS5 provides a historical benchmark for testing survey design. The analysis covers one survey period, uses unweighted complete cases and does not represent current wages nationwide. Repeated comparisons on one holdout provide no independent test of performance in a new population. Future studies should validate the models on recent data with comparable measures and prespecified error tolerances.</p><p>The bootstrap intervals exclude uncertainty from model selection and refitting. The response status of the two flagged earnings records remains unresolved, and the screening results depend on the outcome scale. The analysis estimates predictive gains and cannot identify causal effects on wages.</p>
+        </sec>
+      
+    </sec>
+    <sec sec-type="conclusions">
+      <title>6. Conclusions</title>
+      <p>For these 7,578 employees, usual weekly hours added about as much predictive information about monthly earnings as schooling and tenure combined. Recording hours separately made it possible to identify the smaller contributions of contract type, physical effort and stress. Employer size and training also improved predictions across all entry orders. These findings can guide the design of workforce surveys, particularly the choice of questions to test against current payroll data.</p>
+    </sec>
+  </body>
+  <back>
+    <ack>
+      <title>Acknowledgments</title>
+      <p>The author gratefully acknowledges RAND and the Indonesia Family Life Survey (IFLS) research team for making the IFLS5 data available for academic research.</p>
+    </ack>
+    <app-group>
+      <app>
+        <title>Appendix</title>
+        
+      </app>
+    </app-group>
+    <notes>
+      <title>Author Contributions</title>
+      
+    </notes>
+    <notes>
+      <title>Funding</title>
+      
+    </notes>
+    <notes>
+      <title>Informed Consent Statement</title>
+      
+    </notes>
+    <notes>
+      <title>Data Availability Statement</title>
+      <p>Registered users can obtain IFLS5 microdata from RAND under its data-use conditions at <a>https://www.rand.org/health/surveys/FLS/IFLS/access.html</a>. The analysis code and aggregate results are available in SI.</p>
+    </notes>
+    <notes notes-type="COI-statement">
+      <title>Conflicts of Interest</title>
+      <p>The author declares no conflicts of interest.</p>
+    </notes>
+    <ref-list>
+      <title>References</title>
+      <ref id="ref_1">
+        <label>1.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Bloom</surname>
+              <given-names>N.</given-names>
+            </name>
+            <name>
+              <surname>Van Reenen</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <article-title>Chapter 19—Human resource management and productivity</article-title>
+          <source>Handbook of Labor Economics</source>
+          <publisher-name>Elsevier</publisher-name>
+          <year>2011</year>
+          <volume>4</volume>
+          <page-range>1697-1767</page-range>
+          <pub-id pub-id-type="doi">10.1016/S0169-7218(11)02417-8</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="ref_2">
+        <label>2.</label>
+        <element-citation publication-type="journal">
+          <article-title>Firms and labor market inequality: Evidence and some theory</article-title>
+          <issue>S1</issue>
+          <page-range>S13-S70</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Card</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Cardoso</surname>
+              <given-names>A. R.</given-names>
+            </name>
+            <name>
+              <surname>Heining</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Kline</surname>
+              <given-names>P.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1086/694153</pub-id>
+          <source>J. Labor Econ.</source>
+          <volume>36</volume>
+          <year>2018</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_3">
+        <label>3.</label>
+        <element-citation publication-type="journal">
+          <article-title>The sources of wage growth in a developing country</article-title>
+          <issue>1</issue>
+          <page-range>2</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Marinescu</surname>
+              <given-names>I.</given-names>
+            </name>
+            <name>
+              <surname>Triyana</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1186/s40175-016-0047-9</pub-id>
+          <source>IZA J. Labor Develop.</source>
+          <volume>5</volume>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_4">
+        <label>4.</label>
+        <element-citation publication-type="journal">
+          <article-title>Declining rates of return to education: Evidence for Indonesia</article-title>
+          <issue>2</issue>
+          <page-range>213-236</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Purnastuti</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Miller</surname>
+              <given-names>P. W.</given-names>
+            </name>
+            <name>
+              <surname>Salim</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/00074918.2013.809842</pub-id>
+          <source>Bull. Indones. Econ. Stud.</source>
+          <volume>49</volume>
+          <year>2013</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_5">
+        <label>5.</label>
+        <element-citation publication-type="journal">
+          <article-title>Determinant tingkat upah di Indonesia: Wawasan dari Survei Kehidupan Keluarga Indonesia Gelombang 5</article-title>
+          <issue>3</issue>
+          <page-range>1104-1115</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Syahputra</surname>
+              <given-names>M. H. M.</given-names>
+            </name>
+            <name>
+              <surname>Wijimulawiani</surname>
+              <given-names>B. S.</given-names>
+            </name>
+            <name>
+              <surname>Wafik</surname>
+              <given-names>A. Z.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.29408/jpek.v9i3.32240</pub-id>
+          <source>JPEK</source>
+          <volume>9</volume>
+          <year>2025</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_6">
+        <label>6.</label>
+        <element-citation publication-type="journal">
+          <article-title>Return to education and financial value of investment in higher education in Indonesia</article-title>
+          <page-range>17</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Yubilianto</surname>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1186/s40008-020-00193-6</pub-id>
+          <volume>9</volume>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_7">
+        <label>7.</label>
+        <element-citation publication-type="report">
+          <article-title>The fifth wave of the Indonesia Family Life Survey: Overview and field report, volume 1</article-title>
+          <source>, https://www.rand.org/pubs/working_papers/WR1143z1.html</source>
+          <year>2016</year>
+          <publisher-name>RAND Corporation</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_8">
+        <label>8.</label>
+        <element-citation publication-type="report">
+          <article-title>User’s guide for the Indonesia Family Life Survey, wave 5, volume 2</article-title>
+          <source>, https://www.rand.org/pubs/working_papers/WR1143z2.html</source>
+          <year>2016</year>
+          <publisher-name>RAND Corporation</publisher-name>
+        </element-citation>
+      </ref>
+      <ref id="ref_9">
+        <label>9.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>G. S. Becker</surname>
+            </name>
+          </person-group>
+          <source>Human Capital: A Theoretical and Empirical Analysis, With Special Reference to Education (3rd ed.)</source>
+          <publisher-name>University of Chicago Press</publisher-name>
+          <year>1993</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_10">
+        <label>10.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Mincer</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <source>Schooling, Experience, and Earnings</source>
+          <publisher-name>National Bureau of Economic Research</publisher-name>
+          <year>1974</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_11">
+        <label>11.</label>
+        <element-citation publication-type="journal">
+          <article-title>The value of vocational education: High school type and labor market outcomes in Indonesia</article-title>
+          <issue>2</issue>
+          <page-range>296-322</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Newhouse</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Suryadarma</surname>
+              <given-names>D.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1093/wber/lhr010</pub-id>
+          <source>World Bank Econ. Rev.</source>
+          <volume>25</volume>
+          <year>2011</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_12">
+        <label>12.</label>
+        <element-citation publication-type="journal">
+          <article-title>Do wages rise with job seniority?</article-title>
+          <issue>3</issue>
+          <page-range>437-459</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Altonji</surname>
+              <given-names>J. G.</given-names>
+            </name>
+            <name>
+              <surname>Shakotko</surname>
+              <given-names>R. A.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.2307/2297568</pub-id>
+          <source>Rev. Econ. Stud.</source>
+          <volume>54</volume>
+          <year>1987</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_13">
+        <label>13.</label>
+        <element-citation publication-type="journal">
+          <article-title>Specific capital, mobility, and wages: Wages rise with job seniority</article-title>
+          <issue>1</issue>
+          <page-range>145–176</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Topel</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1086/261744</pub-id>
+          <volume>99</volume>
+          <year>1991</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_14">
+        <label>14.</label>
+        <element-citation publication-type="book">
+          <person-group person-group-type="author">
+            <name>
+              <surname>Rosen</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <article-title>Chapter 12: The theory of equalizing differences</article-title>
+          <source>Handbook of Labor Economics</source>
+          <publisher-name>Elsevier</publisher-name>
+          <year>1986</year>
+          <volume>1</volume>
+          <page-range>641–692</page-range>
+          <pub-id pub-id-type="doi">10.1016/S1573-4463(86)01015-5</pub-id>
+        </element-citation>
+      </ref>
+      <ref id="ref_15">
+        <label>15.</label>
+        <element-citation publication-type="journal">
+          <article-title>Good jobs and bad jobs for Indonesia’s informal workers</article-title>
+          <issue>1</issue>
+          <page-range>143-168</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ablaza</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Western</surname>
+              <given-names>M.</given-names>
+            </name>
+            <name>
+              <surname>Tomaszewski</surname>
+              <given-names>W.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1111/ilr.12167</pub-id>
+          <source>Int. Labour Rev.</source>
+          <volume>160</volume>
+          <year>2021</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_16">
+        <label>16.</label>
+        <element-citation publication-type="journal">
+          <article-title>Contract security and social protection coverage among wage earners in Indonesia: Micro-level evidence</article-title>
+          <issue>2</issue>
+          <page-range>425-445</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hutajulu</surname>
+              <given-names>D. M.</given-names>
+            </name>
+            <name>
+              <surname>Septiani</surname>
+              <given-names>R. E.</given-names>
+            </name>
+            <name>
+              <surname>Dewi</surname>
+              <given-names>A. K.</given-names>
+            </name>
+            <name>
+              <surname>Laut</surname>
+              <given-names>L. T.</given-names>
+            </name>
+            <name>
+              <surname>Panjawa</surname>
+              <given-names>J. L.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.18196/jesp.v27i2.32967</pub-id>
+          <source>J. Ekon. Studi Pembangunan</source>
+          <volume>27</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_17">
+        <label>17.</label>
+        <element-citation publication-type="journal">
+          <article-title>The employer size-wage effect</article-title>
+          <issue>5</issue>
+          <page-range>1027-1059</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Brown</surname>
+              <given-names>C.</given-names>
+            </name>
+            <name>
+              <surname>Medoff</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1086/261642</pub-id>
+          <source>J. Polit. Econ.</source>
+          <volume>97</volume>
+          <year>1989</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_18">
+        <label>18.</label>
+        <element-citation publication-type="journal">
+          <article-title>Industry wage differentials: A firm-based approach</article-title>
+          <issue>S1</issue>
+          <page-range>S11-S59</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Card</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Rothstein</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Yi</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1086/728803</pub-id>
+          <source>J. Labor Econ.</source>
+          <volume>42</volume>
+          <year>2024</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_19">
+        <label>19.</label>
+        <element-citation publication-type="journal">
+          <article-title>Apakah pelatihan berdampak pada upah? Studi kasus Survei Angkatan Kerja Nasional tahun 2018</article-title>
+          <issue>2</issue>
+          <page-range>173-189</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Kurniawati</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Hennigusnia</surname>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.47198/naker.v15i2.68</pub-id>
+          <source>J. Ketenagakerjaan</source>
+          <volume>15</volume>
+          <year>2020</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_20">
+        <label>20.</label>
+        <element-citation publication-type="journal">
+          <article-title>Dampak sumber pendanaan pelatihan terhadap upah pekerja baru di Indonesia: Studi empiris dari Sakernas 2024</article-title>
+          <issue>2</issue>
+          <page-range>2315-2332</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Saibah</surname>
+              <given-names>B. R. A. M.</given-names>
+            </name>
+            <name>
+              <surname>Salsabilla</surname>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.31955/mea.v10i2.7747</pub-id>
+          <source>J. Ilm. Manaj. Ekon. Akunt.</source>
+          <volume>10</volume>
+          <year>2026</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_21">
+        <label>21.</label>
+        <element-citation publication-type="journal">
+          <article-title>Dissecting the compensation conundrum: A machine learning-based prognostication of key determinants in a complex labor market</article-title>
+          <issue>8</issue>
+          <page-range>2322-2353</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Jaiswal</surname>
+              <given-names>R.</given-names>
+            </name>
+            <name>
+              <surname>Gupta</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Tiwari</surname>
+              <given-names>A. K.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1108/MD-07-2022-0976</pub-id>
+          <source>Manage. Decis.</source>
+          <volume>61</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_22">
+        <label>22.</label>
+        <element-citation publication-type="journal">
+          <article-title>To explain or to predict?</article-title>
+          <issue>3</issue>
+          <page-range>289-310</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Shmueli</surname>
+              <given-names>G.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1214/10-STS330</pub-id>
+          <source>Statist. Sci.</source>
+          <volume>25</volume>
+          <year>2010</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_23">
+        <label>23.</label>
+        <element-citation publication-type="journal">
+          <article-title>A general framework for inference on algorithm-agnostic variable importance</article-title>
+          <issue>543</issue>
+          <page-range>1645-1658</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Williamson</surname>
+              <given-names>B. D.</given-names>
+            </name>
+            <name>
+              <surname>Gilbert</surname>
+              <given-names>P. B.</given-names>
+            </name>
+            <name>
+              <surname>Simon</surname>
+              <given-names>N. R.</given-names>
+            </name>
+            <name>
+              <surname>Carone</surname>
+              <given-names>M.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/01621459.2021.2003200</pub-id>
+          <source>J. Amer. Statist. Assoc.</source>
+          <volume>118</volume>
+          <year>2023</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_24">
+        <label>24.</label>
+        <element-citation publication-type="journal">
+          <article-title>Decomposition procedures for distributional analysis: A unified framework based on the Shapley value</article-title>
+          <page-range>99–126</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Shorrocks</surname>
+              <given-names>A. F.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1007/s10888-011-9214-z</pub-id>
+          <volume>11</volume>
+          <year>2013</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_25">
+        <label>25.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>A unified approach to interpreting model predictions</article-title>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Lundberg</surname>
+              <given-names>S. M.</given-names>
+            </name>
+            <name>
+              <surname>S.-I. Lee</surname>
+            </name>
+          </person-group>
+          <publisher-name>Curran Associates, Inc.</publisher-name>
+          <source>, https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html</source>
+          <volume>30</volume>
+          <year>2017</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_26">
+        <label>26.</label>
+        <element-citation publication-type="journal">
+          <article-title>Unrestricted permutation forces extrapolation: Variable importance requires at least one more model, or there is no free variable importance</article-title>
+          <issue>6</issue>
+          <page-range>82</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Hooker</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Mentch</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Zhou</surname>
+              <given-names>S.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1007/s11222-021-10057-z</pub-id>
+          <source>Statist. Comput.</source>
+          <volume>31</volume>
+          <year>2021</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_27">
+        <label>27.</label>
+        <element-citation publication-type="journal">
+          <article-title>Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure</article-title>
+          <issue>8</issue>
+          <page-range>913-929</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Roberts</surname>
+              <given-names>D. R.</given-names>
+            </name>
+            <name>
+              <surname>Bahn</surname>
+              <given-names>V.</given-names>
+            </name>
+            <name>
+              <surname>Ciuti</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Boyce</surname>
+              <given-names>M. S.</given-names>
+            </name>
+            <name>
+              <surname>Elith</surname>
+              <given-names>J.</given-names>
+            </name>
+            <name>
+              <surname>Guillera-Arroita</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Hauenstein</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Lahoz-Monfort</surname>
+              <given-names>J. J.</given-names>
+            </name>
+            <name>
+              <surname>Schröder</surname>
+              <given-names>B.</given-names>
+            </name>
+            <name>
+              <surname>Thuiller</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>al.</surname>
+              <given-names>et</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1111/ecog.02881</pub-id>
+          <source>Ecography</source>
+          <volume>40</volume>
+          <year>2017</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_28">
+        <label>28.</label>
+        <element-citation publication-type="journal">
+          <article-title>Bias in error estimation when using cross-validation for model selection</article-title>
+          <issue>1</issue>
+          <page-range>91</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Varma</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Simon</surname>
+              <given-names>R.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1186/1471-2105-7-91</pub-id>
+          <source>BMC Bioinf.</source>
+          <volume>7</volume>
+          <year>2006</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_29">
+        <label>29.</label>
+        <element-citation publication-type="journal">
+          <article-title>Regularization and variable selection via the elastic net</article-title>
+          <issue>2</issue>
+          <page-range>301-320</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Zou</surname>
+              <given-names>H.</given-names>
+            </name>
+            <name>
+              <surname>Hastie</surname>
+              <given-names>T.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1111/j.1467-9868.2005.00503.x</pub-id>
+          <source>J. Roy. Statist. Soc. Ser. B, Statist. Methodol.</source>
+          <volume>67</volume>
+          <year>2005</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_30">
+        <label>30.</label>
+        <element-citation publication-type="journal">
+          <article-title>Random forests</article-title>
+          <issue>1</issue>
+          <page-range>5-32</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Breiman</surname>
+              <given-names>L.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1023/A:1010933404324</pub-id>
+          <source>Mach. Learn.</source>
+          <volume>45</volume>
+          <year>2001</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_31">
+        <label>31.</label>
+        <element-citation publication-type="journal">
+          <article-title>Greedy function approximation: A gradient boosting machine</article-title>
+          <issue>5</issue>
+          <page-range>1189–1232</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Friedman</surname>
+              <given-names>J. H.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1214/aos/1013203451</pub-id>
+          <volume>29</volume>
+          <year>2001</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_32">
+        <label>32.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>XGBoost: A scalable tree boosting system</article-title>
+          <page-range>785–794</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Chen</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Guestrin</surname>
+              <given-names>C.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1145/2939672.2939785</pub-id>
+          <publisher-name>Association for Computing Machinery</publisher-name>
+          <source>, undefined</source>
+          <year>2016</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_33">
+        <label>33.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>LightGBM: A highly efficient gradient boosting decision tree</article-title>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Ke</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Meng</surname>
+              <given-names>Q.</given-names>
+            </name>
+            <name>
+              <surname>Finley</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Wang</surname>
+              <given-names>T.</given-names>
+            </name>
+            <name>
+              <surname>Chen</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Ma</surname>
+              <given-names>W.</given-names>
+            </name>
+            <name>
+              <surname>Ye</surname>
+              <given-names>Q.</given-names>
+            </name>
+            <name>
+              <surname>Liu</surname>
+              <given-names>T.-Y.</given-names>
+            </name>
+          </person-group>
+          <publisher-name>Curran Associates, Inc.</publisher-name>
+          <source>, https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html</source>
+          <volume>30</volume>
+          <year>2017</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_34">
+        <label>34.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>CatBoost: Unbiased boosting with categorical features</article-title>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Prokhorenkova</surname>
+              <given-names>L.</given-names>
+            </name>
+            <name>
+              <surname>Gusev</surname>
+              <given-names>G.</given-names>
+            </name>
+            <name>
+              <surname>Vorobev</surname>
+              <given-names>A.</given-names>
+            </name>
+            <name>
+              <surname>Dorogush</surname>
+              <given-names>A. V.</given-names>
+            </name>
+            <name>
+              <surname>Gulin</surname>
+              <given-names>A.</given-names>
+            </name>
+          </person-group>
+          <publisher-name>Curran Associates, Inc.</publisher-name>
+          <source>, https://proceedings.neurips.cc/paper_files/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html</source>
+          <volume>31</volume>
+          <year>2018</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_35">
+        <label>35.</label>
+        <element-citation publication-type="journal">
+          <article-title>Smearing estimate: A nonparametric retransformation method</article-title>
+          <issue>383</issue>
+          <page-range>605-610</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Duan</surname>
+              <given-names>N.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1080/01621459.1983.10478017</pub-id>
+          <source>J. Amer. Statist. Assoc.</source>
+          <volume>78</volume>
+          <year>1983</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_36">
+        <label>36.</label>
+        <element-citation publication-type="journal">
+          <article-title>Estimating log models: To transform or not to transform?</article-title>
+          <issue>4</issue>
+          <page-range>461-494</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Manning</surname>
+              <given-names>W. G.</given-names>
+            </name>
+            <name>
+              <surname>Mullahy</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1016/S0167-6296(01)00086-8</pub-id>
+          <source>J. Health Econ.</source>
+          <volume>20</volume>
+          <year>2001</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_37">
+        <label>37.</label>
+        <element-citation publication-type="journal">
+          <article-title>A practitioner’s guide to cluster-robust inference</article-title>
+          <issue>2</issue>
+          <page-range>317–372</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Cameron</surname>
+              <given-names>A. C.</given-names>
+            </name>
+            <name>
+              <surname>Miller</surname>
+              <given-names>D. L.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.3368/jhr.50.2.317</pub-id>
+          <volume>50</volume>
+          <year>2015</year>
+        </element-citation>
+      </ref>
+      <ref id="ref_38">
+        <label>38.</label>
+        <element-citation publication-type="conference-proceedings">
+          <article-title>Fairness and abstraction in sociotechnical systems</article-title>
+          <page-range>59–68</page-range>
+          <person-group person-group-type="author">
+            <name>
+              <surname>Selbst</surname>
+              <given-names>A. D.</given-names>
+            </name>
+            <name>
+              <surname>Boyd</surname>
+              <given-names>D.</given-names>
+            </name>
+            <name>
+              <surname>Friedler</surname>
+              <given-names>S. A.</given-names>
+            </name>
+            <name>
+              <surname>Venkatasubramanian</surname>
+              <given-names>S.</given-names>
+            </name>
+            <name>
+              <surname>Vertesi</surname>
+              <given-names>J.</given-names>
+            </name>
+          </person-group>
+          <pub-id pub-id-type="doi">10.1145/3287560.3287598</pub-id>
+          <publisher-name>Association for Computing Machinery</publisher-name>
+          <source>, undefined</source>
+          <year>2019</year>
+        </element-citation>
+      </ref>
+    </ref-list>
+  </back>
+</article>
